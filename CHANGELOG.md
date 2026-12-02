@@ -2,6 +2,27 @@
 
 All notable changes to this project are documented in this file.
 
+## [3.0.14] - 2026-11-30
+
+### Fixes
+- **`SFeedWebSocket` (market-data feed) reconnect could retry forever and
+  leak sockets** — reported by a customer reproducing it against a fake
+  WebSocket server. Three related issues in the same reconnect path:
+  - The reconnect counter was reset to 0 as soon as the socket itself came
+    back up, even if the subsequent re-subscribe then failed — so
+    `max_reconnect_attempts` was never actually reached and the client kept
+    retrying indefinitely. The counter is now only reset once a full
+    reconnect **and** re-subscribe cycle succeeds.
+  - A reconnect attempt that opened a new socket but then failed to
+    re-subscribe never closed that socket or cancelled its receive task
+    before the next attempt opened another one, leaking both every time
+    (41 open sockets measured in 6 seconds in the customer's reproduction).
+    Each failed attempt now tears down the half-made socket/task first.
+  - Calling `close()` while a reconnect was in progress could hang, or the
+    client could reconnect again right after `close()` returned.
+    `close()` now cancels any in-progress reconnect before cleaning up the
+    socket, so the client reliably stays closed.
+
 ## [3.0.13] - 2026-10-28
 
 ### New

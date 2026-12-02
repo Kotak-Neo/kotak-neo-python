@@ -330,4 +330,4 @@ ORDER_SOURCE = "NEOTRADEAPI"
 #
 # Maintainers: update this on every real release to (previous_release,
 # new_release) -- e.g. when 3.0.14 ships, this becomes ("3.0.13", "3.0.14").
-SUPPORTED_SDK_VERSIONS = ("3.0.9", "3.0.13")
+SUPPORTED_SDK_VERSIONS = ("3.0.13", "3.0.14")

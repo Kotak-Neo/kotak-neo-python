@@ -1778,3 +1778,172 @@ def test_unsubscribe_keeps_symbol_when_token_still_on_another_level(monkeypatch)
     still_present, gone = asyncio.run(run())
     assert still_present is True
     assert gone is True
+
+
+# ---- reconnect counter / socket leak / close()-during-reconnect ------------
+# Regression tests for a customer report (client code V10CT): a reconnect
+# that opens a new socket but then fails to re-subscribe (1) reset the
+# retry counter anyway, so max_reconnect_attempts was never reached; (2)
+# never closed the half-made socket or cancelled its receive task, leaking
+# both every attempt (41 open sockets measured in 6 seconds); and (3)
+# close() called while a reconnect was in progress could hang or the
+# client could reconnect again right after close() returned.
+
+
+class _SendFailsAfterFirstWS(FakeAsyncWS):
+    """A fake socket whose first send() (the auth frame) succeeds but every
+    later send() (e.g. a re-subscribe frame) raises."""
+
+    def __init__(self, incoming):
+        super().__init__(incoming)
+        self._send_count = 0
+
+    async def send(self, data):
+        self._send_count += 1
+        if self._send_count > 1:
+            raise RuntimeError("send broke")
+        self.sent.append(data)
+
+
+def test_reconnect_count_not_reset_when_resubscribe_fails_after_reconnect(monkeypatch):
+    """A reconnect that opens a new socket but then fails to re-subscribe
+    must still count as a failed attempt. Before the fix, connect() reset
+    the counter to 0 on ANY successful socket connect -- even when the
+    subsequent re-subscribe then raised -- so max_reconnect_attempts was
+    never actually reached and the client retried forever."""
+
+    async def run():
+        async def always_connects_but_cant_resubscribe(url, **kwargs):
+            return _SendFailsAfterFirstWS(incoming=[_AUTH_OK])
+
+        monkeypatch.setattr(_client_mod.websockets, "connect", always_connects_but_cant_resubscribe)
+
+        ws = SFeedWebSocket(url="wss://fake/feed", reconnect_delay=0, max_reconnect_attempts=3)
+        ws._subscriptions = {(WsToken("nse_cm", "11536"), "scrips")}
+        ws._reconnect_count = 0
+        await asyncio.wait_for(ws._handle_disconnect(), timeout=5.0)
+        return ws._reconnect_count, ws._stopped
+
+    count, stopped = asyncio.run(run())
+    assert count == 3  # reached the cap -- not stuck resetting to 0 forever
+    assert stopped is True
+
+
+def test_failed_resubscribe_closes_the_abandoned_socket(monkeypatch):
+    """A reconnect attempt that opens a new socket but then fails to
+    re-subscribe must close that socket (and stop its receive task) before
+    trying again. Before the fix, neither was ever cleaned up, leaking one
+    socket + one receive task per failed attempt."""
+
+    async def run():
+        created = []
+
+        async def always_connects_but_cant_resubscribe(url, **kwargs):
+            sock = _SendFailsAfterFirstWS(incoming=[_AUTH_OK])
+            created.append(sock)
+            return sock
+
+        monkeypatch.setattr(_client_mod.websockets, "connect", always_connects_but_cant_resubscribe)
+
+        ws = SFeedWebSocket(url="wss://fake/feed", reconnect_delay=0, max_reconnect_attempts=3)
+        ws._subscriptions = {(WsToken("nse_cm", "11536"), "scrips")}
+        ws._reconnect_count = 0
+        await asyncio.wait_for(ws._handle_disconnect(), timeout=5.0)
+        return created
+
+    created = asyncio.run(run())
+    assert len(created) == 3  # one socket per attempt, none reused
+    assert all(sock.closed for sock in created)  # every one was torn down, none leaked
+
+
+def test_cleanup_connection_does_not_cancel_the_currently_running_task():
+    """_cleanup_connection() must never cancel (and then await) the task
+    that is currently executing it -- that would deadlock."""
+
+    async def run():
+        ws = SFeedWebSocket(url="wss://fake/feed")
+        fake = FakeAsyncWS(incoming=[])
+        ws._ws = fake
+        ws._receive_task = asyncio.current_task()  # pretend this IS the receive task
+        await asyncio.wait_for(ws._cleanup_connection(), timeout=1.0)  # must not hang
+        return ws._receive_task, fake.closed
+
+    receive_task, closed = asyncio.run(run())
+    assert receive_task is not None  # left alone -- it's still "running" (us)
+    assert closed is True  # the socket is still closed regardless
+
+
+def test_close_during_resubscribe_stops_reconnect_and_does_not_reconnect_again(monkeypatch):
+    """Calling close() while an automatic reconnect's re-subscribe step is
+    still in flight must stop that reconnect for good -- not hang, and not
+    let it reconnect again right after close() returns."""
+    import websockets
+
+    async def run():
+        class ClosingWS(FakeAsyncWS):
+            async def recv(self):
+                if self._incoming:
+                    return self._incoming.pop(0)
+                raise websockets.exceptions.ConnectionClosed(None, None)
+
+        sockets_created = []
+
+        async def fake_connect(url, **kwargs):
+            # Only the first socket drops (triggering the one reconnect
+            # cycle under test); the reconnected socket is healthy and
+            # just idles after auth, same pattern as
+            # test_reconnect_resubscribes above -- otherwise every
+            # reconnect's receive task would immediately see
+            # ConnectionClosed again too and cascade into an unrelated
+            # reconnect storm.
+            if not sockets_created:
+                sock = ClosingWS(incoming=[_AUTH_OK])
+            else:
+                sock = FakeAsyncWS(incoming=[_AUTH_OK])
+            sockets_created.append(sock)
+            return sock
+
+        monkeypatch.setattr(_client_mod.websockets, "connect", fake_connect)
+
+        ws = SFeedWebSocket(url="wss://fake/feed", reconnect_delay=0, max_reconnect_attempts=10)
+        await ws.connect()
+        ws._subscriptions = {(WsToken("nse_cm", "11536"), "scrips")}
+
+        # Make the re-subscribe step itself slow, so there's a real window
+        # where the socket has already reconnected (a NEW receive task is
+        # already running, self._receive_task no longer the task driving
+        # _handle_disconnect) but the re-subscribe is still in flight when
+        # close() is called.
+        real_send_subscribe = ws._send_subscribe
+
+        async def slow_send_subscribe(event, tokens):
+            await asyncio.sleep(0.2)
+            await real_send_subscribe(event, tokens)
+
+        ws._send_subscribe = slow_send_subscribe
+
+        # Let the receive loop hit ConnectionClosed, reconnect (fast), and
+        # enter the (now slow) re-subscribe step.
+        await asyncio.sleep(0.05)
+
+        await asyncio.wait_for(ws.close(), timeout=2.0)  # must not hang
+        sockets_at_close = len(sockets_created)
+
+        # Give any surviving background task a chance to misbehave before
+        # asserting it didn't.
+        await asyncio.sleep(0.5)
+        return (
+            sockets_at_close,
+            len(sockets_created),
+            ws._stopped,
+            ws.is_connected,
+            sockets_created[1].closed,
+        )
+
+    sockets_at_close, sockets_after_wait, stopped, connected, reconnected_socket_closed = (
+        asyncio.run(run())
+    )
+    assert sockets_after_wait == sockets_at_close  # no further reconnect attempt after close()
+    assert stopped is True
+    assert connected is False
+    assert reconnected_socket_closed is True  # the reconnected socket was torn down, not leaked

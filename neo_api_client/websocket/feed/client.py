@@ -250,6 +250,16 @@ class SFeedWebSocket:
         # it can be re-sent after a reconnect same as the per-token ones.
         self._exchange_subscribed = False
         self._reconnect_count = 0
+        # Set at the start of _handle_disconnect() to the task currently
+        # running it -- always the task that was executing _receive_loop()
+        # at the moment of the disconnect (see _handle_disconnect's
+        # docstring for why this can diverge from self._receive_task once a
+        # reconnect attempt succeeds). close() cancels this directly so an
+        # in-progress reconnect can't outlive close() -- either reconnecting
+        # again right after close() returns, or racing close()'s own
+        # socket/receive-task cleanup against whatever attempt it was in
+        # the middle of.
+        self._disconnect_task: asyncio.Task | None = None
         # Price dividers keyed by exchange_id (from the auth response).
         self._dividers: dict[int, int] = {}
         # Trading-symbol map keyed by "<exchange_segment>|<instrument_token>"
@@ -459,9 +469,14 @@ class SFeedWebSocket:
         # Authenticate (may raise AuthenticationError).
         await self._authenticate()
 
-        # Start the receive loop and reset reconnect state.
+        # Start the receive loop. Deliberately does NOT reset
+        # self._reconnect_count here -- that used to happen on every
+        # successful socket connect, even one made mid-retry by
+        # _handle_disconnect() whose subsequent re-subscribe step then
+        # failed, which meant max_reconnect_attempts was never actually
+        # reached (see _handle_disconnect's docstring). The counter is only
+        # reset once a full reconnect+re-subscribe cycle succeeds.
         self._receive_task = asyncio.create_task(self._receive_loop())
-        self._reconnect_count = 0
         self._stopped = False
         if self.on_connect:
             # A callback that raises must not look like a failed connect to
@@ -734,6 +749,43 @@ class SFeedWebSocket:
                         continue
             self._deliver_message(message)
 
+    async def _cleanup_connection(self) -> None:
+        """Close the socket and cancel its receive-loop task, if any.
+
+        Used both by close() and by _handle_disconnect() before each new
+        reconnect attempt. Without this, a reconnect attempt that opens a
+        new socket (and starts a new receive task for it) but then fails --
+        e.g. the re-subscribe step raising -- leaked both indefinitely:
+        nothing ever closed the half-made socket or cancelled its receive
+        task before the next attempt opened yet another one. A customer
+        measured 41 open sockets in 6 seconds reproducing exactly this.
+
+        Cancels the receive task *before* closing the socket, not after:
+        closing the socket first would make that task's blocked ``recv()``
+        raise ``ConnectionClosed``, which would trip its own disconnect
+        handling (a second, nested ``_handle_disconnect()``) before we ever
+        get a chance to cancel it.
+
+        Never cancels the task that is *currently running this very call*
+        -- e.g. when called from within ``_handle_disconnect()`` before any
+        reconnect attempt in this cycle has succeeded yet,
+        ``self._receive_task`` is still the task executing
+        ``_handle_disconnect()`` itself. Cancelling and then awaiting
+        yourself would deadlock; that task always exits on its own once the
+        caller returns, so there's nothing to clean up in that case.
+        """
+        current = asyncio.current_task()
+        if self._receive_task is not None and self._receive_task is not current:
+            self._receive_task.cancel()
+            with contextlib.suppress(asyncio.CancelledError):
+                await self._receive_task
+            self._receive_task = None
+        if self._ws is not None:
+            with contextlib.suppress(Exception):
+                await self._ws.close()
+            self._ws = None
+        self._connected = False
+
     async def _handle_disconnect(
         self, close_code: int | None = None, close_reason: str | None = None
     ) -> None:
@@ -745,62 +797,93 @@ class SFeedWebSocket:
         reason other than the socket itself closing (there currently isn't
         one, but keeping both optional means a future caller doesn't have to
         fabricate values).
+
+        `self._reconnect_count` is only reset to 0 once an attempt fully
+        succeeds -- the socket re-opened *and* every subscription re-sent
+        without error -- not merely once the socket itself reconnects. A
+        socket that reconnects but then fails to re-subscribe (e.g. the
+        send raising) still counts as a failed attempt; previously the
+        counter was reset as soon as the socket came back up (inside
+        connect()), so a reconnect that kept succeeding at the socket level
+        but failing to re-subscribe retried forever, `max_reconnect_attempts`
+        never being reached. Each failed attempt also tears down the
+        half-made socket and its receive task (via `_cleanup_connection`)
+        before trying again, so failed attempts don't leak either
+        indefinitely (a customer measured 41 open sockets in 6 seconds).
+
+        `self._disconnect_task` is set to this method's own task for the
+        duration of the call so `close()` can cancel it directly -- without
+        that, a reconnect in progress when `close()` is called could outlive
+        `close()` (reconnecting again right after it returns) or race its
+        socket/receive-task cleanup.
         """
-        # A loop, not recursion: a run of consecutive failed reconnect
-        # attempts (e.g. a prolonged outage with a large
-        # max_reconnect_attempts) would otherwise add one stack frame per
-        # attempt via a recursive `await self._handle_disconnect()`, and
-        # eventually crash with RecursionError -- this loop keeps the stack
-        # flat instead, so it can retry indefinitely.
-        while True:
-            self._connected = False
-            logger.warning(
-                "sfeed_disconnected",
-                url=self.url,
-                reconnect_count=self._reconnect_count,
-                close_code=close_code,
-                close_reason=close_reason,
-            )
-            if self.on_disconnect:
-                # A callback that raises must not kill this loop -- otherwise
-                # reconnection silently stops (the task dies with no further
-                # log output) instead of retrying, matching on_raw in
-                # _receive_loop, which is guarded the same way.
-                with contextlib.suppress(Exception):
-                    self.on_disconnect()
-
-            if self._reconnect_count >= self.max_reconnect_attempts:
-                logger.error(
-                    "sfeed_reconnect_exhausted",
+        self._disconnect_task = asyncio.current_task()
+        try:
+            # A loop, not recursion: a run of consecutive failed reconnect
+            # attempts (e.g. a prolonged outage with a large
+            # max_reconnect_attempts) would otherwise add one stack frame per
+            # attempt via a recursive `await self._handle_disconnect()`, and
+            # eventually crash with RecursionError -- this loop keeps the
+            # stack flat instead, so it can retry indefinitely.
+            while True:
+                self._connected = False
+                logger.warning(
+                    "sfeed_disconnected",
                     url=self.url,
-                    max_reconnect_attempts=self.max_reconnect_attempts,
+                    reconnect_count=self._reconnect_count,
+                    close_code=close_code,
+                    close_reason=close_reason,
                 )
-                self._stopped = True
-                return
-            self._reconnect_count += 1
-            await asyncio.sleep(self.reconnect_delay)
-
-            try:
-                await self.connect()
-                # Re-send every remembered subscription (server forgets on
-                # close), grouped by intent so each group goes out as one
-                # batched frame.
-                by_intent: dict[str, list[WsToken]] = {}
-                for token, intent in list(self._subscriptions):
-                    by_intent.setdefault(intent, []).append(token)
-                for intent, tokens in by_intent.items():
-                    await self._send_subscribe(_SUBSCRIBE_EVENTS[intent], tokens)
-                if self._exchange_subscribed:
-                    await self._ws.send(json.dumps({"event": "subscribeExchange"}))
-                logger.info(
-                    "sfeed_reconnected", url=self.url, reconnect_count=self._reconnect_count
-                )
-                return
-            except Exception as e:
-                logger.warning("sfeed_reconnect_attempt_failed", url=self.url, error=str(e))
-                if self.on_error:
+                if self.on_disconnect:
+                    # A callback that raises must not kill this loop --
+                    # otherwise reconnection silently stops (the task dies
+                    # with no further log output) instead of retrying,
+                    # matching on_raw in _receive_loop, which is guarded
+                    # the same way.
                     with contextlib.suppress(Exception):
-                        self.on_error(e)
+                        self.on_disconnect()
+
+                if self._reconnect_count >= self.max_reconnect_attempts:
+                    logger.error(
+                        "sfeed_reconnect_exhausted",
+                        url=self.url,
+                        max_reconnect_attempts=self.max_reconnect_attempts,
+                    )
+                    self._stopped = True
+                    return
+                self._reconnect_count += 1
+                await asyncio.sleep(self.reconnect_delay)
+
+                try:
+                    await self.connect()
+                    # Re-send every remembered subscription (server forgets
+                    # on close), grouped by intent so each group goes out as
+                    # one batched frame.
+                    by_intent: dict[str, list[WsToken]] = {}
+                    for token, intent in list(self._subscriptions):
+                        by_intent.setdefault(intent, []).append(token)
+                    for intent, tokens in by_intent.items():
+                        await self._send_subscribe(_SUBSCRIBE_EVENTS[intent], tokens)
+                    if self._exchange_subscribed:
+                        await self._ws.send(json.dumps({"event": "subscribeExchange"}))
+                    # Only now -- socket reconnected AND every subscription
+                    # re-sent without error -- does this attempt actually
+                    # count as a success.
+                    attempts_taken = self._reconnect_count
+                    self._reconnect_count = 0
+                    logger.info("sfeed_reconnected", url=self.url, reconnect_count=attempts_taken)
+                    return
+                except Exception as e:
+                    logger.warning("sfeed_reconnect_attempt_failed", url=self.url, error=str(e))
+                    if self.on_error:
+                        with contextlib.suppress(Exception):
+                            self.on_error(e)
+                    # Tear down whatever this failed attempt left behind (a
+                    # socket connect() opened, and/or the receive task it
+                    # started) before looping back to try again.
+                    await self._cleanup_connection()
+        finally:
+            self._disconnect_task = None
 
     @staticmethod
     def _inputtoken(tokens: list[WsToken]) -> str:
@@ -1043,20 +1126,32 @@ class SFeedWebSocket:
         await self._wait_for_subscribe_ack()
 
     async def close(self) -> None:
-        """Close the socket and clean up."""
-        self._connected = False
+        """Close the socket and clean up.
+
+        If an automatic reconnect is in progress (see `_handle_disconnect`),
+        it is cancelled first. Without this, a reconnect attempt in flight
+        when close() is called could outlive close() -- reconnecting again
+        right after close() returns -- or make close()'s own socket/
+        receive-task cleanup race a moving target, since a successful
+        reconnect reassigns `self._receive_task`/`self._ws` to a new
+        socket/task that `_handle_disconnect()`'s own in-progress attempt
+        (not `self._receive_task`) is still using.
+        """
         self._stopped = True
         self._authenticated = False
 
-        if self._receive_task:
-            self._receive_task.cancel()
+        disconnect_task = self._disconnect_task
+        current = asyncio.current_task()
+        if (
+            disconnect_task is not None
+            and disconnect_task is not current
+            and not disconnect_task.done()
+        ):
+            disconnect_task.cancel()
             with contextlib.suppress(asyncio.CancelledError):
-                await self._receive_task
-            self._receive_task = None
+                await disconnect_task
 
-        if self._ws:
-            await self._ws.close()
-            self._ws = None
+        await self._cleanup_connection()
 
         if self.on_disconnect:
             with contextlib.suppress(Exception):
