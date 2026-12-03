@@ -1911,17 +1911,28 @@ def test_failed_resubscribe_closes_the_abandoned_socket(monkeypatch):
 
 def test_cleanup_connection_does_not_cancel_the_currently_running_task():
     """_cleanup_connection() must never cancel (and then await) the task
-    that is currently executing it -- that would deadlock."""
+    that is currently executing it -- that would deadlock.
+
+    The timeout below wraps the *whole* run() coroutine, not the inner
+    `ws._cleanup_connection()` call directly: asyncio.wait_for() always
+    schedules a bare coroutine argument as its own new Task (see
+    asyncio.ensure_future), so wrapping just the inner call would make
+    `asyncio.current_task()` inside _cleanup_connection() resolve to that
+    wrapper task instead of the one `ws._receive_task` was set to --
+    defeating the self-cancel guard this test exists to verify (and, as
+    a regression confirmed in CI on Python 3.10, actually cancelling the
+    *outer* test task instead, failing the test for an unrelated reason).
+    """
 
     async def run():
         ws = SFeedWebSocket(url="wss://fake/feed")
         fake = FakeAsyncWS(incoming=[])
         ws._ws = fake
         ws._receive_task = asyncio.current_task()  # pretend this IS the receive task
-        await asyncio.wait_for(ws._cleanup_connection(), timeout=1.0)  # must not hang
+        await ws._cleanup_connection()  # must not hang (self-cancel guard)
         return ws._receive_task, fake.closed
 
-    receive_task, closed = asyncio.run(run())
+    receive_task, closed = asyncio.run(asyncio.wait_for(run(), timeout=1.0))
     assert receive_task is not None  # left alone -- it's still "running" (us)
     assert closed is True  # the socket is still closed regardless
 

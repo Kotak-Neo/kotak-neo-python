@@ -281,7 +281,11 @@ isn't tied to a specific index).
 sends the updated (longer) CAS packet — not every backend has cut over to
 it yet. On a backend still sending the legacy packet, these three fields
 are left at their zero values (`0`, `0.0`, `""`) rather than the message
-being dropped or an error being raised.
+being dropped or an error being raised. Even on a backend sending the
+updated packet, `index_name` additionally requires an active
+[`subscribe_index()`](#subscription-api) subscription for that index —
+it stays `""` otherwise (`subscribe_scrips()`/`subscribe_depth()` alone
+is not enough).
 
 Only meaningful during the CAS window — outside it, the exchange still
 broadcasts this packet but with `ref_price`, `imbalance_qty`, and
