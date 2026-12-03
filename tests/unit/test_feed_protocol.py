@@ -38,7 +38,8 @@ _MINI_BODY = struct.Struct("<IqIqIiiIBI")
 _MP_BODY = struct.Struct("<IqqqqqIIIIIqIIIIhiIdiIIIIIBI")
 _DEPTH_ROW = struct.Struct("<qii")
 _MARKET_STATUS_BODY = struct.Struct("<H5s")
-_CAS_CHANGE_BODY = struct.Struct("<IIqq")
+_CAS_CHANGE_BODY = struct.Struct("<IIqqqi21s18s")
+_CAS_CHANGE_LEGACY_BODY = struct.Struct("<IIqq15s")  # real fields + 15 bytes reserved padding
 
 
 def _header(message_length, message_code, exchange_id=NSE_CM, level=0, auction=0):
@@ -73,9 +74,37 @@ def _market_status_packet(status_code=3, status=b"CLOSE"):
 
 
 def _cas_change_packet(
+    stk_exch_token=1333,
+    ref_price=72005,
+    imbalance_qty=0,
+    imbalance_qty_at_market=0,
+    timestamp=1234567890,
+    cts_vwap=71980,
+    index_name=b"NIFTY 50",
+):
+    body = _CAS_CHANGE_BODY.pack(
+        stk_exch_token,
+        ref_price,
+        imbalance_qty,
+        imbalance_qty_at_market,
+        timestamp,
+        cts_vwap,
+        index_name,
+        b"",  # reserved[18], unused
+    )
+    length = HEADER_SIZE + len(body)
+    return _header(length, MSG_CAS_CHANGE, level=0) + body
+
+
+def _legacy_cas_change_packet(
     stk_exch_token=1333, ref_price=72005, imbalance_qty=0, imbalance_qty_at_market=0
 ):
-    body = _CAS_CHANGE_BODY.pack(stk_exch_token, ref_price, imbalance_qty, imbalance_qty_at_market)
+    """The 48-byte-total CAS packet some backends still send (no
+    timestamp/cts_vwap/index_name) -- a production feed was observed
+    sending this shape after the CAS update shipped."""
+    body = _CAS_CHANGE_LEGACY_BODY.pack(
+        stk_exch_token, ref_price, imbalance_qty, imbalance_qty_at_market, b""
+    )
     length = HEADER_SIZE + len(body)
     return _header(length, MSG_CAS_CHANGE, level=0) + body
 
@@ -231,6 +260,9 @@ def test_decode_cas_change():
             ref_price=72005,
             imbalance_qty=1500,
             imbalance_qty_at_market=250,
+            timestamp=1234567890,
+            cts_vwap=71980,
+            index_name=b"NIFTY 50",
         ),
         DIVIDERS,
     )
@@ -240,7 +272,68 @@ def test_decode_cas_change():
     assert msg.ref_price == pytest.approx(720.05)  # 72005 / 100
     assert msg.imbalance_qty == 1500
     assert msg.imbalance_qty_at_market == 250
+    assert msg.timestamp == 1234567890
+    assert msg.cts_vwap == pytest.approx(719.80)  # 71980 / 100
+    assert msg.index_name == "NIFTY 50"
     assert msg.trading_symbol is None  # not yet resolved from a subscribe ack
+
+
+def test_decode_cas_change_negative_cts_vwap():
+    """cts_vwap is signed 32-bit (per the wire struct's int32_t), unlike
+    ref_price which is unsigned -- a negative value must round-trip, not
+    get misread as a large positive number."""
+    msg = decode_packet(_cas_change_packet(cts_vwap=-100), DIVIDERS)
+    assert msg.cts_vwap == pytest.approx(-1.00)  # -100 / 100
+
+
+def test_decode_cas_change_blank_index_name():
+    """A per-stock (non-index) CAS update may carry an all-zero index_name
+    -- decodes to an empty string, not garbage or an error."""
+    msg = decode_packet(_cas_change_packet(index_name=b""), DIVIDERS)
+    assert msg.index_name == ""
+
+
+def test_decode_cas_change_legacy_packet_does_not_crash():
+    """Regression: a production feed was observed still sending the
+    legacy, 48-byte-total CAS packet (no timestamp/cts_vwap/index_name)
+    after the CAS update shipped -- decoding it must not raise
+    struct.error, and the three new fields must default sensibly rather
+    than being left undefined."""
+    msg = decode_packet(
+        _legacy_cas_change_packet(
+            stk_exch_token=1333,
+            ref_price=72005,
+            imbalance_qty=1500,
+            imbalance_qty_at_market=250,
+        ),
+        DIVIDERS,
+    )
+    assert isinstance(msg, SFeedCasChange)
+    assert msg.instrument_token == "1333"
+    assert msg.ref_price == pytest.approx(720.05)
+    assert msg.imbalance_qty == 1500
+    assert msg.imbalance_qty_at_market == 250
+    assert msg.timestamp == 0
+    assert msg.cts_vwap == 0.0
+    assert msg.index_name == ""
+
+
+def test_decode_cas_change_legacy_packet_all_zero_dropped():
+    """The all-zero drop rule applies identically to the legacy packet
+    shape."""
+    msg = decode_packet(
+        _legacy_cas_change_packet(ref_price=0, imbalance_qty=0, imbalance_qty_at_market=0),
+        DIVIDERS,
+    )
+    assert msg is None
+
+
+def test_decode_cas_change_too_short_for_even_legacy_fields_ignored():
+    """A packet shorter than even the legacy 24 real bytes is malformed --
+    ignored (returns None), not a crash."""
+    header = _header(HEADER_SIZE + 10, MSG_CAS_CHANGE, level=0)
+    msg = decode_packet(header + b"\x00" * 10, DIVIDERS)
+    assert msg is None
 
 
 def test_decode_cas_change_negative_imbalance_qty():

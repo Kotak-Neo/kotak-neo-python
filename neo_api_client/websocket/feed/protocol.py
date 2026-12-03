@@ -75,8 +75,23 @@ _DEPTH_ROW_SIZE = 16
 _MARKET_STATUS_BODY = struct.Struct("<H5s")
 
 # CasChange body (@9): stk_exch_token(u32), ref_price(u32), imbalance_qty(i64),
-# imbalance_qty_at_market(i64)  => 24 bytes (total packet 33)
-_CAS_CHANGE_BODY = struct.Struct("<IIqq")
+# imbalance_qty_at_market(i64)  => 24 bytes of real data. The legacy packet
+# sent by not-yet-upgraded backends is 39 bytes of body (48 bytes total) --
+# these same 24 real bytes followed by 15 bytes of reserved padding that
+# was already there, unused, before the CAS update below. _CAS_CHANGE_BODY
+# only needs to request these 24 bytes; unpack_from doesn't care about
+# extra trailing bytes in the buffer, so this same Struct safely reads
+# either packet shape.
+_CAS_CHANGE_LEGACY_BODY = struct.Struct("<IIqq")
+
+# Updated CasChange body (@9): the four fields above, plus timestamp(i64),
+# cts_vwap(i32), index_name[21], reserved[18]  => 75 bytes (total packet
+# 84). Not every backend has cut over to this layout yet -- production has
+# been observed still sending the legacy 48-byte packet, so decode_packet
+# must check the actual packet length and fall back to
+# _CAS_CHANGE_LEGACY_BODY (leaving timestamp/cts_vwap/index_name at their
+# zero values) rather than assuming every CAS packet is now 84 bytes.
+_CAS_CHANGE_BODY = struct.Struct("<IIqqqi21s18s")
 
 
 def split_batch(frame: bytes) -> list[bytes]:
@@ -228,15 +243,48 @@ def _decode_cas_change(packet: bytes, exchange: str, divider: int) -> SFeedCasCh
     order-imbalance update. Arrives per-instrument on subscribe_scrips()/
     subscribe_depth() (not a separate subscription).
 
+    Handles both the updated 84-byte packet (timestamp/cts_vwap/index_name
+    present) and the legacy 48-byte packet some backends still send (those
+    three fields absent) -- picked by the packet's actual length, not
+    assumed. A production feed was observed still sending the legacy
+    shape after the update shipped, so this must not assume every CAS
+    packet is the new size.
+
     Only meaningful during the CAS window -- outside it, the exchange still
     broadcasts this packet but with ref_price, imbalance_qty, and
     imbalance_qty_at_market all zero, which carries no real information.
     Dropped (returns None) in that case rather than delivering a message
-    with nothing useful in it.
+    with nothing useful in it. (The drop check intentionally still only
+    looks at these original three fields, not the newer timestamp/cts_vwap/
+    index_name -- whether those are reliably zero outside the CAS window
+    too hasn't been confirmed, so changing the check could start dropping
+    or keeping messages incorrectly.)
     """
-    stk_exch_token, ref_price, imbalance_qty, imbalance_qty_at_market = (
-        _CAS_CHANGE_BODY.unpack_from(packet, HEADER_SIZE)
-    )
+    available = len(packet) - HEADER_SIZE
+
+    if available >= _CAS_CHANGE_BODY.size:
+        (
+            stk_exch_token,
+            ref_price,
+            imbalance_qty,
+            imbalance_qty_at_market,
+            timestamp,
+            cts_vwap,
+            index_name,
+            _reserved,
+        ) = _CAS_CHANGE_BODY.unpack_from(packet, HEADER_SIZE)
+        timestamp_val = timestamp
+        cts_vwap_val = cts_vwap / divider
+        index_name_val = _decode_string(index_name)
+    elif available >= _CAS_CHANGE_LEGACY_BODY.size:
+        stk_exch_token, ref_price, imbalance_qty, imbalance_qty_at_market = (
+            _CAS_CHANGE_LEGACY_BODY.unpack_from(packet, HEADER_SIZE)
+        )
+        timestamp_val = 0
+        cts_vwap_val = 0.0
+        index_name_val = ""
+    else:
+        return None  # too short even for the legacy 4 fields -- malformed
 
     if ref_price == 0 and imbalance_qty == 0 and imbalance_qty_at_market == 0:
         return None
@@ -247,6 +295,9 @@ def _decode_cas_change(packet: bytes, exchange: str, divider: int) -> SFeedCasCh
         ref_price=ref_price / divider,
         imbalance_qty=imbalance_qty,
         imbalance_qty_at_market=imbalance_qty_at_market,
+        timestamp=timestamp_val,
+        cts_vwap=cts_vwap_val,
+        index_name=index_name_val,
     )
 
 

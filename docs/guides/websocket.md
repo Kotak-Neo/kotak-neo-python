@@ -266,12 +266,22 @@ async for message in ws:
         print(
             f"{message.trading_symbol} ({message.instrument_token}) "
             f"ref_price={message.ref_price} imbalance_qty={message.imbalance_qty} "
-            f"imbalance_qty_at_market={message.imbalance_qty_at_market}"
+            f"imbalance_qty_at_market={message.imbalance_qty_at_market} "
+            f"timestamp={message.timestamp} cts_vwap={message.cts_vwap} "
+            f"index_name={message.index_name!r}"
         )
 ```
 
-Fields: `ref_price` (scaled by the per-exchange divider, like every other
-price field), `imbalance_qty`, `imbalance_qty_at_market`.
+Fields: `ref_price` and `cts_vwap` (both scaled by the per-exchange divider,
+like every other price field), `imbalance_qty`, `imbalance_qty_at_market`,
+`timestamp`, `index_name` (empty string for a per-stock CAS update that
+isn't tied to a specific index).
+
+`timestamp`/`cts_vwap`/`index_name` are only populated when the backend
+sends the updated (longer) CAS packet — not every backend has cut over to
+it yet. On a backend still sending the legacy packet, these three fields
+are left at their zero values (`0`, `0.0`, `""`) rather than the message
+being dropped or an error being raised.
 
 Only meaningful during the CAS window — outside it, the exchange still
 broadcasts this packet but with `ref_price`, `imbalance_qty`, and

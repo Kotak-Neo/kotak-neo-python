@@ -253,12 +253,22 @@ class SFeedCasChange(SFeedInstrumentMessage):
     extends SFeedInstrumentMessage (instrument_token + trading_symbol) same
     as SFeedScrip/SFeedScripLite/SFeedIndex. Delivered on subscribe_scrips()/
     subscribe_depth() -- not a separate subscription.
+
+    timestamp/cts_vwap/index_name were added to the wire packet after
+    ref_price/imbalance_qty/imbalance_qty_at_market. Not every backend has
+    cut over to the larger packet yet -- production has been observed
+    still sending the legacy, shorter shape, so these three default to
+    0/0.0/"" (see protocol.py's _decode_cas_change) rather than the decoder
+    assuming they're always present.
     """
 
     type: Literal["cas_change"] = "cas_change"
     ref_price: float
     imbalance_qty: int
     imbalance_qty_at_market: int
+    timestamp: int
+    cts_vwap: float
+    index_name: str
 
 
 # Union of all feed message types

@@ -39,12 +39,38 @@ def _market_status_frame():
     return struct.Struct("<HHbBBBB").pack(HEADER_SIZE, MSG_MARKET_OPEN, 1, 0, 0, 0, 0)
 
 
-def _cas_change_frame(token, ref_price_paise, imbalance_qty=0, imbalance_qty_at_market=0):
+def _cas_change_frame(
+    token,
+    ref_price_paise,
+    imbalance_qty=0,
+    imbalance_qty_at_market=0,
+    timestamp=1234567890,
+    cts_vwap_paise=0,
+    index_name=b"",
+):
     """A message_code 104 (CAS reference-price/imbalance) frame for `token`,
     decodes to nse_cm|<token> -- same instrument-token shape as scrip/depth,
     so trading_symbol enrichment applies to it too."""
-    body = struct.Struct("<IIqq").pack(
-        token, ref_price_paise, imbalance_qty, imbalance_qty_at_market
+    body = struct.Struct("<IIqqqi21s18s").pack(
+        token,
+        ref_price_paise,
+        imbalance_qty,
+        imbalance_qty_at_market,
+        timestamp,
+        cts_vwap_paise,
+        index_name,
+        b"",  # reserved[18], unused
+    )
+    header = struct.Struct("<HHbBBBB").pack(HEADER_SIZE + len(body), MSG_CAS_CHANGE, 1, 0, 0, 0, 0)
+    return header + body
+
+
+def _legacy_cas_change_frame(token, ref_price_paise, imbalance_qty=0, imbalance_qty_at_market=0):
+    """The 48-byte-total CAS frame some backends still send (no timestamp/
+    cts_vwap/index_name) -- a production feed was observed sending this
+    shape after the CAS update shipped."""
+    body = struct.Struct("<IIqq15s").pack(
+        token, ref_price_paise, imbalance_qty, imbalance_qty_at_market, b""
     )
     header = struct.Struct("<HHbBBBB").pack(HEADER_SIZE + len(body), MSG_CAS_CHANGE, 1, 0, 0, 0, 0)
     return header + body
@@ -1477,6 +1503,33 @@ def test_all_zero_cas_change_frame_never_reaches_queue(monkeypatch):
     msg = asyncio.run(run())
     assert msg.type == "scrip_lite"
     assert msg.instrument_token == "11536"
+
+
+def test_legacy_cas_change_frame_does_not_crash_the_receive_loop(monkeypatch):
+    """Regression: a production feed was observed still sending the
+    legacy, 48-byte-total CAS frame (no timestamp/cts_vwap/index_name)
+    after the CAS update shipped. Decoding it inside the real receive
+    loop (not just the protocol decoder directly) must not raise or kill
+    the connection -- the message is still delivered, with the three new
+    fields defaulted."""
+
+    async def run():
+        fake = FakeAsyncWS(incoming=[_AUTH_OK])
+        _patch_connect(monkeypatch, fake)
+        ws = SFeedWebSocket(url="wss://fake/feed")
+        await ws.connect()
+        ws._handle_binary_frame(_legacy_cas_change_frame(1333, 72005, 1500, 250))
+        msg = await asyncio.wait_for(ws._message_queue.get(), timeout=1.0)
+        await ws.close()
+        return msg
+
+    msg = asyncio.run(run())
+    assert msg.type == "cas_change"
+    assert msg.instrument_token == "1333"
+    assert msg.ref_price == pytest.approx(720.05)
+    assert msg.timestamp == 0
+    assert msg.cts_vwap == 0.0
+    assert msg.index_name == ""
 
 
 def test_data_frame_ahead_of_ack_is_withheld_then_delivered_enriched(monkeypatch):
