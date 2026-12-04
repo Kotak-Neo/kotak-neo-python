@@ -426,6 +426,60 @@ def test_subscribe_over_live_connection(monkeypatch):
     assert "unsubscribeIndices" in events
 
 
+def test_subscribe_index_frame_includes_auction_false(monkeypatch):
+    """subscribe_index() must send {"event": "subscribeIndices",
+    "inputtoken": ..., "ack_symbol": true, "auction": false} -- the
+    "auction" field is required by this intent specifically and is not
+    sent by any other subscribe_*() method (see test below)."""
+
+    async def run():
+        fake = FakeAsyncWS(incoming=[_AUTH_OK])
+        _patch_connect(monkeypatch, fake)
+        ws = SFeedWebSocket(url="wss://fake/feed", ack_wait_timeout=0.05)
+        await ws.connect()
+
+        await ws.subscribe_index([WsToken("nse_cm", "Nifty 50")])
+
+        frames = [json.loads(s) for s in fake.sent if s.startswith("{") and "event" in s]
+        await ws.close()
+        return frames
+
+    frames = asyncio.run(run())
+    frame = next(f for f in frames if f["event"] == "subscribeIndices")
+    assert frame == {
+        "event": "subscribeIndices",
+        "inputtoken": "nse_cm|Nifty 50",
+        "ack_symbol": True,
+        "auction": False,
+    }
+
+
+def test_other_subscribe_frames_never_include_auction(monkeypatch):
+    """Regression: "auction" is specific to subscribe_index() -- it must
+    never appear on subscribe_scrips()/subscribe_scrips_lite()/
+    subscribe_depth()/subscribe_full_depth() frames."""
+
+    async def run():
+        fake = FakeAsyncWS(incoming=[_AUTH_OK])
+        _patch_connect(monkeypatch, fake)
+        ws = SFeedWebSocket(url="wss://fake/feed", ack_wait_timeout=0.05)
+        await ws.connect()
+
+        await ws.subscribe_scrips([WsToken("nse_cm", "1")])
+        await ws.subscribe_scrips_lite([WsToken("nse_cm", "2")])
+        await ws.subscribe_depth([WsToken("nse_cm", "3")])
+        await ws.subscribe_full_depth([WsToken("nse_cm", "4")])
+
+        frames = [json.loads(s) for s in fake.sent if s.startswith("{") and "event" in s]
+        await ws.close()
+        return frames
+
+    frames = asyncio.run(run())
+    non_index_frames = [f for f in frames if f["event"] != "subscribeIndices"]
+    assert len(non_index_frames) == 4
+    assert all("auction" not in f for f in non_index_frames)
+
+
 def test_subscribe_exchange_sends_frame_with_no_tokens(monkeypatch):
     """subscribe_exchange/unsubscribe_exchange take no arguments and send a
     plain {"event": ...} frame -- no inputtoken field at all."""
@@ -1413,6 +1467,35 @@ def test_index_trading_symbol_resolved_by_name_not_instrument_token():
     assert ws._trading_symbol_for(other) is None
 
 
+def test_cas_change_trading_symbol_resolved_via_own_index_name_field():
+    """A CasChange about an index carries the index's name directly in its
+    own index_name field (decoded from the wire), so it resolves via the
+    same name-keyed trading_symbols lookup SFeedIndex uses -- independent of
+    whether an SFeedIndex message for the same token has been seen yet (CAS
+    and index packets for the same instrument can arrive in either order)."""
+    from neo_api_client.websocket.feed.models import SFeedCasChange
+
+    ws = SFeedWebSocket(url="wss://fake/feed")
+    ws._trading_symbols = {"nse_cm|Nifty 50": "Nifty 50-IN"}
+
+    cas_msg = SFeedCasChange(
+        exchange_segment="nse_cm",
+        instrument_token="4247863880",
+        ref_price=0.0,
+        imbalance_qty=0,
+        imbalance_qty_at_market=0,
+        timestamp=1796281145,
+        cts_vwap=23463.9,
+        index_name="Nifty 50",
+    )
+    assert ws._trading_symbol_for(cas_msg) == "Nifty 50-IN"
+
+    # Blank index_name (the usual per-stock CAS shape) -> no fallback, stays
+    # unresolved same as an unknown token would.
+    other = cas_msg.model_copy(update={"index_name": ""})
+    assert ws._trading_symbol_for(other) is None
+
+
 def test_market_status_frame_never_gets_trading_symbol_enrichment(monkeypatch):
     """SFeedMarketStatus has no trading_symbol field at all -- even if a
     coincidental map entry exists at the same "exchange|" (empty token) key
@@ -1493,7 +1576,9 @@ def test_all_zero_cas_change_frame_never_reaches_queue(monkeypatch):
         _patch_connect(monkeypatch, fake)
         ws = SFeedWebSocket(url="wss://fake/feed")
         await ws.connect()
-        ws._handle_binary_frame(_cas_change_frame(1333, 0, 0, 0))  # all zero -- dropped
+        ws._handle_binary_frame(
+            _cas_change_frame(1333, 0, 0, 0, timestamp=0)
+        )  # all zero -- dropped
         ws._handle_binary_frame(_mini_frame(11536, 150050))  # real data -- delivered
         msg = await asyncio.wait_for(ws._message_queue.get(), timeout=1.0)
         assert ws._message_queue.empty()  # nothing else queued -- the zero frame was dropped
@@ -1503,6 +1588,41 @@ def test_all_zero_cas_change_frame_never_reaches_queue(monkeypatch):
     msg = asyncio.run(run())
     assert msg.type == "scrip_lite"
     assert msg.instrument_token == "11536"
+
+
+def test_index_cas_change_frame_reaches_queue_despite_zero_imbalance_fields(monkeypatch):
+    """An index's own CAS packet has no order book, so ref_price/
+    imbalance_qty/imbalance_qty_at_market are always zero -- but
+    timestamp/index_name are populated (confirmed from a real packet). Must
+    still be delivered, not dropped by the all-zero check, and its
+    trading_symbol resolves via its own index_name field."""
+
+    async def run():
+        fake = FakeAsyncWS(incoming=[_AUTH_OK])
+        _patch_connect(monkeypatch, fake)
+        ws = SFeedWebSocket(url="wss://fake/feed")
+        await ws.connect()
+        ws._trading_symbols = {"nse_cm|Nifty 50": "Nifty 50-IN"}
+        ws._handle_binary_frame(
+            _cas_change_frame(
+                4247863880,
+                0,
+                0,
+                0,
+                timestamp=1796281145,
+                cts_vwap_paise=2346390,
+                index_name=b"Nifty 50",
+            )
+        )
+        msg = await asyncio.wait_for(ws._message_queue.get(), timeout=1.0)
+        await ws.close()
+        return msg
+
+    msg = asyncio.run(run())
+    assert msg.type == "cas_change"
+    assert msg.instrument_token == "4247863880"
+    assert msg.index_name == "Nifty 50"
+    assert msg.trading_symbol == "Nifty 50-IN"
 
 
 def test_legacy_cas_change_frame_does_not_crash_the_receive_loop(monkeypatch):

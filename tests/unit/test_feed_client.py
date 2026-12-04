@@ -108,6 +108,7 @@ def test_auth_frame_fields():
     frame = ws._build_auth_frame()
     assert frame["user"] == "neome"
     assert frame["auth"] == "1"
+    assert frame["token"] is None
     assert frame["format"] == "native_batch"
     assert frame["source"] == "NEOTRADEAPI"
     assert frame["platform"] == "Web"
@@ -115,6 +116,15 @@ def test_auth_frame_fields():
     assert frame["sdk_version"] == 2
     assert frame["sessionValidation"] is False
     assert isinstance(frame["conn_req_time"], int)
+
+
+def test_auth_frame_includes_access_token_as_token_field():
+    ws = SFeedWebSocket(access_token="trade-token-123")
+    ws._ws = FakeWebSocket()
+    ws._connected = True
+    ws._stopped = False
+    frame = ws._build_auth_frame()
+    assert frame["token"] == "trade-token-123"
 
 
 def test_subscribe_index_event_name():

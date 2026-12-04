@@ -853,6 +853,14 @@ def _summarize_cas_change_messages(messages):
     subscribe_scrips()/subscribe_depth() -- not a separate subscription --
     so it's easy to miss among everything else in the feed; this makes it
     visible on its own.
+
+    Includes timestamp/cts_vwap/index_name -- added to the wire packet
+    after ref_price/imbalance_qty/imbalance_qty_at_market. Whether/when
+    index_name gets populated on a stock's CAS message is still being
+    verified against the real backend -- printing it here (even when
+    empty) makes that directly visible instead of requiring a separate
+    check. See _ws_index_cas_test() for a direct check of whether the
+    exchange ever sends a CAS message for an index itself.
     """
     cas_changes = [m for m in messages if m.type == "cas_change"]
     print(f"\n[CAS CHANGE] {len(cas_changes)} message(s):")
@@ -860,7 +868,9 @@ def _summarize_cas_change_messages(messages):
         print(
             f"  {msg.trading_symbol} ({msg.instrument_token}): "
             f"ref_price={msg.ref_price} imbalance_qty={msg.imbalance_qty} "
-            f"imbalance_qty_at_market={msg.imbalance_qty_at_market}"
+            f"imbalance_qty_at_market={msg.imbalance_qty_at_market} "
+            f"timestamp={msg.timestamp} cts_vwap={msg.cts_vwap} "
+            f"index_name={msg.index_name!r}"
         )
     return cas_changes
 
@@ -1058,6 +1068,81 @@ def _ws_market_unsubscribe_test():
     return _test
 
 
+def _ws_index_cas_test(index_tokens, duration=10):
+    """Subscribe to `index_tokens` via subscribe_index() only, then collect
+    messages for `duration` seconds.
+
+    Checks whether any cas_change message's "exchange_segment|index_name"
+    (the wire-level index_name field, not the enriched trading_symbol)
+    matches a subscribed index's own "exchange_segment|inputtoken" -- same
+    key shape as the subscribeIndices request itself.
+
+    Returns a callable suitable for runner.run_test().
+    """
+
+    def _test():
+        async def _run():
+            runner.ws_messages.clear()
+            runner.ws_error = None
+
+            ws = runner.client.create_websocket()
+            ws.on_message = runner.on_ws_message
+            ws.on_error = runner.on_ws_error
+            print(f"\n[WEBSOCKET URL] SFeed: {ws.url}")
+            _trace_ws_login(ws)
+
+            await ws.connect()
+            _trace_ws_frames(ws)
+
+            await ws.subscribe_index(index_tokens)
+            print(f"\nSubscribed (index) to {len(index_tokens)} token(s)")
+
+            print(f"\nReceiving ({duration} seconds)...")
+            await _collect_for(ws, duration, on_message=runner.on_ws_message)
+
+            await ws.close()
+
+        asyncio.run(_run())
+
+        if runner.ws_error:
+            raise RuntimeError(f"WebSocket error: {runner.ws_error}")
+
+        index_messages = [m for m in runner.ws_messages if m.type == "index"]
+        print(f"\n[INDEX] {len(index_messages)} message(s)")
+
+        subscribed_index_keys = {f"{t.exchange_segment}|{t.instrument_token}" for t in index_tokens}
+
+        cas_changes = _summarize_cas_change_messages(runner.ws_messages)
+        cas_with_index_name = [m for m in cas_changes if m.index_name]
+        print(
+            f"\n[CAS index_name] values seen: {sorted({m.index_name for m in cas_with_index_name})}"
+        )
+        cas_for_index_subject = [
+            m
+            for m in cas_changes
+            if m.index_name and f"{m.exchange_segment}|{m.index_name}" in subscribed_index_keys
+        ]
+
+        print(
+            f"\n[INDEX CAS CHECK] cas_change message(s) whose "
+            f"exchange_segment|index_name matches a subscribed index's own "
+            f"exchange_segment|inputtoken: {len(cas_for_index_subject)}"
+        )
+        if not cas_for_index_subject:
+            print("      No cas_change message was received for the index itself.")
+
+        return {
+            "index_tokens": len(index_tokens),
+            "messages_received": len(runner.ws_messages),
+            "index_messages_received": len(index_messages),
+            "cas_change_messages_received": len(cas_changes),
+            "cas_with_index_name": len(cas_with_index_name),
+            "cas_for_index_subject": len(cas_for_index_subject),
+        }
+
+    return _test
+
+
 # LTP subscribe / unsubscribe (touchline feed)
 # SFeedCasChange (message_code 104) can arrive here too, alongside normal
 # scrip data -- _ws_subscribe_test() reports it separately in the response
@@ -1121,6 +1206,20 @@ runner.run_test(
     "WEBSOCKET MARKET UNSUBSCRIBE",
     _ws_market_unsubscribe_test(),
     request_params={"event": "unsubscribeExchange"},
+)
+
+# Diagnostic: does the backend ever send a cas_change message whose
+# subject is the index itself (as opposed to index_name appearing as a
+# field inside a stock's cas_change message)?
+runner.run_test(
+    "WEBSOCKET INDEX + CAS CHECK",
+    _ws_index_cas_test(
+        [WsToken("nse_cm", "Nifty 50")],
+        duration=10,
+    ),
+    request_params={
+        "index_inputtoken": ["nse_cm|Nifty 50"],
+    },
 )
 
 # ---------------------------

@@ -33,6 +33,7 @@ from neo_api_client.websocket.feed.exceptions import (
 )
 from neo_api_client.websocket.feed.models import (
     EXCHANGE_NAME_TO_ID,
+    SFeedCasChange,
     SFeedIndex,
     SFeedMarketStatus,
     SFeedMessage,
@@ -100,6 +101,19 @@ _SNAPSHOT_EVENTS = {
 }
 
 
+def _subscribe_extra_fields(intent: str) -> dict | None:
+    """Extra frame fields required for a given subscription intent,
+    merged into the subscribe/snapshot frame by ``_send_subscribe``.
+
+    Only ``"index"`` carries one today: ``"auction": False``, required by
+    ``subscribeIndices``/``snapshotIndices``. No other intent sends this
+    field.
+    """
+    if intent == "index":
+        return {"auction": False}
+    return None
+
+
 class SFeedWebSocket:
     """Async/await WebSocket client for the SFeed ``native_batch`` feed.
 
@@ -138,8 +152,10 @@ class SFeedWebSocket:
         """Initialize the client.
 
         Args:
-            access_token: Session token (retained for compatibility; the feed
-                uses the ``user``/``auth`` credentials below, not this token).
+            access_token: Trade token (the ``token`` field from the
+                ``totp_validate()`` response). Sent as ``token`` in the
+                native_batch auth frame, alongside the ``user``/``auth``
+                credentials below.
             sid: Session id. Also used as the default ``auth`` credential (see
                 ``auth`` below) — some endpoints (e.g. the beta feed) reject
                 the connection a few seconds in if ``auth`` doesn't match a
@@ -494,6 +510,7 @@ class SFeedWebSocket:
         return {
             "user": self.user,
             "auth": self.auth,
+            "token": self.access_token,
             "format": "native_batch",
             "source": self.source,
             "platform": self.platform,
@@ -628,7 +645,12 @@ class SFeedWebSocket:
         not by the numeric ``instrument_token`` the server resolves them to in
         the streamed message -- the subscribe ack's ``trading_symbols`` map is
         keyed by that name, so index messages fall back to a name-keyed lookup
-        when the token-keyed one misses.
+        when the token-keyed one misses. A CasChange about an index carries
+        that same name directly in its own ``index_name`` field, so it gets
+        the same name-keyed fallback independently -- it does not depend on
+        an SFeedIndex message for the same token having been seen first (CAS
+        and index packets for the same instrument can arrive in either
+        order within a batch).
         """
         if isinstance(message, SFeedMarketStatus):
             return None
@@ -636,6 +658,8 @@ class SFeedWebSocket:
         symbol = self._trading_symbols.get(key)
         if symbol is None and isinstance(message, SFeedIndex):
             symbol = self._trading_symbols.get(f"{message.exchange_segment}|{message.name}")
+        if symbol is None and isinstance(message, SFeedCasChange) and message.index_name:
+            symbol = self._trading_symbols.get(f"{message.exchange_segment}|{message.index_name}")
         return symbol
 
     def _ack_deadline_passed(self) -> bool:
@@ -863,7 +887,9 @@ class SFeedWebSocket:
                     for token, intent in list(self._subscriptions):
                         by_intent.setdefault(intent, []).append(token)
                     for intent, tokens in by_intent.items():
-                        await self._send_subscribe(_SUBSCRIBE_EVENTS[intent], tokens)
+                        await self._send_subscribe(
+                            _SUBSCRIBE_EVENTS[intent], tokens, _subscribe_extra_fields(intent)
+                        )
                     if self._exchange_subscribed:
                         await self._ws.send(json.dumps({"event": "subscribeExchange"}))
                     # Only now -- socket reconnected AND every subscription
@@ -890,12 +916,19 @@ class SFeedWebSocket:
         """Build the comma-separated ``<exchange>|<token>`` list for a frame."""
         return ",".join(t.inputtoken for t in tokens)
 
-    async def _send_subscribe(self, event: str, tokens: list[WsToken]) -> None:
+    async def _send_subscribe(
+        self, event: str, tokens: list[WsToken], extra_fields: dict | None = None
+    ) -> None:
         """Send a batched subscribe frame (all tokens in one ``inputtoken``).
 
         ``ack_symbol: true`` asks the server to return the trading-symbol
         acknowledgement (message_code 1109) mapping each ``exchange|token`` to
         its trading symbol, which enriches subsequent feed messages.
+
+        ``extra_fields``, if given, are merged into the frame after the
+        standard fields above -- currently used to add ``"auction": False``
+        to ``subscribeIndices`` frames (required by the index subscription
+        protocol; not sent for any other intent).
 
         Data frames delivered by the receive loop while this ack is
         outstanding are held back (see ``_handle_binary_frame`` /
@@ -910,13 +943,14 @@ class SFeedWebSocket:
         self._acks_outstanding += 1
         self._ack_pending = True
         self._ack_deadline = time.monotonic() + self.ack_wait_timeout
-        await self._ws.send(
-            json.dumps({
-                "event": event,
-                "inputtoken": self._inputtoken(tokens),
-                "ack_symbol": True,
-            })
-        )
+        frame = {
+            "event": event,
+            "inputtoken": self._inputtoken(tokens),
+            "ack_symbol": True,
+        }
+        if extra_fields:
+            frame.update(extra_fields)
+        await self._ws.send(json.dumps(frame))
 
     async def _wait_for_subscribe_ack(self) -> None:
         """Wait briefly for the subscribe acknowledgement sent by ``_send_subscribe``.
@@ -986,7 +1020,9 @@ class SFeedWebSocket:
             )
 
         try:
-            await self._send_subscribe(_SUBSCRIBE_EVENTS[intent], tokens)
+            await self._send_subscribe(
+                _SUBSCRIBE_EVENTS[intent], tokens, _subscribe_extra_fields(intent)
+            )
             self._subscriptions.update(new_pairs)
         except SubscriptionError:
             raise
@@ -1062,7 +1098,12 @@ class SFeedWebSocket:
         await self._unsubscribe(tokens, "full_depth")
 
     async def subscribe_index(self, tokens: list[WsToken]) -> None:
-        """Subscribe to index data."""
+        """Subscribe to index data.
+
+        Sends ``{"event": "subscribeIndices", "inputtoken": ..., "ack_symbol": true,
+        "auction": false}`` -- the ``"auction"`` field is required by this
+        intent specifically; no other subscribe_*() method sends it.
+        """
         await self._subscribe(tokens, "index")
 
     async def unsubscribe_index(self, tokens: list[WsToken]) -> None:
@@ -1113,7 +1154,7 @@ class SFeedWebSocket:
         if event is None:
             raise SubscriptionError(f"Snapshot not supported for intent '{intent}'")
         try:
-            await self._send_subscribe(event, tokens)
+            await self._send_subscribe(event, tokens, _subscribe_extra_fields(intent))
         except Exception as e:
             raise SubscriptionError(f"Failed to snapshot ({intent}): {e}") from e
 

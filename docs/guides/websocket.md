@@ -129,6 +129,11 @@ Every subscribe/unsubscribe call **batches all tokens into a single frame**.
 batched one. Like the token-based subscriptions, it's automatically re-sent after a
 reconnect.
 
+`subscribe_index()` additionally sends `"auction": false` in its frame —
+`{"event": "subscribeIndices", "inputtoken": ..., "ack_symbol": true, "auction": false}`
+— required by this intent specifically; no other `subscribe_*()` method
+sends this field.
+
 Each has a matching `unsubscribe_*` method. A one-time snapshot is available via
 `snapshot(tokens, intent="scrips")` (intents: `scrips`, `scrips_lite`, `depth`, `index`).
 Like `subscribe_scrips()` etc., `snapshot()` also waits for its subscribe
@@ -274,25 +279,31 @@ async for message in ws:
 
 Fields: `ref_price` and `cts_vwap` (both scaled by the per-exchange divider,
 like every other price field), `imbalance_qty`, `imbalance_qty_at_market`,
-`timestamp`, `index_name` (empty string for a per-stock CAS update that
-isn't tied to a specific index).
+`timestamp`, `index_name`.
 
 `timestamp`/`cts_vwap`/`index_name` are only populated when the backend
 sends the updated (longer) CAS packet — not every backend has cut over to
 it yet. On a backend still sending the legacy packet, these three fields
 are left at their zero values (`0`, `0.0`, `""`) rather than the message
-being dropped or an error being raised. Even on a backend sending the
-updated packet, `index_name` additionally requires an active
-[`subscribe_index()`](#subscription-api) subscription for that index —
-it stays `""` otherwise (`subscribe_scrips()`/`subscribe_depth()` alone
-is not enough).
+being dropped or an error being raised.
+
+An **index subscribed via [`subscribe_index()`](#subscription-api)** gets
+its own CAS update too, with `instrument_token` equal to that index's own
+(server-resolved) token and `index_name` set to the index's name (e.g.
+`"Nifty 50"`) — confirmed from a real backend packet. A per-stock CAS
+update (from `subscribe_scrips()`/`subscribe_depth()`) has `index_name`
+empty — it is not populated just because an index subscription happens to
+also be active on the same connection.
 
 Only meaningful during the CAS window — outside it, the exchange still
 broadcasts this packet but with `ref_price`, `imbalance_qty`, and
-`imbalance_qty_at_market` all zero. The SDK drops that case entirely (you
-never see it via `async for`/`on_message`) rather than delivering a message
-with nothing useful in it. A message with only *some* of those three at
-zero is still delivered — it's only dropped when all three are zero.
+`imbalance_qty_at_market` all zero. The SDK drops a packet only when
+*every* field — `ref_price`, `imbalance_qty`, `imbalance_qty_at_market`,
+`timestamp`, `cts_vwap`, and `index_name` — is zero/empty, rather than
+delivering a message with nothing useful in it. An index's own CAS update
+always has `ref_price`/`imbalance_qty`/`imbalance_qty_at_market` at zero
+(an index has no order book), so it's kept on the strength of its
+`timestamp`/`cts_vwap`/`index_name` alone.
 
 ### `SFeedMarketStatus`
 
@@ -419,7 +430,12 @@ Details:
   lookup for index messages), so `trading_symbol` still resolves correctly;
   this is only worth knowing if you're inspecting `ws.trading_symbols`
   directly and wondering why an index's entry is keyed by name rather than
-  by the `instrument_token` on the messages you receive for it.
+  by the `instrument_token` on the messages you receive for it. An index's
+  own `SFeedCasChange` update gets the same name-keyed fallback, using the
+  name from its own `index_name` field rather than depending on an
+  `SFeedIndex` message for the same token having been seen first (CAS and
+  index packets for the same instrument can arrive in either order within
+  a batch).
 - On **unsubscribe**, a token's entry is removed once it is no longer subscribed
   under any feed level (so unsubscribing touch line while depth is still active
   keeps the symbol).
@@ -434,6 +450,7 @@ Details:
 |----------|---------|---------|
 | `url` | `wss://sfeed.kotaksecurities.com/apifeed` | Feed endpoint (auto-resolved per account; see note above — pass explicitly to override) |
 | `user` / `auth` | `ucc` / `sid` | SFeed credentials — `user` is your UCC, `auth` is your `sid` (both from the `totp_validate()` response), auto-filled from your session; no need to set these yourself |
+| `access_token` | `edit_token` | Trade token (`token` field from the `totp_validate()` response), sent as `token` in the auth frame; auto-filled from your session |
 | `source` / `platform` / `version` / `sdk_version` / `sdk_date` | `"NEOTRADEAPI"` / internal defaults | Client/build identification sent to the feed. `source` is always `"NEOTRADEAPI"` — no need to change these |
 | `session_validation` | `False` | `sessionValidation` auth field |
 | `reconnect_delay` | `5` | Seconds between reconnect attempts (also used between initial connect retries) |

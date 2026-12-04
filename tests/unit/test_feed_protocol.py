@@ -350,14 +350,45 @@ def test_decode_cas_change_negative_imbalance_qty():
 
 def test_decode_cas_change_all_zero_dropped():
     """Outside the CAS window, the exchange still broadcasts this packet but
-    with ref_price/imbalance_qty/imbalance_qty_at_market all zero -- carries
-    no real information, so it's dropped (decode_packet returns None)
-    rather than delivering a meaningless message."""
+    with every field zero/blank -- carries no real information, so it's
+    dropped (decode_packet returns None) rather than delivering a
+    meaningless message."""
     msg = decode_packet(
-        _cas_change_packet(ref_price=0, imbalance_qty=0, imbalance_qty_at_market=0),
+        _cas_change_packet(
+            ref_price=0,
+            imbalance_qty=0,
+            imbalance_qty_at_market=0,
+            timestamp=0,
+            cts_vwap=0,
+            index_name=b"",
+        ),
         DIVIDERS,
     )
     assert msg is None
+
+
+def test_decode_cas_change_kept_when_only_index_name_is_present():
+    """An index's own CAS packet has no order book, so
+    ref_price/imbalance_qty/imbalance_qty_at_market are always zero -- but
+    timestamp/cts_vwap/index_name are populated (confirmed from a real
+    packet). Must not be dropped by the all-zero check."""
+    msg = decode_packet(
+        _cas_change_packet(
+            ref_price=0,
+            imbalance_qty=0,
+            imbalance_qty_at_market=0,
+            timestamp=1796281145,
+            cts_vwap=2346390,
+            index_name=b"Nifty 50",
+        ),
+        DIVIDERS,
+    )
+    assert msg is not None
+    assert msg.ref_price == 0
+    assert msg.imbalance_qty == 0
+    assert msg.imbalance_qty_at_market == 0
+    assert msg.timestamp == 1796281145
+    assert msg.index_name == "Nifty 50"
 
 
 def test_decode_cas_change_not_dropped_when_only_some_fields_are_zero():

@@ -254,11 +254,11 @@ def _decode_cas_change(packet: bytes, exchange: str, divider: int) -> SFeedCasCh
     broadcasts this packet but with ref_price, imbalance_qty, and
     imbalance_qty_at_market all zero, which carries no real information.
     Dropped (returns None) in that case rather than delivering a message
-    with nothing useful in it. (The drop check intentionally still only
-    looks at these original three fields, not the newer timestamp/cts_vwap/
-    index_name -- whether those are reliably zero outside the CAS window
-    too hasn't been confirmed, so changing the check could start dropping
-    or keeping messages incorrectly.)
+    with nothing useful in it -- unless timestamp/cts_vwap/index_name carry
+    real data (confirmed on an index's own CAS packet: ref_price/
+    imbalance_qty/imbalance_qty_at_market are always zero for an index --
+    it has no order book -- while timestamp/cts_vwap/index_name are
+    populated), in which case the packet is kept.
     """
     available = len(packet) - HEADER_SIZE
 
@@ -286,7 +286,14 @@ def _decode_cas_change(packet: bytes, exchange: str, divider: int) -> SFeedCasCh
     else:
         return None  # too short even for the legacy 4 fields -- malformed
 
-    if ref_price == 0 and imbalance_qty == 0 and imbalance_qty_at_market == 0:
+    if (
+        ref_price == 0
+        and imbalance_qty == 0
+        and imbalance_qty_at_market == 0
+        and timestamp_val == 0
+        and cts_vwap_val == 0
+        and not index_name_val
+    ):
         return None
 
     return SFeedCasChange(

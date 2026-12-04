@@ -4,6 +4,14 @@ All notable changes to this project are documented in this file.
 
 ## [3.0.14] - 2026-11-30
 
+### New
+- **`SFeedCasChange` (CAS, message code 104) gains three fields**:
+  `timestamp`, `cts_vwap`, and `index_name`. Populated when the backend
+  sends the updated (84-byte) CAS packet; left at their zero defaults
+  (`0`, `0.0`, `""`) on the legacy (48-byte) packet some backends still
+  send. An index subscribed via `subscribe_index()` gets its own CAS
+  update, with `index_name` set to that index's name.
+
 ### Fixes
 - **`SFeedWebSocket` (market-data feed) reconnect could retry forever and
   leak sockets** — reported by a customer reproducing it against a fake
