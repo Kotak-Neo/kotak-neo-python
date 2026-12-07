@@ -13,6 +13,22 @@ All notable changes to this project are documented in this file.
   update, with `index_name` set to that index's name.
 
 ### Fixes
+- **`quotes()` could return `lstup_time` as a formatted date string from
+  last century** instead of the documented epoch-seconds value — reported
+  by a customer seeing `"Mon Jan 01 1900 05:21:10 GMT+0521 (India Standard
+  Time)"` for a never-updated F&O contract. The backend sometimes sends a
+  JavaScript `Date.toString()` string instead of epoch seconds, and sends
+  that exact string as the exchange's 1900 "blank" placeholder date for an
+  instrument that's never had an update. `lstup_time` is now always
+  normalized to an epoch-seconds string: a parseable date string converts
+  to its epoch value, the 1900 placeholder (or any other negative value)
+  normalizes to `"0"` — the same convention SFeed's `last_update_time`
+  already uses for the same "no value yet" case — and an already-epoch
+  value passes through unchanged. Parsing doesn't depend on locale. The
+  `quotes_received`/`quotes_response_raw` logs still show the raw backend
+  value for diagnosing any future unrecognized shape (logged as
+  `quotes_lstup_time_unrecognized`). See
+  [quotes.md](docs/functions/market_data/quotes.md#response-fields).
 - **`SFeedWebSocket` (market-data feed) reconnect could retry forever and
   leak sockets** — reported by a customer reproducing it against a fake
   WebSocket server. Three related issues in the same reconnect path:

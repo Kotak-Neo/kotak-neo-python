@@ -157,7 +157,11 @@ def test_get_quotes_logs_per_quote_summary_at_info_and_raw_body_at_debug(
 
     response = QuotesAPI(api_client).get_quotes(instrument_tokens=instrument_tokens)
 
-    assert response == [quote]
+    # The returned lstup_time is normalized (see test_quotes_lstup_time.py)
+    # -- the 1900 placeholder becomes "0" -- but the logs below must still
+    # show exactly what the backend sent.
+    assert response[0]["lstup_time"] == "0"
+    assert response[0]["exchange_token"] == "127150"
 
     assert len(info_calls) == 1
     event, kw = info_calls[0]

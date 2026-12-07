@@ -175,6 +175,7 @@ Commonly used `exchange_segment` values are `nse_cm`, `nse_com`, `bse_cm`, `nse_
 | `exchange_token` | string | Instrument token |
 | `display_symbol` | string | Display symbol (e.g., HDFCBANK-EQ) |
 | `exchange` | string | Exchange segment |
+| `lstup_time` | string | Last update time, epoch seconds. The backend sometimes sends a JS `Date.toString()` string instead (e.g. for a never-updated F&O contract, its 1900 "blank" placeholder date) -- the SDK always normalizes this to an epoch-seconds string before returning, converting a parseable date string to its epoch value and any negative/placeholder value to `"0"` (the same convention WebSocket feed messages use for "no value yet"). |
 | `ltp` | string | Last Traded Price |
 | `last_traded_quantity` | string | Last traded quantity |
 | `total_buy` | string | Total buy quantity |
