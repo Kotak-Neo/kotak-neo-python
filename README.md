@@ -17,7 +17,7 @@ Official Python SDK for Kotak Neo Trading APIs - a modern, well-tested trading c
 ✅ **Order Management** - Place, modify, cancel orders (Regular/AMO)  
 ✅ **Portfolio & Positions** - Real-time holdings, positions, and limits, with correct average price/P&L computed automatically for carry-forward positions  
 ✅ **Market Data** - Live quotes, scrip master, search functionality, expiries, option chain, and historical candle data  
-✅ **SFeed WebSocket Streaming** - Modern async/await live market feed with typed messages, enriched with `trading_symbol`  
+✅ **SFeed WebSocket Streaming** - Modern async/await live market feed with typed messages, enriched with `trading_symbol` (backend-enforced limit of 5 concurrent connections per account — see [docs](https://github.com/Kotak-Neo/kotak-neo-python/blob/main/docs/guides/websocket.md#connection-limit))  
 ✅ **HTTP/2 Transport** - REST calls use HTTP/2 (via httpx) with automatic HTTP/1.1 fallback  
 ✅ **Optional Reliability Utilities** - Opt-in rate limiting, plus retry and circuit-breaker helpers  
 ✅ **Enhanced Logging** - Rotating log file with REST/WebSocket tracking and automatic masking of sensitive data  

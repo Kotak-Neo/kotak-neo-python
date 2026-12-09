@@ -2131,3 +2131,40 @@ def test_close_during_resubscribe_stops_reconnect_and_does_not_reconnect_again(m
     assert stopped is True
     assert connected is False
     assert reconnected_socket_closed is True  # the reconnected socket was torn down, not leaked
+
+
+def test_close_cancels_a_still_running_disconnect_task_deterministically():
+    """close() must cancel self._disconnect_task and wait for it when it's
+    still running elsewhere (not done, not the task calling close()).
+
+    test_close_during_resubscribe_stops_reconnect_and_does_not_reconnect_again
+    above exercises this through a real reconnect race, which depends on
+    _handle_disconnect()'s re-subscribe step still being in flight at the
+    exact moment close() runs -- timing-sensitive enough that a slower/
+    busier machine can let that task finish on its own first, skipping the
+    cancel path. This test instead pins _disconnect_task to a task that
+    only ever completes via cancellation, so the cancel-and-await branch is
+    hit every run regardless of scheduling."""
+
+    async def run():
+        ws = SFeedWebSocket(url="wss://fake/feed")
+        ws._connected = True
+
+        cancelled = asyncio.Event()
+
+        async def fake_reconnect_in_progress():
+            try:
+                await asyncio.sleep(10)
+            except asyncio.CancelledError:
+                cancelled.set()
+                raise
+
+        ws._disconnect_task = asyncio.create_task(fake_reconnect_in_progress())
+        await asyncio.sleep(0)  # let it actually start running before close()
+
+        await asyncio.wait_for(ws.close(), timeout=2.0)
+        return cancelled.is_set(), ws._disconnect_task.cancelled()
+
+    task_was_cancelled, task_reports_cancelled = asyncio.run(run())
+    assert task_was_cancelled is True
+    assert task_reports_cancelled is True

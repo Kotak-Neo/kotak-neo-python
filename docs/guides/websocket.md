@@ -111,6 +111,30 @@ WsToken("nse_fo", "44498")  # F&O contract
 
 `WsToken` is immutable (hashable), so it can be used in sets and as dict keys.
 
+## Connection limit
+
+The backend allows at most **5 concurrent SFeed connections per account**
+(UCC). This is enforced server-side, not by the SDK. Opening a 6th
+connection does not get rejected — instead, the **oldest** of the 5
+already-open connections is dropped by the server to make room for it.
+
+- Each `create_websocket()` call (or each `async with` block) opens its own
+  connection, so this limit is reached by, e.g., five concurrent scripts/
+  notebooks/processes authenticated under the same account, not by having
+  many subscriptions on one connection (see [Subscription
+  limit](#subscription-limit) for that separate cap).
+- The dropped connection sees a normal server-initiated close — the SDK's
+  own [auto-reconnect](#error-handling) will try to reconnect it like any
+  other disconnect, which immediately becomes the newest connection and
+  drops whichever one is then oldest, so repeatedly reconnecting past the
+  5-connection limit just cycles which connection is down, rather than
+  eventually settling once more connections stay open than the backend
+  allows.
+- If you need more than 5 live connections at once, multiplex subscriptions
+  onto fewer connections instead (a single connection's subscription budget
+  is 3000 tokens — see above) rather than opening one connection per
+  instrument or per small group of instruments.
+
 ## Subscription API
 
 Every subscribe/unsubscribe call **batches all tokens into a single frame**.

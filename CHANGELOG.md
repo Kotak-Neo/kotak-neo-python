@@ -5,6 +5,13 @@ All notable changes to this project are documented in this file.
 ## [3.0.14] - 2026-11-30
 
 ### New
+- **Documented the backend's SFeed connection limit**: at most 5 concurrent
+  SFeed WebSocket connections are allowed per account. Opening a 6th
+  doesn't get rejected — the server drops the *oldest* already-open
+  connection instead. This is a backend-enforced limit, not new SDK
+  behavior; see [SFeed guide → Connection
+  limit](docs/guides/websocket.md#connection-limit) and [market_feed.md →
+  Connection limit](docs/functions/websocket/market_feed.md#connection-limit).
 - **`SFeedCasChange` (CAS, message code 104) gains three fields**:
   `timestamp`, `cts_vwap`, and `index_name`. Populated when the backend
   sends the updated (84-byte) CAS packet; left at their zero defaults

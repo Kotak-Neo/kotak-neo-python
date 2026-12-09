@@ -102,6 +102,14 @@ would exceed the limit raises `SubscriptionError` and sends nothing. Use
 `ws.subscription_count` to check current usage; configure the cap with
 `max_subscriptions` (see the [SFeed guide](../../guides/websocket.md#configuration)).
 
+### Connection limit
+
+The backend allows at most **5 concurrent SFeed connections per account**. This
+is separate from the subscription limit above and is enforced by the server,
+not the SDK: opening a 6th connection doesn't get rejected — the **oldest**
+already-open connection is dropped instead. See [SFeed guide → Connection
+limit](../../guides/websocket.md#connection-limit) for details.
+
 ## Unsubscribe
 
 Each subscribe method has a matching `unsubscribe_*`. All tokens are sent in a single
