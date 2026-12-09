@@ -46,7 +46,7 @@ classifiers = [
 
 dependencies = [
     "numpy>=1.26,<3",
-    "pandas>=2.2,<3",
+    "pandas>=2.2,<4",
     "PyJWT>=2.10.1,<3",
     # HTTP/2-capable REST transport (Kotak endpoints negotiate h2 via ALPN)
     "httpx[http2]>=0.27,<1",

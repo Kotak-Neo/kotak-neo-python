@@ -47,6 +47,14 @@ All notable changes to this project are documented in this file.
     `close()` now cancels any in-progress reconnect before cleaning up the
     socket, so the client reliably stays closed.
 
+### Dependencies
+- `pandas`'s upper bound raised from `<3` to `<4` — pandas 3.x (tested
+  against 3.1.2) has no effect on this SDK's usage (`read_csv`,
+  `to_datetime`, `to_timedelta`, column assignment/filtering in
+  `search_scrip()`'s scrip-master loading); full test suite, ruff, and
+  bandit all pass unchanged against it. Every other direct dependency's
+  existing range already covers its current latest release.
+
 ## [3.0.13] - 2026-10-28
 
 ### New
