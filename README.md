@@ -6,9 +6,8 @@ Official Python SDK for Kotak Neo Trading APIs - a modern, well-tested trading c
 [![PyPI Version](https://img.shields.io/badge/pypi-v3.0.14-green.svg)](https://pypi.org/project/kotakneoapi/)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/Kotak-Neo/kotak-neo-python/blob/main/LICENSE)
 
-> **This is the actively maintained Python SDK**, superseding
-> [`kotak-neo-api-v2`](https://github.com/Kotak-Neo/kotak-neo-api-v2) (now legacy).
-> Already on `kotak-neo-api-v2`? See the
+> **This is the actively maintained Python SDK**, superseding the legacy
+> `neo-api-client` package. Already on `neo-api-client`? See the
 > **[Migration Guide](https://github.com/Kotak-Neo/kotak-neo-python/blob/main/docs/guides/MIGRATION.md)**.
 
 ## Features
