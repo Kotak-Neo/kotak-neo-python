@@ -536,15 +536,15 @@ print(
 search_scrip_response = runner.run_test(
     "SEARCH SCRIP",
     lambda: runner.client.search_scrip(
-        exchange_segment="bfo",
-        symbol="sensex",
-        expiry="27AUG2026",
+        exchange_segment="nfo",
+        symbol="nifty 50",
+        expiry="15DEC2026",
         ignore_50multiple=False,
     ),
     request_params={
-        "exchange_segment": "bfo",
-        "symbol": "sensex",
-        "expiry": "18AUG2026",
+        "exchange_segment": "nfo",
+        "symbol": "nifty 50",
+        "expiry": "15DEC2026",
         "ignore_50multiple": False,
     },
 )
