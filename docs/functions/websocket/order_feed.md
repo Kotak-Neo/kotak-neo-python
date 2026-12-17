@@ -30,6 +30,10 @@ handshake string — this is handled for you:
 {type:cn,Authorization:<edit_token>,Sid:<edit_sid>,src:WEB}
 ```
 
+`Authorization` carries your trade token — the JWT from `totp_validate()`'s
+`token` field, stored as `edit_token` — and `Sid` is the session ID from
+that same response.
+
 The server replies with a connection acknowledgement (`{"ak":"ok","type":"cn",...}`),
 which the client consumes internally — it is not surfaced as a message.
 

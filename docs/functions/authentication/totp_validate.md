@@ -83,6 +83,10 @@ except Exception as e:
 | `isNRI` | boolean | Whether user is NRI (Non-Resident Indian) |
 | `dormancyStatus` | string | Account dormancy status |
 
+`token` (the JWT above, stored as `edit_token`) is what authenticates both
+WebSocket feeds — see [`access_token` in SFeed](../../guides/websocket.md#configuration)
+and [`Authorization` in Order Feed](../websocket/order_feed.md#endpoint--authentication).
+
 ### Error response
 
 A blank/missing `mpin` is rejected client-side (no network call), using the same error shape the backend itself returns for this case:
