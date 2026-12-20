@@ -65,7 +65,7 @@ async def _collect_for(ws, seconds, on_message=None):
             break
         try:
             message = await asyncio.wait_for(ws.__anext__(), timeout=remaining)
-        except (asyncio.TimeoutError, StopAsyncIteration):
+        except (TimeoutError, StopAsyncIteration):
             break
         count += 1
         if on_message:

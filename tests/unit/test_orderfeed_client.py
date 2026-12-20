@@ -1104,7 +1104,7 @@ def test_anext_does_not_recurse_past_python_stack_limit(monkeypatch):
             calls["n"] += 1
             if calls["n"] < 500:
                 aw.close() if hasattr(aw, "close") else None
-                raise asyncio.TimeoutError
+                raise TimeoutError
             return await real_wait_for(aw, timeout)
 
         monkeypatch.setattr(_client_mod.asyncio, "wait_for", fake_wait_for)

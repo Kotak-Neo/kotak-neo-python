@@ -65,7 +65,7 @@ async def _collect_for(ws, seconds, on_message=None):
             break
         try:
             message = await asyncio.wait_for(ws.__anext__(), timeout=remaining)
-        except (asyncio.TimeoutError, StopAsyncIteration):
+        except (TimeoutError, StopAsyncIteration):
             break
         count += 1
         if on_message:
@@ -570,13 +570,13 @@ search_scrip_nse_com_response = runner.run_test(
     lambda: runner.client.search_scrip(
         exchange_segment="nse_com",
         symbol="crudeoil",
-        expiry="10NOV2026",
+        expiry="08JAN2027",
         ignore_50multiple=False,
     ),
     request_params={
         "exchange_segment": "nse_com",
         "symbol": "crudeoil",
-        "expiry": "10NOV2026",
+        "expiry": "08JAN2027",
         "ignore_50multiple": False,
     },
 )

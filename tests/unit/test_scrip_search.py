@@ -85,7 +85,7 @@ def test_scrip_search_nse_fo(api_client, requests_mock):
     requests_mock.get(url, json=mock_response, status_code=200)
 
     # Mock CSV download - provide complete data for FO segment
-    csv_content = "pSymbol,pTrdSymbol,pExchSeg,pSymbolName,pOptionType,dStrikePrice;,pExpiryDate,pInstType\nNIFTY24JUN22000CE,NIFTY24JUN22000CE,nse_fo,NIFTY,CE,2200000,1718928000,OPTIDX"
+    csv_content = "pSymbol,pTrdSymbol,pExchSeg,pSymbolName,pOptionType,dStrikePrice;,pExpiryDate,pInstType,readableExpiryDate\nNIFTY24JUN22000CE,NIFTY24JUN22000CE,nse_fo,NIFTY,CE,2200000,1718928000,OPTIDX,21-Jun-2024"
     requests_mock.get(mock_response["data"]["filesPaths"][0], text=csv_content, status_code=200)
 
     scrip_search = ScripSearch(api_client)
@@ -159,11 +159,12 @@ def test_scrip_search_error_response(api_client, requests_mock):
 # ---- Richer F&O CSV covering expiry / option_type / strike_price filters ----
 
 # Two NIFTY option rows: a CE @ 22000 and a PE @ 22500, both expiring 20 Jun 2014
-# (raw epoch 1403222400 -- nse_fo takes the plain, un-shifted conversion).
+# (the readableExpiryDate column, not the raw pExpiryDate epoch, drives the
+# resulting expiry now).
 _FO_CSV = (
-    "pSymbol,pTrdSymbol,pExchSeg,pSymbolName,pOptionType,dStrikePrice;,pExpiryDate,pInstType\n"
-    "1,NIFTY24JUN22000CE,nse_fo,NIFTY,CE,2200000,1403222400,OPTIDX\n"
-    "2,NIFTY24JUN22500PE,nse_fo,NIFTY,PE,2250000,1403222400,OPTIDX\n"
+    "pSymbol,pTrdSymbol,pExchSeg,pSymbolName,pOptionType,dStrikePrice;,pExpiryDate,pInstType,readableExpiryDate\n"
+    "1,NIFTY24JUN22000CE,nse_fo,NIFTY,CE,2200000,1403222400,OPTIDX,20-Jun-2014\n"
+    "2,NIFTY24JUN22500PE,nse_fo,NIFTY,PE,2250000,1403222400,OPTIDX,20-Jun-2014\n"
 )
 
 
@@ -191,10 +192,10 @@ def test_scrip_search_option_type_filter(api_client, requests_mock):
 
 # A futures row (pOptionType == "XX") alongside the CE/PE option rows.
 _FO_CSV_WITH_FUT = (
-    "pSymbol,pTrdSymbol,pExchSeg,pSymbolName,pOptionType,dStrikePrice;,pExpiryDate,pInstType\n"
-    "1,NIFTY24JUN22000CE,nse_fo,NIFTY,CE,2200000,1403222400,OPTIDX\n"
-    "2,NIFTY24JUN22500PE,nse_fo,NIFTY,PE,2250000,1403222400,OPTIDX\n"
-    "3,NIFTY24JUNFUT,nse_fo,NIFTY,XX,0,1403222400,FUTIDX\n"
+    "pSymbol,pTrdSymbol,pExchSeg,pSymbolName,pOptionType,dStrikePrice;,pExpiryDate,pInstType,readableExpiryDate\n"
+    "1,NIFTY24JUN22000CE,nse_fo,NIFTY,CE,2200000,1403222400,OPTIDX,20-Jun-2014\n"
+    "2,NIFTY24JUN22500PE,nse_fo,NIFTY,PE,2250000,1403222400,OPTIDX,20-Jun-2014\n"
+    "3,NIFTY24JUNFUT,nse_fo,NIFTY,XX,0,1403222400,FUTIDX,20-Jun-2014\n"
 )
 
 
@@ -418,15 +419,15 @@ def test_scrip_search_single_strike_exact_match(api_client, requests_mock):
     assert result[0]["dStrikePrice;"] == 2200000
 
 
-# MCX/BSE use a different (non-shifted) expiry conversion path.
+# MCX/BSE expiry is sourced from readableExpiryDate, same as nse_fo.
 _MCX_CSV = (
-    "pSymbol,pTrdSymbol,pExchSeg,pSymbolName,pOptionType,dStrikePrice;,pExpiryDate,pInstType\n"
-    "1,GOLD24JUN,mcx_fo,GOLD,XX,0,1403222400,FUTCOM\n"
+    "pSymbol,pTrdSymbol,pExchSeg,pSymbolName,pOptionType,dStrikePrice;,pExpiryDate,pInstType,readableExpiryDate\n"
+    "1,GOLD24JUN,mcx_fo,GOLD,XX,0,1403222400,FUTCOM,20-Jun-2014\n"
 )
 
 _BSE_CSV = (
-    "pSymbol,pTrdSymbol,pExchSeg,pSymbolName,pOptionType,dStrikePrice;,pExpiryDate,pInstType\n"
-    "1,SENSEX24JUN,bse_fo,SENSEX,XX,0,1403222400,FUTIDX\n"
+    "pSymbol,pTrdSymbol,pExchSeg,pSymbolName,pOptionType,dStrikePrice;,pExpiryDate,pInstType,readableExpiryDate\n"
+    "1,SENSEX24JUN,bse_fo,SENSEX,XX,0,1403222400,FUTIDX,20-Jun-2014\n"
 )
 
 
@@ -438,7 +439,7 @@ def _mock_segment(api_client, requests_mock, csv, filename):
 
 
 def test_scrip_search_mcx_fo_expiry_conversion(api_client, requests_mock):
-    """mcx_fo takes the non-shifted expiry conversion branch (lines 75-76)."""
+    """mcx_fo sources its expiry from the readableExpiryDate column."""
     _mock_segment(api_client, requests_mock, _MCX_CSV, "MCX_FO.csv")
     result = ScripSearch(api_client).scrip_search(
         symbol="gold",
@@ -452,7 +453,7 @@ def test_scrip_search_mcx_fo_expiry_conversion(api_client, requests_mock):
 
 
 def test_scrip_search_bse_fo_expiry_conversion(api_client, requests_mock):
-    """bse_fo takes the non-shifted expiry conversion branch (lines 75-76)."""
+    """bse_fo sources its expiry from the readableExpiryDate column."""
     _mock_segment(api_client, requests_mock, _BSE_CSV, "BSE_FO.csv")
     result = ScripSearch(api_client).scrip_search(
         symbol="sensex",
@@ -521,16 +522,17 @@ def test_scrip_search_empty_symbol_skips_symbol_filter(api_client, requests_mock
     assert len(result) == 2  # both rows retained (no symbol filtering)
 
 
-# The exact segment "mcx" (not "mcx_fo") does NOT end with "fo", so it takes the
-# non-fo else branch and the mcx expiry conversion at lines 78-80.
+# The exact segment "mcx" (not "mcx_fo") does NOT end with "fo", but is still
+# explicitly listed alongside "nse_com" to source its expiry from
+# readableExpiryDate.
 _MCX_PLAIN_CSV = (
-    "pSymbol,pTrdSymbol,pExchSeg,pSymbolName,pOptionType,dStrikePrice;,pExpiryDate,pInstType\n"
-    "1,GOLD24JUN,mcx,GOLD,XX,0,1403222400,FUTCOM\n"
+    "pSymbol,pTrdSymbol,pExchSeg,pSymbolName,pOptionType,dStrikePrice;,pExpiryDate,pInstType,readableExpiryDate\n"
+    "1,GOLD24JUN,mcx,GOLD,XX,0,1403222400,FUTCOM,20-Jun-2014\n"
 )
 
 
 def test_scrip_search_mcx_plain_expiry_conversion(api_client, requests_mock):
-    """exchange_segment == 'mcx' takes the non-fo mcx conversion (lines 79-80)."""
+    """exchange_segment == 'mcx' also sources its expiry from readableExpiryDate."""
     _mock_segment(api_client, requests_mock, _MCX_PLAIN_CSV, "MCX.csv")
     result = ScripSearch(api_client).scrip_search(
         symbol="gold",
@@ -544,21 +546,16 @@ def test_scrip_search_mcx_plain_expiry_conversion(api_client, requests_mock):
 
 
 # "nse_com" (NSE Commodity derivatives) doesn't end with "fo", but -- unlike
-# nse_cm/bse_cm -- it carries real expiry dates. Regression test for a real
-# bug report: pExpiryDate was left as a raw epoch-seconds string for this
-# segment, so filtering by expiry raised ValueError trying to parse
-# "1795564800" as "%d%b%Y". Takes the same +315511200s (~10 year) adjustment
-# as nse_fo (not the un-shifted mcx/mcx_fo conversion), so the raw epoch
-# 1795564800 ("25Nov2026") becomes "23Nov2036" after the shift.
+# nse_cm/bse_cm -- it carries real expiry dates, sourced directly from
+# readableExpiryDate (no epoch-seconds conversion/offset needed).
 _NSE_COM_CSV = (
-    "pSymbol,pTrdSymbol,pExchSeg,pSymbolName,pOptionType,dStrikePrice;,pExpiryDate,pInstType\n"
-    "1,SILVERM25NOV,nse_com,SILVERM,XX,0,1795564800,FUTCOM\n"
+    "pSymbol,pTrdSymbol,pExchSeg,pSymbolName,pOptionType,dStrikePrice;,pExpiryDate,pInstType,readableExpiryDate\n"
+    "1,SILVERM25NOV,nse_com,SILVERM,XX,0,1795564800,FUTCOM,23-Nov-2036\n"
 )
 
 
 def test_scrip_search_nse_com_expiry_conversion(api_client, requests_mock):
-    """exchange_segment == 'nse_com' takes the same +10-year-shifted expiry
-    conversion as 'nse_fo', not the un-shifted 'mcx' one."""
+    """exchange_segment == 'nse_com' sources its expiry from readableExpiryDate."""
     _mock_segment(api_client, requests_mock, _NSE_COM_CSV, "NSE_COM.csv")
     result = ScripSearch(api_client).scrip_search(
         symbol="silverm",
@@ -572,8 +569,8 @@ def test_scrip_search_nse_com_expiry_conversion(api_client, requests_mock):
 
 
 def test_scrip_search_nse_com_with_expiry_filter_does_not_raise(api_client, requests_mock):
-    """The exact real-world failure: filtering nse_com by expiry must not
-    raise ValueError trying to parse a raw epoch-seconds string as a date."""
+    """Filtering nse_com by expiry works against the readableExpiryDate-derived
+    pExpiryDate value."""
     _mock_segment(api_client, requests_mock, _NSE_COM_CSV, "NSE_COM.csv")
     result = ScripSearch(api_client).scrip_search(
         symbol="silverm",
@@ -630,8 +627,8 @@ def test_scrip_search_cache_is_per_segment(api_client, requests_mock):
         "pSymbol,pTrdSymbol,pExchSeg,pSymbolName,dStrikePrice;\n1,RELIANCE-EQ,nse_cm,RELIANCE,0\n"
     )
     fo_csv = (
-        "pSymbol,pTrdSymbol,pExchSeg,pSymbolName,pOptionType,dStrikePrice;,pExpiryDate,pInstType\n"
-        "1,NIFTY24JUN22000CE,nse_fo,NIFTY,CE,2200000,1403222400,OPTIDX\n"
+        "pSymbol,pTrdSymbol,pExchSeg,pSymbolName,pOptionType,dStrikePrice;,pExpiryDate,pInstType,readableExpiryDate\n"
+        "1,NIFTY24JUN22000CE,nse_fo,NIFTY,CE,2200000,1403222400,OPTIDX,20-Jun-2014\n"
     )
 
     requests_mock.get(

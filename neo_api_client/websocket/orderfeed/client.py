@@ -206,7 +206,7 @@ class OrderFeedWebSocket:
         while True:
             try:
                 return await asyncio.wait_for(self._message_queue.get(), timeout=1.0)
-            except asyncio.TimeoutError:
+            except TimeoutError:
                 if self._stopped:
                     raise StopAsyncIteration from None
 

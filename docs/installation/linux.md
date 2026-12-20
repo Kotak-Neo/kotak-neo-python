@@ -19,7 +19,7 @@ Complete guide to install and set up the Kotak Neo SDK on Linux distributions.
 # Update package list
 sudo apt update
 
-# Install Python 3.10 or higher
+# Install Python 3.11 or higher
 sudo apt install python3 python3-pip python3-venv -y
 
 # Install development tools (optional but recommended)

@@ -17,7 +17,7 @@ Complete guide to install and set up the Kotak Neo SDK on Windows 10/11.
 
 **Download and Install Python:**
 1. Go to https://www.python.org/downloads/windows/
-2. Download Python 3.10 or higher (recommended: latest stable version)
+2. Download Python 3.11 or higher (recommended: latest stable version)
 3. Run the installer
 4. ✅ **IMPORTANT:** Check "Add Python to PATH" during installation
 5. Click "Install Now"
@@ -26,7 +26,7 @@ Complete guide to install and set up the Kotak Neo SDK on Windows 10/11.
 ```powershell
 # Open PowerShell or Command Prompt and run:
 python --version
-# Should output: Python 3.10.x or higher
+# Should output: Python 3.11.x or higher
 
 pip --version
 # Should output: pip 23.x.x or higher

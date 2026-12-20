@@ -360,7 +360,7 @@ class SFeedWebSocket:
         while True:
             try:
                 return await asyncio.wait_for(self._message_queue.get(), timeout=1.0)
-            except asyncio.TimeoutError:
+            except TimeoutError:
                 if self._stopped:
                     raise StopAsyncIteration from None
 
@@ -562,7 +562,7 @@ class SFeedWebSocket:
             logger.info("sfeed_authenticated", url=self.url)
         except AuthenticationError:
             raise
-        except asyncio.TimeoutError:
+        except TimeoutError:
             logger.error("sfeed_authentication_timeout", url=self.url)
             raise AuthenticationError("Authentication timeout") from None
         except Exception as e:
@@ -984,7 +984,7 @@ class SFeedWebSocket:
             return
         try:
             await asyncio.wait_for(self._subscribe_ack_event.wait(), timeout=self.ack_wait_timeout)
-        except asyncio.TimeoutError:
+        except TimeoutError:
             self._acks_outstanding = max(0, self._acks_outstanding - 1)
             if self._acks_outstanding == 0:
                 self._ack_pending = False

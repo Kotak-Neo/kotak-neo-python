@@ -6,7 +6,7 @@ Provides enterprise-grade error handling with detailed context,
 categorization, and actionable information for error recovery.
 """
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from enum import Enum
 from typing import Any
 
@@ -214,7 +214,7 @@ class NeoAPIException(Exception):
         self.request_id = request_id
         self.retryable = retryable
         self.original_exception = original_exception
-        self.timestamp = datetime.now(timezone.utc)
+        self.timestamp = datetime.now(UTC)
         self.context = context
 
     def to_dict(self) -> dict[str, Any]:

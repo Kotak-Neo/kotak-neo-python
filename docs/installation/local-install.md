@@ -4,7 +4,7 @@ This guide explains how to install the Kotak Neo Python SDK locally for developm
 
 ## Prerequisites
 
-- **Python**: 3.10 or higher
+- **Python**: 3.11 or higher
 - **pip**: Latest version recommended
 - **git**: For cloning the repository
 
@@ -12,7 +12,7 @@ This guide explains how to install the Kotak Neo Python SDK locally for developm
 
 ```bash
 python --version
-# Should show Python 3.10.x or higher
+# Should show Python 3.11.x or higher
 ```
 
 ### Check pip Version

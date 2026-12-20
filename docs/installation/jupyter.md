@@ -17,7 +17,7 @@ Jupyter extension.
 
 ## Prerequisites
 
-- Python 3.10 or higher
+- Python 3.11 or higher
 - A virtual environment with `kotakneoapi` installed (see the
   [platform guides](README.md) if you haven't installed the SDK yet)
 

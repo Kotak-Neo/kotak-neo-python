@@ -84,24 +84,16 @@ class ScripSearch:
                         ]
                     }
 
-                if exchange_segment.endswith("fo"):
-                    df["pExpiryDate"] = pd.to_datetime(df["pExpiryDate"], unit="s")
-                    df["pExpiryDate"] = df["pExpiryDate"].dt.strftime("%d%b%Y")
-                else:
-                    # nse_com (NSE Commodity derivatives) carries real expiry
-                    # dates despite not using the "_fo" naming convention --
-                    # without this, pExpiryDate is left as a raw epoch-seconds
-                    # string, and the expiry filter below fails trying to
-                    # parse it as "%d%b%Y" (e.g. ValueError on "1483885800").
-                    # nse_com-specific +315511200s (~10 year) adjustment --
-                    # not applied to any other segment.
-                    if exchange_segment == "nse_com":
-                        df["pExpiryDate"] = pd.to_datetime(df["pExpiryDate"], unit="s")
-                        df["pExpiryDate"] = df["pExpiryDate"] + pd.to_timedelta(315511200, unit="s")
-                        df["pExpiryDate"] = df["pExpiryDate"].dt.strftime("%d%b%Y")
-                    elif exchange_segment == "mcx" or exchange_segment == "mcx_fo":
-                        df["pExpiryDate"] = pd.to_datetime(df["pExpiryDate"], unit="s")
-                        df["pExpiryDate"] = df["pExpiryDate"].dt.strftime("%d%b%Y")
+                if exchange_segment.endswith("fo") or exchange_segment in ("mcx", "nse_com"):
+                    # readableExpiryDate (e.g. "25-JAN-2027") is the backend's
+                    # own pre-formatted expiry date. It replaces deriving the
+                    # date from the raw pExpiryDate epoch-seconds value, which
+                    # needed segment-specific offset hacks in the past (e.g.
+                    # nse_com's now-removed +315511200s/~10-year adjustment)
+                    # due to inconsistent epoch encoding across segments.
+                    df["pExpiryDate"] = pd.to_datetime(
+                        df["readableExpiryDate"], format="%d-%b-%Y"
+                    ).dt.strftime("%d%b%Y")
 
                 if symbol != "":
                     mask = df["pSymbolName"].str.lower().str.strip().str.contains(symbol)

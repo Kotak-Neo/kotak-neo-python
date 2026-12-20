@@ -77,7 +77,7 @@ in static analysis," not "fully migrated" — still read §3 and test against
 
 | | v2.0.2 | v3.0.X |
 |---|---|---|
-| Python | 3.7+ | **3.10 – 3.14** |
+| Python | 3.7+ | **3.11 – 3.15** |
 | HTTP transport | `requests` | **`httpx` (HTTP/2)** |
 | Dependency pins | exact (`urllib3==1.26.14`, …) | loose ranges |
 
@@ -600,7 +600,7 @@ See **[Order Feed](../functions/websocket/order_feed.md)**.
 ## 8. Upgrade checklist
 
 - [ ] Run `python docs/scripts/migrate_from_v2.py <your project>` and work through its findings (see §0).
-- [ ] Bump Python to 3.10+ and `pip install --upgrade kotakneoapi`.
+- [ ] Bump Python to 3.11+ and `pip install --upgrade kotakneoapi`.
 - [ ] Remove any exact transitive pins carried over from v2.0.2.
 - [ ] Confirm auth uses `consumer_key` + `totp_login(mobile_number=...)` + `totp_validate(mpin=...)`.
 - [ ] Pass `NeoAPI(...)` arguments as **keywords**, not positionally — the parameter order changed and `environment` now defaults to `"prod"` instead of `"uat"` (see §2).

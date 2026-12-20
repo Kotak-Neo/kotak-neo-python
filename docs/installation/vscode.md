@@ -5,7 +5,7 @@ Complete guide to set up Visual Studio Code for Python development with the Kota
 ## Prerequisites
 
 - Visual Studio Code installed
-- Python 3.10+ installed
+- Python 3.11+ installed
 - kotakneoapi SDK installed
 
 > See platform-specific guides: [Windows](windows.md) | [macOS](macos.md) | [Linux](linux.md)

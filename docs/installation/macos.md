@@ -50,7 +50,7 @@ pip3 --version
 
 **Option B: From python.org**
 1. Go to https://www.python.org/downloads/macos/
-2. Download the latest Python 3.10+ installer
+2. Download the latest Python 3.11+ installer
 3. Run the installer
 4. Verify: `python3 --version`
 

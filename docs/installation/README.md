@@ -39,7 +39,7 @@ Complete installation guides for kotakneoapi SDK across different platforms and 
    - Copy the token (needed for authentication)
 
 **System Requirements:**
-- Python 3.10 or higher
+- Python 3.11 or higher
 - pip (Python package manager)
 - Virtual environment support
 
@@ -138,7 +138,7 @@ pytest --cov=neo_api_client --cov-report=html
 ## 📋 System Requirements
 
 ### Minimum Requirements
-- **Python:** 3.10 or higher
+- **Python:** 3.11 or higher
 - **pip:** 20.0 or higher
 - **RAM:** 512 MB minimum
 - **Disk Space:** 100 MB for SDK + dependencies
