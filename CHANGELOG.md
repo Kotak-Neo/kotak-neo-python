@@ -2,7 +2,7 @@
 
 All notable changes to this project are documented in this file.
 
-## [3.0.14] - 2026-11-30
+## [3.0.15] - 2026-12-21
 
 ### New
 - **Documented the backend's SFeed connection limit**: at most 5 concurrent
@@ -19,7 +19,20 @@ All notable changes to this project are documented in this file.
   send. An index subscribed via `subscribe_index()` gets its own CAS
   update, with `index_name` set to that index's name.
 
+### Changes
+- **Supported Python versions moved to 3.11 – 3.15** (dropped 3.10, added
+  3.15). `requires-python` is now `>=3.11,<3.16`; CI, classifiers, `mypy`'s
+  `python_version`, and `ruff`'s `target-version` all moved in step. See
+  [MIGRATION.md](docs/guides/MIGRATION.md).
+
 ### Fixes
+- **`search_scrip()` on `nse_fo`/`bse_fo`/`mcx_fo`/`nse_com` now sources
+  `pExpiryDate` from the scrip-master CSV's new `readableExpiryDate` column**
+  (e.g. `"25-JAN-2027"`) instead of converting it from the raw
+  `pExpiryDate` epoch-seconds value — which needed a `nse_com`-specific
+  ~10-year adjustment (added in 3.0.13) to be correct in the first place.
+  The backend now provides the expiry pre-formatted, removing the need for
+  any epoch-seconds conversion or segment-specific offset.
 - **`quotes()` could return `lstup_time` as a formatted date string from
   last century** instead of the documented epoch-seconds value — reported
   by a customer seeing `"Mon Jan 01 1900 05:21:10 GMT+0521 (India Standard

@@ -49,7 +49,7 @@ body:
       label: SDK version
       description: Check with `pip show kotakneoapi` if you're not sure.
       options:
-        - "3.0.14"
+        - "3.0.15"
         - "3.0.13"
         - "3.0.9"
     validations:
