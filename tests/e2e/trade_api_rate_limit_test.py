@@ -65,6 +65,10 @@ with contextlib.suppress(AttributeError, ValueError):
 
 NUM_ATTEMPTS = 7
 ATTEMPT_INTERVAL_SECONDS = 3
+# Extra pause after the 6th attempt specifically -- the first attempt past
+# the backend's stated 5/hour limit -- rather than the usual
+# ATTEMPT_INTERVAL_SECONDS gap, before firing the 7th.
+SLEEP_AFTER_SIXTH_ATTEMPT_SECONDS = 70
 
 # Substrings checked case-insensitively against the response body/reason
 # when the status code alone isn't a clean 429 -- a backend-level hit
@@ -193,6 +197,22 @@ def _record_attempt(label, attempt_index, captured, body):
     }
 
 
+def _sleep_between_attempts(attempt_index, total):
+    """The usual ATTEMPT_INTERVAL_SECONDS gap between attempts, except
+    after the 6th one specifically -- a longer SLEEP_AFTER_SIXTH_ATTEMPT_SECONDS
+    pause -- and no sleep at all after the final attempt."""
+    if attempt_index >= total:
+        return
+    if attempt_index == 6:
+        print(
+            f"\n[PAUSE] Sleeping {SLEEP_AFTER_SIXTH_ATTEMPT_SECONDS}s after attempt #6 "
+            "before continuing..."
+        )
+        time.sleep(SLEEP_AFTER_SIXTH_ATTEMPT_SECONDS)
+    else:
+        time.sleep(ATTEMPT_INTERVAL_SECONDS)
+
+
 def _probe_login(client, creds, captured, attempt_index):
     totp_code = _fresh_totp(creds["totp_secret"], attempt_index)
     body = client.totp_login(mobile_number=creds["mobile_number"], ucc=creds["ucc"], totp=totp_code)
@@ -255,8 +275,7 @@ def main():
     login_results = []
     for i in range(1, NUM_ATTEMPTS + 1):
         login_results.append(_probe_login(client, creds, captured, i))
-        if i < NUM_ATTEMPTS:
-            time.sleep(ATTEMPT_INTERVAL_SECONDS)
+        _sleep_between_attempts(i, NUM_ATTEMPTS)
     _print_summary("TOTP LOGIN", login_results)
 
     if not client.api_client.configuration.sid:
@@ -277,8 +296,7 @@ def main():
     validate_results = []
     for i in range(1, NUM_ATTEMPTS + 1):
         validate_results.append(_probe_validate(client, creds, captured, i))
-        if i < NUM_ATTEMPTS:
-            time.sleep(ATTEMPT_INTERVAL_SECONDS)
+        _sleep_between_attempts(i, NUM_ATTEMPTS)
     _print_summary("TOTP VALIDATE", validate_results)
 
     with contextlib.suppress(Exception):
