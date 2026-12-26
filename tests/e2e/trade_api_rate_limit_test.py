@@ -118,7 +118,9 @@ def _fresh_totp(totp_secret, attempt_index):
         code = pyotp.TOTP(totp_secret).now()
         print(f"[AUTO-GENERATED TOTP for attempt #{attempt_index}]: {code}")
         return code
-    code = input(f"\nNEO_TOTP_SECRET not set -- enter TOTP code for attempt #{attempt_index}: ").strip()
+    code = input(
+        f"\nNEO_TOTP_SECRET not set -- enter TOTP code for attempt #{attempt_index}: "
+    ).strip()
     print(f"[MANUAL TOTP for attempt #{attempt_index}]: {code}")
     return code
 
@@ -193,9 +195,7 @@ def _record_attempt(label, attempt_index, captured, body):
 
 def _probe_login(client, creds, captured, attempt_index):
     totp_code = _fresh_totp(creds["totp_secret"], attempt_index)
-    body = client.totp_login(
-        mobile_number=creds["mobile_number"], ucc=creds["ucc"], totp=totp_code
-    )
+    body = client.totp_login(mobile_number=creds["mobile_number"], ucc=creds["ucc"], totp=totp_code)
     return _record_attempt("TOTP LOGIN", attempt_index, captured, body)
 
 
