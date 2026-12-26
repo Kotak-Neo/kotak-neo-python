@@ -50,24 +50,32 @@ pip install -e ".[dev]"
 
 Several early `3.0.x` releases (`3.0.0`, `3.0.1`, `3.0.6`, `3.0.7`) have been
 **yanked** from PyPI — each was superseded by a later release fixing issues
-present in it (see [CHANGELOG.md](CHANGELOG.md) for what changed in every
-release). A plain `pip install`/`pip install --upgrade` without an exact
-version pin already skips yanked releases automatically, so most users are
-unaffected — but if a `requirements.txt`/lockfile pins one of these versions
-explicitly, update it to the latest:
+present in it (see [CHANGELOG.md](CHANGELOG.md) for details). If you're on
+one of these, here's how to upgrade:
 
+**Step 1:** Stop your trading script and open the terminal where you usually run it.
+
+**Step 2:** Check your current version:
+```bash
+pip show kotakneoapi
+```
+If it says `Package(s) not found`, you're likely still on the legacy `v2` SDK. Remove it first:
+```bash
+pip uninstall neo-api-client
+```
+
+**Step 3:** Upgrade to the latest version:
 ```bash
 pip install --upgrade kotakneoapi
 ```
 
-Check your currently installed version:
-
+**Step 4:** Check the version again:
 ```bash
 pip show kotakneoapi
 ```
+It should no longer show `3.0.7` or earlier. Restart your script and test your login before placing live orders.
 
-See [MIGRATION.md](docs/guides/MIGRATION.md) if you're upgrading from the
-legacy `v2.0.x` client.
+See [MIGRATION.md](docs/guides/MIGRATION.md) if you're upgrading from the legacy `v2.0.x` client.
 
 ## Quick Start
 
