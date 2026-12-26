@@ -4,6 +4,11 @@ repos:
     rev: v6.0.0
     hooks:
       - id: trailing-whitespace
+        # Default strips ALL trailing whitespace, including the two-space
+        # hard line-break README.md intentionally relies on (e.g. the
+        # Features list, the version footer) -- this flag preserves it in
+        # Markdown files while still trimming everywhere else.
+        args: ['--markdown-linebreak-ext=md']
       - id: end-of-file-fixer
       - id: check-yaml
       - id: check-added-large-files
@@ -17,7 +22,7 @@ repos:
 
   # Python code formatting
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.17.6
+    rev: v0.17.8
     hooks:
       - id: ruff
         args: [--fix, --exit-non-zero-on-fix]
