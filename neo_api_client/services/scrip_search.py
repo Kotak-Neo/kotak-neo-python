@@ -1,8 +1,8 @@
 import io
 import json
 
-import httpx
 import pandas as pd
+import urllib3
 
 from neo_api_client.exceptions import ApiException
 from neo_api_client.utils import scrip_cache
@@ -49,15 +49,19 @@ class ScripSearch:
                     # shared rest_client, so it doesn't inherit its
                     # client-level User-Agent. Set it explicitly so this
                     # traffic is attributable as SDK traffic server-side,
-                    # instead of httpx's own default ("python-httpx/x.y.z").
-                    response = httpx.get(
+                    # instead of urllib3's own default.
+                    raw = urllib3.request(
+                        "GET",
                         exchange_segment_csv[0],
                         timeout=30,
-                        follow_redirects=True,
+                        redirect=True,
                         headers={"User-Agent": f"NeoSDK-Python/{__version__}"},
                     )
-                    response.raise_for_status()
-                    csv_content = response.content
+                    if raw.status >= 400:
+                        raise urllib3.exceptions.HTTPError(
+                            f"{raw.status} error fetching {exchange_segment_csv[0]}"
+                        )
+                    csv_content = raw.data
                     # Cache today's CSV so repeat searches on the same day
                     # reuse it instead of re-downloading; TTL expires at
                     # midnight (see neo_api_client.utils.scrip_cache).

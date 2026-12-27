@@ -1,4 +1,4 @@
-import httpx
+import urllib3
 
 from neo_api_client.services.positions import PositionsAPI
 
@@ -52,7 +52,7 @@ def test_positions_request_exception(api_client, monkeypatch):
     import neo_api_client.services.positions as positions_module
 
     def mock_request(*args, **kwargs):
-        raise httpx.HTTPError("Connection error")
+        raise urllib3.exceptions.HTTPError("Connection error")
 
     monkeypatch.setattr(
         api_client.rest_client,

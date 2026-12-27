@@ -1,4 +1,4 @@
-import httpx
+import urllib3
 
 
 class TradeReportAPI:
@@ -18,5 +18,5 @@ class TradeReportAPI:
             return self.rest_client.request(
                 url=URL, method="GET", query_params=query_params, headers=header_params
             ).json()
-        except httpx.HTTPError as e:
+        except urllib3.exceptions.HTTPError as e:
             return {"Error": e}

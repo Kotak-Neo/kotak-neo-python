@@ -1,13 +1,15 @@
 import contextlib
 import json
 import re
+import urllib.parse
 import uuid
 from contextvars import ContextVar
 from typing import Any
 
-import httpx
+import urllib3
 
 from neo_api_client.exceptions import ApiException
+from neo_api_client.http_compat import Urllib3Response
 from neo_api_client.utils.neo_utility import NeoUtility
 
 try:
@@ -43,9 +45,9 @@ TRUNCATED_BODY_PREVIEW_CHARS = 1000
 correlation_id_context: ContextVar[str | None] = ContextVar("correlation_id", default=None)
 
 # Rate-limit-related headers the backend Trade APIs send back. Checked
-# case-insensitively (httpx.Headers already does this). Surfacing these
-# gives callers a concrete value to key a backoff off of whenever a 429 (or
-# a proactive limit warning on a 200) carries one.
+# case-insensitively (urllib3.HTTPHeaderDict already does this). Surfacing
+# these gives callers a concrete value to key a backoff off of whenever a
+# 429 (or a proactive limit warning on a 200) carries one.
 RATE_LIMIT_HEADER_NAMES = (
     "Retry-After",
     "X-RateLimit-Limit",
@@ -54,7 +56,7 @@ RATE_LIMIT_HEADER_NAMES = (
 )
 
 
-def rate_limit_headers(response: httpx.Response) -> dict[str, str]:
+def rate_limit_headers(response: Urllib3Response) -> dict[str, str]:
     """Any of RATE_LIMIT_HEADER_NAMES present on `response`, keyed by header
     name -- empty if the backend didn't send any of them."""
     return {
@@ -70,7 +72,7 @@ SESSION_EXPIRED_HINT = (
 )
 
 
-def session_expired_hint(response: httpx.Response) -> str | None:
+def session_expired_hint(response: Urllib3Response) -> str | None:
     """A clear, actionable hint for a 401 -- distinguishing "your session
     expired, re-authenticate" from a generic auth failure, so callers don't
     mistake it for something else and keep retrying with the same stale
@@ -91,9 +93,9 @@ class RESTClientObject:
         configuration: NeoUtility,
         enable_rate_limiting: bool = False,
         raise_on_error: bool = False,
-        transport: httpx.BaseTransport | None = None,
-        limits: httpx.Limits | None = None,
-        http2: bool = True,
+        pool_manager: urllib3.PoolManager | None = None,
+        max_connections: int | None = None,
+        max_keepalive_connections: int | None = None,
         timeout: float | None = None,
     ):
         """
@@ -107,32 +109,30 @@ class RESTClientObject:
             Enable rate limiting (default: False for backward compatibility)
         raise_on_error : bool, optional
             Raise exception on HTTP error status codes (400+) (default: False for backward compatibility)
-        transport : httpx.BaseTransport, optional
-            Custom transport for the underlying httpx.Client -- the migration
-            hook for deployment architectures that need a corporate proxy,
-            mTLS, custom connection pooling, or request/response
-            instrumentation (the httpx equivalent of mounting a custom
-            `requests.adapters.HTTPAdapter`). Defaults to httpx's standard
-            transport when not given. Overrides `http2` for connections made
-            through it, since a custom transport owns its own protocol
-            negotiation.
-        limits : httpx.Limits, optional
-            Custom connection pool limits. Ignored if `transport` is given,
-            since a custom transport owns its own pooling. Defaults to
-            max_connections=20, max_keepalive_connections=10 when not given.
-        http2 : bool, optional
-            Whether to negotiate HTTP/2 (with automatic HTTP/1.1 fallback)
-            on the default transport. Default: True. Ignored if `transport`
-            is given.
+        pool_manager : urllib3.PoolManager, optional
+            Custom pool manager for the underlying HTTP transport -- the
+            migration hook for deployment architectures that need a
+            corporate proxy, mTLS, custom connection pooling, or
+            request/response instrumentation. Defaults to a standard
+            urllib3.PoolManager when not given. Overrides
+            `max_connections`/`max_keepalive_connections`, since a custom
+            pool manager owns its own pooling.
+        max_connections : int, optional
+            Max connections per host pool. Ignored if `pool_manager` is
+            given. Default: 20 when not given.
+        max_keepalive_connections : int, optional
+            Max number of distinct per-host connection pools kept around.
+            Ignored if `pool_manager` is given. Default: 10 when not given.
         timeout : float, optional
-            Default request timeout in seconds for the underlying httpx.Client.
-            Individual calls to `request(..., timeout=...)` still override this
-            per-call. Default: 30 seconds when not given.
+            Default request timeout in seconds for the underlying
+            urllib3.PoolManager. Individual calls to
+            `request(..., timeout=...)` still override this per-call.
+            Default: 30 seconds when not given.
         """
         self.configuration = configuration
-        self._transport = transport
-        self._limits = limits
-        self._http2 = http2
+        self._pool_manager = pool_manager
+        self._max_connections = max_connections
+        self._max_keepalive_connections = max_keepalive_connections
         self._timeout = timeout if timeout is not None else DEFAULT_TIMEOUT
         self.session = self._create_session()
         self.rate_limiter = None
@@ -151,36 +151,64 @@ class RESTClientObject:
                 timeout=self._timeout,
             )
 
-    def _create_session(self) -> httpx.Client:
+    def _create_session(self) -> urllib3.PoolManager:
         """
-        Create an HTTP/2-capable client with connection pooling.
-
-        The Kotak endpoints negotiate HTTP/2 via ALPN, so ``http2=True`` upgrades
-        eligible ``https`` connections automatically (falling back to HTTP/1.1
-        when a server doesn't offer h2).
+        Create the underlying urllib3 pool manager.
 
         Returns
         -------
-        httpx.Client
-            Configured HTTP/2 client.
+        urllib3.PoolManager
+            Configured pool manager.
         """
-        limits = self._limits or httpx.Limits(
-            max_connections=DEFAULT_POOL_MAXSIZE,
-            max_keepalive_connections=DEFAULT_POOL_CONNECTIONS,
-        )
+        if self._pool_manager is not None:
+            return self._pool_manager
 
-        return httpx.Client(
-            http2=self._http2,
-            limits=limits,
-            transport=self._transport,
-            timeout=self._timeout,
-            follow_redirects=True,
+        return urllib3.PoolManager(
+            num_pools=self._max_keepalive_connections or DEFAULT_POOL_CONNECTIONS,
+            maxsize=self._max_connections or DEFAULT_POOL_MAXSIZE,
+            retries=False,
             headers={
                 "User-Agent": f"NeoSDK-Python/{__version__}",
                 "Accept": "application/json",
                 "Accept-Encoding": "gzip, deflate",
             },
         )
+
+    def _send_request(
+        self,
+        method: str,
+        url: str,
+        headers: dict,
+        query_params: dict | None,
+        body_mode: str | None,
+        json_body_str: str | None,
+        form_fields: dict | None,
+        timeout: float,
+    ) -> Urllib3Response:
+        """Send one request via the urllib3 pool manager and wrap the
+        result. Query params and the body are built manually, since
+        urllib3's `body=` is sent verbatim with no params/json/data
+        auto-encoding."""
+        full_url = url
+        if query_params:
+            full_url = f"{url}?{urllib.parse.urlencode(query_params, doseq=True)}"
+
+        request_body: bytes | None = None
+        if body_mode == "json" and json_body_str is not None:
+            request_body = json_body_str.encode("utf-8")
+        elif body_mode == "form":
+            request_body = urllib.parse.urlencode(form_fields or {}).encode("utf-8")
+
+        raw = self.session.request(
+            method,
+            full_url,
+            body=request_body,
+            headers=headers,
+            timeout=timeout,
+            redirect=True,
+            preload_content=True,
+        )
+        return Urllib3Response(raw)
 
     def _generate_request_id(self) -> str:
         """Generate unique request ID."""
@@ -193,14 +221,14 @@ class RESTClientObject:
             url = re.sub(rf"({param})=[^&]*", r"\1=***", url, flags=re.IGNORECASE)
         return url
 
-    def _parse_response_body(self, response: httpx.Response) -> Any:
+    def _parse_response_body(self, response: Urllib3Response) -> Any:
         """Parse a response body as JSON, falling back to raw text."""
         try:
             return response.json()
         except Exception:
             return response.text
 
-    def _response_body_for_logging(self, response: httpx.Response) -> Any:
+    def _response_body_for_logging(self, response: Urllib3Response) -> Any:
         """Size-capped representation of a response body, safe to write to
         the log file. Sensitive fields are censored downstream by the shared
         structlog processor (`censor_sensitive_data`)."""
@@ -241,7 +269,7 @@ class RESTClientObject:
 
         Returns
         -------
-        httpx.Response
+        Urllib3Response
             Response object
 
         Raises
@@ -280,8 +308,8 @@ class RESTClientObject:
             request_id = self._generate_request_id()
             correlation_id_context.set(request_id)
 
-        # Drop headers with None values. requests silently omitted them, but
-        # httpx raises on a None value, so filter them to preserve behavior.
+        # Drop headers with None values -- urllib3 expects header values to
+        # be strings, so filter out unset ones rather than sending None.
         headers = {k: v for k, v in (headers or {}).items() if v is not None}
         if "Content-Type" not in headers:
             headers["Content-Type"] = "application/json"
@@ -303,18 +331,15 @@ class RESTClientObject:
         try:
             content_type = headers.get("Content-Type", "")
 
-            request_kwargs = {
-                "url": url,
-                "headers": headers,
-                "params": query_params,
-                "timeout": timeout or self._timeout,
-            }
+            body_mode: str | None = None
+            json_body_str: str | None = None
+            form_fields: dict | None = None
 
             if method in {"POST", "PUT", "PATCH", "DELETE"}:
                 if re.search("json", content_type, re.IGNORECASE):
-                    # Raw JSON body: send as content so httpx doesn't re-encode it.
+                    body_mode = "json"
                     if body is not None:
-                        request_kwargs["content"] = json.dumps(body)
+                        json_body_str = json.dumps(body)
 
                 elif re.search(
                     "x-www-form-urlencoded",
@@ -322,7 +347,8 @@ class RESTClientObject:
                     re.IGNORECASE,
                 ):
                     # Form-encoded body under the jData key (Kotak convention).
-                    request_kwargs["data"] = {"jData": json.dumps(body)} if body is not None else {}
+                    body_mode = "form"
+                    form_fields = {"jData": json.dumps(body)} if body is not None else {}
 
                 else:
                     raise ApiException(
@@ -330,9 +356,15 @@ class RESTClientObject:
                         reason="Invalid Content-Type in header parameters",
                     )
 
-            response = self.session.request(
+            response = self._send_request(
                 method,
-                **request_kwargs,
+                url,
+                headers,
+                query_params,
+                body_mode,
+                json_body_str,
+                form_fields,
+                timeout or self._timeout,
             )
 
             # One log line per request, written once the outcome is known --
@@ -365,7 +397,28 @@ class RESTClientObject:
 
             return response
 
-        except httpx.TimeoutException as exc:
+        # Connection-error branch is checked before the timeout branch
+        # below: urllib3.exceptions.NewConnectionError (and
+        # NameResolutionError, which subclasses it) is itself a subclass
+        # of urllib3.exceptions.TimeoutError, so it must be caught here
+        # first or the timeout branch would swallow it with a misleading
+        # "timeout" message.
+        except urllib3.exceptions.NewConnectionError as exc:
+            if _ENHANCED_FEATURES and request_id:
+                logger.error(
+                    "api_request_connection_error",
+                    request_id=request_id,
+                    method=method,
+                    url=self._sanitize_url_for_logging(url),
+                    query_params=query_params,
+                    body=body,
+                )
+            raise ApiException(
+                status=0,
+                reason="Unable to connect to server",
+            ) from exc
+
+        except urllib3.exceptions.TimeoutError as exc:
             if _ENHANCED_FEATURES and request_id:
                 logger.error(
                     "api_request_timeout",
@@ -381,22 +434,7 @@ class RESTClientObject:
                 reason=f"Request timeout after {timeout or self._timeout} seconds",
             ) from exc
 
-        except httpx.ConnectError as exc:
-            if _ENHANCED_FEATURES and request_id:
-                logger.error(
-                    "api_request_connection_error",
-                    request_id=request_id,
-                    method=method,
-                    url=self._sanitize_url_for_logging(url),
-                    query_params=query_params,
-                    body=body,
-                )
-            raise ApiException(
-                status=0,
-                reason="Unable to connect to server",
-            ) from exc
-
-        except httpx.HTTPError as exc:
+        except urllib3.exceptions.HTTPError as exc:
             if _ENHANCED_FEATURES and request_id:
                 logger.error(
                     "api_request_failed",
@@ -429,13 +467,15 @@ class RESTClientObject:
     def close(self) -> None:
         """Close underlying HTTP session and release resources."""
         if self.session:
-            # Best-effort close log; it must never mask the session.close() below.
+            # Best-effort close log; it must never mask the clear() below.
             try:
                 if _ENHANCED_FEATURES:
                     logger.debug("rest_client_closing")
             except Exception:  # nosec B110
                 pass
-            self.session.close()
+            # urllib3.PoolManager has no close() -- clear() is its
+            # equivalent, releasing pooled connections.
+            self.session.clear()
 
     def __enter__(self):
         """Context manager entry."""

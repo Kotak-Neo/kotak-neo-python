@@ -1,17 +1,17 @@
-import httpx
 import pytest
+import urllib3
 
 from neo_api_client.services.portfolio import PortfolioAPI
 
 
 def test_portfolio_exception(api_client, monkeypatch):
     def mock_request(*args, **kwargs):
-        raise httpx.HTTPError("failure")
+        raise urllib3.exceptions.HTTPError("failure")
 
     api_client.rest_client.request = mock_request
 
     # portfolio_holdings() doesn't swallow an unexpected transport error.
-    with pytest.raises(httpx.HTTPError):
+    with pytest.raises(urllib3.exceptions.HTTPError):
         PortfolioAPI(api_client).portfolio_holdings()
 
 

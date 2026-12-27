@@ -1,14 +1,14 @@
 # tests/unit/test_rest_exceptions.py
 
-import httpx
 import pytest
+import urllib3
 
 from neo_api_client.exceptions import ApiException
 
 
 def test_timeout(api_client, monkeypatch):
     def fake_request(*args, **kwargs):
-        raise httpx.TimeoutException("timed out")
+        raise urllib3.exceptions.TimeoutError("timed out")
 
     monkeypatch.setattr(
         api_client.rest_client.session,
@@ -25,7 +25,7 @@ def test_timeout(api_client, monkeypatch):
 
 def test_connection_error(api_client, monkeypatch):
     def fake_request(*args, **kwargs):
-        raise httpx.ConnectError("no route")
+        raise urllib3.exceptions.NewConnectionError(None, "no route")
 
     monkeypatch.setattr(
         api_client.rest_client.session,

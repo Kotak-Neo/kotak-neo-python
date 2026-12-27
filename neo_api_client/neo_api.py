@@ -5,7 +5,7 @@ from collections.abc import Callable
 from datetime import date
 from typing import TYPE_CHECKING, Any, NoReturn
 
-import httpx
+import urllib3
 
 from neo_api_client import __version__, req_data_validation, settings
 from neo_api_client.api_client import ApiClient
@@ -105,9 +105,9 @@ class NeoAPI:
         environment: str = "prod",
         access_token: str | None = None,
         neo_fin_key: str | None = None,
-        transport: httpx.BaseTransport | None = None,
-        limits: httpx.Limits | None = None,
-        http2: bool = True,
+        pool_manager: urllib3.PoolManager | None = None,
+        max_connections: int | None = None,
+        max_keepalive_connections: int | None = None,
         timeout: float | None = None,
     ) -> None:
         """
@@ -123,18 +123,17 @@ class NeoAPI:
                 Default: None (use TOTP authentication flow instead)
             neo_fin_key (str, optional): Financial key for tracking purpose.
                 Default: None
-            transport (httpx.BaseTransport, optional): Custom transport for the underlying
-                REST client -- the migration hook for deployment architectures that need a
-                corporate proxy, mTLS, custom connection pooling, or request/response
-                instrumentation (the httpx equivalent of mounting a custom
-                `requests.adapters.HTTPAdapter` on a `requests.Session`).
-                Default: None (httpx's standard transport)
-            limits (httpx.Limits, optional): Custom connection pool limits. Ignored if
-                `transport` is given, since a custom transport owns its own pooling.
-                Default: None (max_connections=20, max_keepalive_connections=10)
-            http2 (bool, optional): Whether to negotiate HTTP/2 (with automatic HTTP/1.1
-                fallback) on the default transport. Ignored if `transport` is given.
-                Default: True
+            pool_manager (urllib3.PoolManager, optional): Custom pool manager for the
+                underlying REST client -- the migration hook for deployment
+                architectures that need a corporate proxy, mTLS, custom connection
+                pooling, or request/response instrumentation.
+                Default: None (a standard urllib3.PoolManager)
+            max_connections (int, optional): Max connections per host pool. Ignored if
+                `pool_manager` is given.
+                Default: None (20)
+            max_keepalive_connections (int, optional): Max number of distinct per-host
+                connection pools kept around. Ignored if `pool_manager` is given.
+                Default: None (10)
             timeout (float, optional): Default request timeout in seconds. Individual
                 calls made through the REST client can still override this per-call.
                 Default: None (30 seconds)
@@ -185,7 +184,11 @@ class NeoAPI:
                 host=environment
             )
             self.api_client = ApiClient(
-                self.configuration, transport=transport, limits=limits, http2=http2, timeout=timeout
+                self.configuration,
+                pool_manager=pool_manager,
+                max_connections=max_connections,
+                max_keepalive_connections=max_keepalive_connections,
+                timeout=timeout,
             )
             # try:
             #     session_init = neo_api_client.LoginAPI(self.api_client).session_init()
@@ -196,7 +199,11 @@ class NeoAPI:
             # access_token was provided.
             self.configuration = NeoUtility(access_token=access_token, host=environment)
             self.api_client = ApiClient(
-                self.configuration, transport=transport, limits=limits, http2=http2, timeout=timeout
+                self.configuration,
+                pool_manager=pool_manager,
+                max_connections=max_connections,
+                max_keepalive_connections=max_keepalive_connections,
+                timeout=timeout,
             )
 
         # Legacy v2 attribute -- the callback-based HSWebSocket/NeoWebSocket

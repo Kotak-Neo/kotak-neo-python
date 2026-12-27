@@ -2,7 +2,29 @@
 
 All notable changes to this project are documented in this file.
 
-## [3.0.15] - 2026-12-21
+## [3.0.15] - 2026-12-27
+
+### Security
+- **Fixes CVE-2026-142228** (`httpx` CWE-409, unbounded decompression — no
+  upstream `httpx` fix available): `httpx` is removed from the SDK
+  entirely, replaced by `urllib3` (`>=2.7`, which already closes this CVE
+  class) as the sole REST transport. No dormant `httpx` code path remains.
+  - **Breaking:** `NeoAPI(...)`/`ApiClient(...)`/`RESTClientObject(...)`'s
+    `transport`/`limits`/`http2` constructor parameters are replaced with
+    `pool_manager`/`max_connections`/`max_keepalive_connections`. There is
+    no replacement for `http2` — `urllib3` doesn't support HTTP/2, so REST
+    calls now run over HTTP/1.1. Callers passing `transport=httpx.HTTPTransport(...)`
+    or `limits=httpx.Limits(...)` need to switch to
+    `pool_manager=urllib3.PoolManager(...)` (or
+    `urllib3.ProxyManager(...)` for a proxy) or
+    `max_connections=`/`max_keepalive_connections=`. See the "Custom
+    Transport" section in [README.md](README.md) and
+    [MIGRATION.md](docs/guides/MIGRATION.md).
+  - Response objects returned from `RESTClientObject.request()` (and seen
+    by the service layer) are now always an `Urllib3Response` instead of
+    an `httpx.Response` — same interface (`.status_code`, `.json()`,
+    `.headers`, `.text`, `.content`, `.reason_phrase`, `.is_success`,
+    etc.), so no caller code needs to change.
 
 ### New
 - **Documented the backend's SFeed connection limit**: at most 5 concurrent

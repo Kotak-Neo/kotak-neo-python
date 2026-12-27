@@ -78,7 +78,7 @@ in static analysis," not "fully migrated" — still read §3 and test against
 | | v2.0.2 | v3.0.X |
 |---|---|---|
 | Python | 3.7+ | **3.11 – 3.15** |
-| HTTP transport | `requests` | **`httpx` (HTTP/2)** |
+| HTTP transport | `requests` | **`urllib3`** |
 | Dependency pins | exact (`urllib3==1.26.14`, …) | loose ranges |
 
 ```bash
@@ -86,8 +86,8 @@ pip install --upgrade kotakneoapi
 ```
 
 If you previously pinned transitive packages (e.g. `urllib3`, `certifi`) to match
-the old SDK's exact pins, remove those pins — the new SDK uses loose ranges and
-`httpx`, and old pins may now conflict.
+the old SDK's exact pins, remove those pins — the new SDK uses loose ranges,
+and old pins may now conflict.
 
 ### 1.1 Package coexistence and rollback
 
@@ -552,9 +552,10 @@ See **[Order Feed](../functions/websocket/order_feed.md)**.
 
 ## 7. Other notable changes
 
-- **HTTP/2 transport.** REST calls run over HTTP/2 (via `httpx`) with automatic
-  HTTP/1.1 fallback. No code change required; response objects are `httpx.Response`
-  (use `.reason_phrase` instead of `.reason` if you accessed it directly).
+- **`urllib3` transport.** REST calls run over `urllib3`. No code change
+  required; response objects are `Urllib3Response`, exposing `.status_code`,
+  `.json()`, `.headers`, `.text`, `.content`, `.reason_phrase` (use
+  `.reason_phrase` instead of `.reason` if you accessed it directly).
 - **`order_report(order_id=...)`.** Fetches a single order by number
   (`/quick/user/orders/<order_no>`); omit `order_id` for the full order book.
 - **`whatsmyip()`.** New method returning the client's outbound IP as seen by the

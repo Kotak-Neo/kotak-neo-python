@@ -32,7 +32,10 @@ def test_scrip_master_exception(authenticated_client, requests_mock):
     """Test scrip_master with exception."""
     url = authenticated_client.configuration.get_url_details("scrip_master")
 
-    requests_mock.post(url, status_code=500, text="Internal Server Error")
+    # scrip_master_init() calls this endpoint with GET -- a non-JSON error
+    # body makes the subsequent `.json()` call raise, which is what
+    # exercises the broad `except Exception` in NeoAPI.scrip_master().
+    requests_mock.get(url, status_code=500, text="Internal Server Error")
 
     result = authenticated_client.scrip_master()
 
@@ -43,7 +46,7 @@ def test_scrip_master_invalid_exchange(authenticated_client, requests_mock):
     """Test scrip_master with invalid exchange segment."""
     url = authenticated_client.configuration.get_url_details("scrip_master")
 
-    requests_mock.post(url, status_code=400, text="Invalid Exchange")
+    requests_mock.get(url, status_code=400, text="Invalid Exchange")
 
     result = authenticated_client.scrip_master(exchange_segment="invalid_exchange")
 

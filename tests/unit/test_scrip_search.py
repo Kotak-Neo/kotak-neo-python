@@ -44,11 +44,11 @@ def test_scrip_search_nse_cm(api_client, requests_mock):
 
 
 def test_scrip_search_csv_download_sends_sdk_user_agent(api_client, requests_mock):
-    """The CSV download is a separate, unauthenticated httpx.get() straight
-    to the file URL -- not routed through the shared rest_client, so it
-    doesn't inherit its client-level User-Agent automatically. It must set
-    the SDK's own User-Agent explicitly, not fall back to httpx's default
-    ("python-httpx/x.y.z"), so this traffic is attributable server-side."""
+    """The CSV download is a separate, unauthenticated urllib3.request()
+    straight to the file URL -- not routed through the shared rest_client,
+    so it doesn't inherit its client-level User-Agent automatically. It
+    must set the SDK's own User-Agent explicitly, not fall back to
+    urllib3's default, so this traffic is attributable server-side."""
     url = api_client.configuration.get_url_details("scrip_master")
     csv_url = (
         "https://api.kotaksecurities.com/devapis/global/scripmaster/v1/file-paths/prod/NSE_CM.csv"

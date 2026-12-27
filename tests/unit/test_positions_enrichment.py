@@ -264,7 +264,7 @@ def test_enrich_positions_with_pnl_uses_own_ltp_field_skips_quotes_entirely(requ
     position_list = {"data": [_equity_cf_position(ltp="120.00")]}
     holdings_by_identifier = {"61304": {"averagePrice": 100.0}}
     # Deliberately no quotes() route registered -- if the code tried to call
-    # it, respx would raise (no matching mock), failing this test.
+    # it, the mock would raise (no matching route), failing this test.
 
     client._enrich_positions_with_pnl(position_list, holdings_by_identifier)
 

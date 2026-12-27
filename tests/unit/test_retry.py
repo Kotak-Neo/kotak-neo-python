@@ -45,11 +45,11 @@ def test_should_not_retry_on_validation_category():
     assert should_retry_exception(exc) is False
 
 
-def test_should_retry_on_httpx_transport_errors():
-    import httpx
+def test_should_retry_on_urllib3_transport_errors():
+    import urllib3
 
-    assert should_retry_exception(httpx.TimeoutException("t")) is True
-    assert should_retry_exception(httpx.ConnectError("c")) is True
+    assert should_retry_exception(urllib3.exceptions.TimeoutError("t")) is True
+    assert should_retry_exception(urllib3.exceptions.NewConnectionError(None, "c")) is True
 
 
 def test_should_not_retry_on_plain_exception():
@@ -67,28 +67,10 @@ def test_should_retry_api_exception_without_status_or_category():
     assert should_retry_exception(exc) is False
 
 
-def test_should_retry_on_httpx_http_error():
-    import httpx
+def test_should_retry_on_urllib3_http_error():
+    import urllib3
 
-    assert should_retry_exception(httpx.HTTPError("boom")) is True
-
-
-def test_should_retry_when_httpx_import_fails(monkeypatch):
-    """If httpx can't be imported, fall through to return False."""
-    import builtins
-
-    real_import = builtins.__import__
-
-    def fake_import(name, *args, **kwargs):
-        if name == "httpx":
-            raise ImportError("httpx unavailable")
-        return real_import(name, *args, **kwargs)
-
-    monkeypatch.setattr(builtins, "__import__", fake_import)
-
-    # A plain exception with no ApiException status/category: reaches the
-    # httpx-import block, which raises ImportError -> pass -> return False.
-    assert should_retry_exception(ValueError("nope")) is False
+    assert should_retry_exception(urllib3.exceptions.HTTPError("boom")) is True
 
 
 # ---- add_jitter -------------------------------------------------------------

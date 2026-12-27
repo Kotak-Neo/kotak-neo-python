@@ -75,11 +75,12 @@ Every entry carries:
   client was actually constructed with, once it's been created — `"unknown"` before
   that, or if none was ever created in this process)
 
-`httpx` (the underlying HTTP transport) logs its own raw `"HTTP Request: ..."` line
-per call, separate from structlog and with none of the fields above. It's pinned to
-`WARNING` regardless of `NEO_LOG_LEVEL`/`NEO_LOG_FILE_LEVEL`, since `api_request_success`/
-`api_error_response` already cover the same request in structured form — leaving it at
-its default would duplicate every request in the log for no extra information.
+`urllib3` (the underlying HTTP transport) logs its own raw connection-level
+records per call, separate from structlog and with none of the fields above.
+It's pinned to `WARNING` regardless of `NEO_LOG_LEVEL`/`NEO_LOG_FILE_LEVEL`,
+since `api_request_success`/`api_error_response` already cover the same
+request in structured form — leaving it at its default would duplicate every
+request in the log for no extra information.
 
 **Request/response headers are not logged at all** — `api_request_success`/
 `api_error_response` record method, URL, query params, and body, but never headers, so

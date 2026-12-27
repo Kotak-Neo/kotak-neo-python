@@ -10,6 +10,7 @@ import random
 from collections.abc import Callable
 from functools import wraps
 
+import urllib3
 from tenacity import (
     after_log,
     before_sleep_log,
@@ -79,17 +80,10 @@ def should_retry_exception(exception: Exception) -> bool:
                 ErrorCategory.RATE_LIMIT,
             }
 
-    # Retry on network-related exceptions
-    try:
-        import httpx
-
-        # TimeoutException + ConnectError both derive from httpx.HTTPError, so the
-        # base class covers transport/timeout/HTTP failures in one check.
-        return isinstance(exception, httpx.HTTPError)
-    except ImportError:
-        pass
-
-    return False
+    # Retry on network-related exceptions. TimeoutError/ConnectionError
+    # subclasses all derive from urllib3.exceptions.HTTPError, so the base
+    # class covers transport/timeout/HTTP failures in one check.
+    return isinstance(exception, urllib3.exceptions.HTTPError)
 
 
 def add_jitter(wait_time: float) -> float:

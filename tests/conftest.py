@@ -14,7 +14,7 @@ import structlog
 
 from neo_api_client.api_client import ApiClient
 from neo_api_client.utils.neo_utility import NeoUtility
-from tests._httpmock import Mocker, RespxMock
+from tests._httpmock import Mocker
 
 
 @pytest.fixture(autouse=True)
@@ -29,9 +29,11 @@ def _clear_structlog_contextvars():
     structlog.contextvars.clear_contextvars()
 
 
-# The SDK transport is httpx (HTTP/2), so the real `requests_mock` package no
-# longer intercepts anything. Register a respx-backed stand-in under the same
-# import name so `import requests_mock; requests_mock.Mocker()` keeps working.
+# The SDK transport is urllib3, not plain `requests`, so the real
+# `requests_mock` package no longer intercepts anything. Register a
+# stand-in -- backed by a bespoke urllib3 patch (see tests/_httpmock.py)
+# -- under the same import name so `import requests_mock;
+# requests_mock.Mocker()` keeps working.
 if "requests_mock" not in sys.modules:
     _rm = types.ModuleType("requests_mock")
     _rm.Mocker = Mocker
@@ -40,8 +42,9 @@ if "requests_mock" not in sys.modules:
 
 @pytest.fixture
 def requests_mock():
-    """respx-backed replacement for the pytest ``requests_mock`` fixture."""
-    mock = RespxMock()
+    """Replacement for the pytest ``requests_mock`` fixture, backed by the
+    urllib3 patch in tests/_httpmock.py."""
+    mock = Mocker()
     mock.start()
     try:
         yield mock

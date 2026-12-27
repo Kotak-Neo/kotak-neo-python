@@ -1,4 +1,4 @@
-import httpx
+import urllib3
 
 from neo_api_client.services.trade_report import TradeReportAPI
 
@@ -21,10 +21,10 @@ def test_trade_report_success(api_client, requests_mock):
 
 
 def test_trade_report_http_error_wrapped(api_client, monkeypatch):
-    """An httpx transport error is caught and returned as an Error dict."""
+    """A urllib3 transport error is caught and returned as an Error dict."""
 
     def boom(*args, **kwargs):
-        raise httpx.HTTPError("network down")
+        raise urllib3.exceptions.HTTPError("network down")
 
     monkeypatch.setattr(api_client.rest_client, "request", boom)
 

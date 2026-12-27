@@ -1,4 +1,4 @@
-import httpx
+import urllib3
 
 from neo_api_client.logger import get_logger
 from neo_api_client.rest import rate_limit_headers, session_expired_hint
@@ -32,5 +32,5 @@ class PositionsAPI:
             if hint and isinstance(body, dict):
                 body["sessionExpired"] = hint
             return body
-        except httpx.HTTPError as e:
+        except urllib3.exceptions.HTTPError as e:
             logger.error("positions_request_failed", error=str(e))

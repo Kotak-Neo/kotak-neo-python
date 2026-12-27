@@ -37,17 +37,27 @@ def _mask_header(name, value):
     return value
 
 
-def _print_request_headers(request):
-    """httpx request event hook: print the headers actually sent on each request.
-
-    Registered on the SDK's shared httpx.Client so every REST call (login,
-    orders, market data, ...) shows its outgoing headers — useful for confirming
-    that headers like X-Forwarded-For are attached in the UAT environment.
-    """
-    print(f"\n[HTTP →] {request.method} {request.url}")
+def _print_request_headers_from_kwargs(method, url, headers):
+    """Print the headers actually sent on each request -- useful for
+    confirming that headers like X-Forwarded-For are attached in the UAT
+    environment. urllib3.PoolManager has no event hooks to attach to, so
+    this spies on session.request() directly instead."""
+    print(f"\n[HTTP →] {method} {url}")
     print("[HTTP → headers]")
-    for key, value in request.headers.items():
+    for key, value in (headers or {}).items():
         print(f"    {key}: {_mask_header(key, value)}")
+
+
+def _register_request_header_hook(session):
+    """Print every outgoing REST request's headers."""
+    original_request = session.request
+
+    def _spy_request(method, *args, **kwargs):
+        url = args[0] if args else kwargs.get("url")
+        _print_request_headers_from_kwargs(method, url, kwargs.get("headers"))
+        return original_request(method, *args, **kwargs)
+
+    session.request = _spy_request
 
 
 async def _collect_for(ws, seconds, on_message=None):
@@ -96,10 +106,10 @@ class APITestRunner:
         )
 
         # Show the actual outgoing headers for every REST request by hooking the
-        # SDK's shared httpx.Client. This confirms which headers (e.g.
+        # SDK's shared urllib3.PoolManager. This confirms which headers (e.g.
         # X-Forwarded-For in UAT) are attached on the wire.
         session = self.client.api_client.rest_client.session
-        session.event_hooks["request"].append(_print_request_headers)
+        _register_request_header_hook(session)
 
         # Report the environment + whether the UAT X-Forwarded-For is configured.
         cfg = self.client.api_client.configuration
@@ -510,7 +520,7 @@ runner.run_test(
 # scrip_master lookup it makes internally, but the CSV file download that
 # follows is a plain unauthenticated GET straight to the file's URL (no Kotak
 # API headers) -- print both explicitly since search_scrip() itself doesn't
-# use the SDK's shared httpx.Client, so the request-hook logging above never
+# use the SDK's shared REST session, so the request-hook logging above never
 # fires for it.
 print("\n[SEARCH SCRIP REQUEST HEADERS]")
 print("Step 1 - scrip_master lookup:")

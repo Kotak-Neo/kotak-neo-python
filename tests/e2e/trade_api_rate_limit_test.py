@@ -22,7 +22,7 @@ sequential calls to EACH endpoint in turn:
      mpin each time.
 
 Neither TotpAPI.totp_login() nor TotpAPI.totp_validate() expose the raw
-httpx.Response -- they return only the parsed JSON body -- so this script
+Urllib3Response -- they return only the parsed JSON body -- so this script
 wraps the shared RestClient.request() (see _wrap_rest_client()) to
 capture the actual status code, elapsed time, and any
 rate_limit_headers()-recognized response headers for every call it makes,
@@ -131,9 +131,9 @@ def _fresh_totp(totp_secret, attempt_index):
 
 def _wrap_rest_client(rest_client):
     """Wrap rest_client.request so every call this script makes records
-    its raw httpx.Response (status_code, rate_limit_headers(), elapsed
+    its raw Urllib3Response (status_code, rate_limit_headers(), elapsed
     time) into the returned dict -- TotpAPI.totp_login()/totp_validate()
-    only return the parsed JSON body, not the raw httpx.Response, so this
+    only return the parsed JSON body, not the raw Urllib3Response, so this
     is the only way to see the actual HTTP status code and any
     Retry-After/X-RateLimit-* headers the backend sends back on a
     rate-limited hit.

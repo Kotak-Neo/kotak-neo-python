@@ -233,13 +233,12 @@ def setup_logging(
         cache_logger_on_first_use=True,
     )
 
-    # httpx/httpcore emit their own "HTTP Request: ..." record for every call,
-    # duplicating what rest.py's api_request_success/api_error_response
-    # already log in structured form. Pin them to WARNING regardless of our
-    # own level, so opting into NEO_LOG_LEVEL=INFO/DEBUG doesn't also double
-    # every request via httpx's raw logger.
-    logging.getLogger("httpx").setLevel(logging.WARNING)
-    logging.getLogger("httpcore").setLevel(logging.WARNING)
+    # urllib3 logs its own connection-level records, duplicating what
+    # rest.py's api_request_success/api_error_response already log in
+    # structured form. Pin it to WARNING regardless of our own level, so
+    # opting into NEO_LOG_LEVEL=INFO/DEBUG doesn't also surface urllib3's
+    # own per-connection logging.
+    logging.getLogger("urllib3").setLevel(logging.WARNING)
 
     # Any raw (non-structlog) stdlib record that reaches our handler --
     # e.g. a dependency logging directly under our namespace -- skips the

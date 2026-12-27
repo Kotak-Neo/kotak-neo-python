@@ -17,12 +17,12 @@ def test_order_report(api_client, requests_mock):
 
 def test_order_report_request_exception(api_client, monkeypatch):
     """An HTTP error in ordered_books() is caught and logged (returns None)."""
-    import httpx
+    import urllib3
 
     import neo_api_client.services.order_report as order_report_module
 
     def boom(*args, **kwargs):
-        raise httpx.HTTPError("network down")
+        raise urllib3.exceptions.HTTPError("network down")
 
     monkeypatch.setattr(api_client.rest_client, "request", boom)
 
@@ -126,12 +126,12 @@ def test_order_report_by_id(api_client, requests_mock):
 
 def test_order_report_by_id_request_exception(api_client, monkeypatch):
     """An HTTP error in the by-id path is caught and logged (returns None)."""
-    import httpx
+    import urllib3
 
     import neo_api_client.services.order_report as order_report_module
 
     def boom(*args, **kwargs):
-        raise httpx.HTTPError("network down")
+        raise urllib3.exceptions.HTTPError("network down")
 
     monkeypatch.setattr(api_client.rest_client, "request", boom)
 

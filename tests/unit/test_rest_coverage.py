@@ -1,12 +1,19 @@
 """Additional coverage tests for RESTClientObject branches."""
 
-import httpx
 import pytest
 import requests_mock
+import urllib3
 
 from neo_api_client import rest as rest_module
 from neo_api_client.exceptions import ApiException
+from neo_api_client.http_compat import Urllib3Response
 from neo_api_client.rest import RESTClientObject, rate_limit_headers, session_expired_hint
+
+
+def _urllib3_response(status, headers=None):
+    return Urllib3Response(
+        urllib3.HTTPResponse(body=b"", status=status, headers=headers or {}, preload_content=True)
+    )
 
 
 class DummyConfig:
@@ -59,7 +66,7 @@ def test_generic_request_exception_wrapped(monkeypatch):
     client = RESTClientObject(DummyConfig())
 
     def boom(*args, **kwargs):
-        raise httpx.HTTPError("kaboom")
+        raise urllib3.exceptions.HTTPError("kaboom")
 
     monkeypatch.setattr(client.session, "request", boom)
 
@@ -392,7 +399,7 @@ def test_enhanced_timeout_logs_and_wraps(monkeypatch):
     client = RESTClientObject(DummyConfig())
 
     def boom(*a, **k):
-        raise httpx.TimeoutException("slow")
+        raise urllib3.exceptions.TimeoutError("slow")
 
     monkeypatch.setattr(client.session, "request", boom)
     with pytest.raises(ApiException) as exc_info:
@@ -405,7 +412,7 @@ def test_enhanced_connection_error_logs_and_wraps(monkeypatch):
     client = RESTClientObject(DummyConfig())
 
     def boom(*a, **k):
-        raise httpx.ConnectError("no route")
+        raise urllib3.exceptions.NewConnectionError(None, "no route")
 
     monkeypatch.setattr(client.session, "request", boom)
     with pytest.raises(ApiException) as exc_info:
@@ -418,7 +425,7 @@ def test_enhanced_generic_request_exception_logs_and_wraps(monkeypatch):
     client = RESTClientObject(DummyConfig())
 
     def boom(*a, **k):
-        raise httpx.HTTPError("weird")
+        raise urllib3.exceptions.HTTPError("weird")
 
     monkeypatch.setattr(client.session, "request", boom)
     with pytest.raises(ApiException) as exc_info:
@@ -461,7 +468,7 @@ def test_disabled_timeout_wraps_without_logging(monkeypatch):
     client = RESTClientObject(DummyConfig())
 
     def boom(*a, **k):
-        raise httpx.TimeoutException("slow")
+        raise urllib3.exceptions.TimeoutError("slow")
 
     monkeypatch.setattr(client.session, "request", boom)
     with pytest.raises(ApiException):
@@ -473,7 +480,7 @@ def test_disabled_connection_error_wraps_without_logging(monkeypatch):
     client = RESTClientObject(DummyConfig())
 
     def boom(*a, **k):
-        raise httpx.ConnectError("no route")
+        raise urllib3.exceptions.NewConnectionError(None, "no route")
 
     monkeypatch.setattr(client.session, "request", boom)
     with pytest.raises(ApiException):
@@ -485,7 +492,7 @@ def test_disabled_generic_exception_wraps_without_logging(monkeypatch):
     client = RESTClientObject(DummyConfig())
 
     def boom(*a, **k):
-        raise httpx.HTTPError("weird")
+        raise urllib3.exceptions.HTTPError("weird")
 
     monkeypatch.setattr(client.session, "request", boom)
     with pytest.raises(ApiException):
@@ -605,7 +612,7 @@ def test_init_without_host_leaves_environment_unbound(monkeypatch):
 
 
 def test_rate_limit_headers_extracts_known_headers():
-    response = httpx.Response(
+    response = _urllib3_response(
         429,
         headers={"Retry-After": "120", "X-RateLimit-Remaining": "0", "Unrelated-Header": "x"},
     )
@@ -613,14 +620,14 @@ def test_rate_limit_headers_extracts_known_headers():
 
 
 def test_rate_limit_headers_empty_when_none_present():
-    response = httpx.Response(200, headers={"Content-Type": "application/json"})
+    response = _urllib3_response(200, headers={"Content-Type": "application/json"})
     assert rate_limit_headers(response) == {}
 
 
 def test_rate_limit_headers_is_case_insensitive():
-    """httpx.Headers is case-insensitive, so a lowercase header name from the
-    wire is still matched against RATE_LIMIT_HEADER_NAMES."""
-    response = httpx.Response(429, headers={"retry-after": "30"})
+    """urllib3.HTTPHeaderDict is case-insensitive, so a lowercase header name
+    from the wire is still matched against RATE_LIMIT_HEADER_NAMES."""
+    response = _urllib3_response(429, headers={"retry-after": "30"})
     assert rate_limit_headers(response) == {"Retry-After": "30"}
 
 
@@ -628,7 +635,7 @@ def test_rate_limit_headers_is_case_insensitive():
 
 
 def test_session_expired_hint_present_on_401():
-    response = httpx.Response(401)
+    response = _urllib3_response(401)
     hint = session_expired_hint(response)
     assert hint is not None
     assert "totp_login()" in hint
@@ -637,4 +644,4 @@ def test_session_expired_hint_present_on_401():
 
 def test_session_expired_hint_none_on_other_statuses():
     for status in (200, 400, 403, 429, 500):
-        assert session_expired_hint(httpx.Response(status)) is None
+        assert session_expired_hint(_urllib3_response(status)) is None

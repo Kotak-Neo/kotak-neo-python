@@ -17,7 +17,7 @@ Official Python SDK for Kotak Neo Trading APIs - a modern, well-tested trading c
 ✅ **Portfolio & Positions** - Real-time holdings, positions, and limits, with correct average price/P&L computed automatically for carry-forward positions  
 ✅ **Market Data** - Live quotes, scrip master, search functionality, expiries, option chain, and historical candle data  
 ✅ **SFeed WebSocket Streaming** - Modern async/await live market feed with typed messages, enriched with `trading_symbol` (backend-enforced limit of 5 concurrent connections per account — see [docs](https://github.com/Kotak-Neo/kotak-neo-python/blob/main/docs/guides/websocket.md#connection-limit))  
-✅ **HTTP/2 Transport** - REST calls use HTTP/2 (via httpx) with automatic HTTP/1.1 fallback  
+✅ **urllib3 Transport** - REST calls run over `urllib3` with connection pooling — *temporarily replacing `httpx`/HTTP/2, see note below*  
 ✅ **Optional Reliability Utilities** - Opt-in rate limiting, plus retry and circuit-breaker helpers  
 ✅ **Enhanced Logging** - Rotating log file with REST/WebSocket tracking and automatic masking of sensitive data  
 ✅ **Comprehensive Error Handling** - Detailed exception hierarchy with input validation  
@@ -364,9 +364,18 @@ and Cover orders are no longer supported).
 
 Always on for every request:
 
-- **HTTP/2 Transport** - REST calls run over HTTP/2 (via `httpx`) with connection pooling and automatic HTTP/1.1 fallback
+- **urllib3 Transport** - REST calls run over `urllib3` with connection pooling
 - **Structured Logging** - Request/response tracking with correlation IDs
 - **Type Safety** - Full mypy type checking support
+
+> **Temporary note:** a disclosed `httpx` vulnerability
+> ([CVE-2026-142228](CHANGELOG.md), unbounded decompression) has no
+> upstream fix yet. Until one ships, `httpx` and its HTTP/2 support are
+> **removed** from the SDK (not just disabled) and REST calls run over
+> `urllib3`/HTTP-1.1 instead — see the `pool_manager`/`max_connections`/
+> `max_keepalive_connections` params below, which replace the old
+> `transport`/`limits`/`http2` ones. `httpx`/HTTP-2 support is expected to
+> be reintroduced once a fix is available upstream.
 
 Optional reliability utilities (shipped, tested, and importable, but **not wired
 into the request path by default** — you opt in):
@@ -379,46 +388,45 @@ into the request path by default** — you opt in):
 
 Deployments that previously patched the legacy `requests`-based client's
 connection pool/adapter (custom proxy, mTLS, non-default pool sizing,
-transport-level instrumentation) have the equivalent hook here via `httpx`'s
-own extension points, passed straight through to `NeoAPI(...)`:
+transport-level instrumentation) have the equivalent hook here via
+`urllib3`'s own extension points, passed straight through to `NeoAPI(...)`:
 
 ```python
-import httpx
+import urllib3
 from neo_api_client import NeoAPI
 
-# Full control: mount a custom transport (proxy, mTLS, custom pooling, etc.)
+# Full control: a custom pool manager (proxy, mTLS, custom pooling, etc.)
 client = NeoAPI(
     consumer_key="your-consumer-key-token",
-    transport=httpx.HTTPTransport(
-        proxy="https://proxy.internal:8080", cert=("client.pem", "client.key")
+    pool_manager=urllib3.ProxyManager(
+        "https://proxy.internal:8080", cert_file="client.pem", key_file="client.key"
     ),
 )
 
-# Or just resize the connection pool without a full custom transport:
+# Or just resize the connection pool without a full custom pool manager:
 client = NeoAPI(
     consumer_key="your-consumer-key-token",
-    limits=httpx.Limits(max_connections=50, max_keepalive_connections=20),
+    max_connections=50,
+    max_keepalive_connections=20,
 )
 ```
 
-`limits` is ignored when `transport` is also given, since a custom transport
-owns its own pooling. Both default to the SDK's existing behavior
-(`max_connections=20`, `max_keepalive_connections=10`, standard `httpx`
-transport) when omitted.
+`max_connections`/`max_keepalive_connections` are ignored when `pool_manager`
+is also given, since a custom pool manager owns its own pooling. Both default
+to the SDK's existing behavior (`max_connections=20`,
+`max_keepalive_connections=10`) when omitted.
 
-**HTTP/2 and timeouts** are also configurable per client:
+**Timeouts** are also configurable per client:
 
 ```python
 client = NeoAPI(
     consumer_key="your-consumer-key-token",
-    http2=False,  # force HTTP/1.1 only; default is True (HTTP/2 with automatic HTTP/1.1 fallback)
     timeout=45,  # default request timeout in seconds for every call; default is 30
 )
 ```
 
-`http2` is ignored when `transport` is also given, since a custom transport
-owns its own protocol negotiation. `timeout` sets the client-wide default —
-individual REST calls can still override it per-call via the lower-level
+`timeout` sets the client-wide default — individual REST calls can still
+override it per-call via the lower-level
 `RESTClientObject.request(..., timeout=...)`.
 
 **Mutating requests (place/modify/cancel order) are never automatically
@@ -485,7 +493,7 @@ bandit -r neo_api_client
 ## Requirements
 
 - **Python**: 3.11 or higher
-- **Core Dependencies**: numpy, pandas, PyJWT, httpx[http2], websocket-client, structlog, tenacity, python-decouple, pyotp, websockets, pydantic
+- **Core Dependencies**: numpy, pandas, PyJWT, urllib3, websocket-client, structlog, tenacity, python-decouple, pyotp, websockets, pydantic
 
 See [pyproject.toml](https://github.com/Kotak-Neo/kotak-neo-python/blob/main/pyproject.toml) for complete dependency list.
 
