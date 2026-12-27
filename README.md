@@ -440,6 +440,32 @@ order from client-side retry logic. The opt-in retry helpers in
 wanted — and doing so for a mutating call is the caller's decision to make
 with full awareness of the idempotency risk, not something the SDK does for you.
 
+## Rate Limits
+
+Requests above these limits are rejected.
+
+| API | SDK methods | Limit | Response when exceeded |
+|---|---|---|---|
+| Login | `totp_login`, `totp_validate` | 20 requests / minute | `503 Service Unavailable` |
+| Orders | `place_order`, `modify_order`, `cancel_order` | 10 requests / second | `429 Rate Limit Exceeded` |
+| Order reports | `order_report`, `order_history`, `trade_report` | 10 requests / second | `429 Rate Limit Exceeded` |
+| Positions | `positions` | 10 requests / second | `429 Rate Limit Exceeded` |
+| Holdings | `holdings` | 10 requests / second | `429 Rate Limit Exceeded` |
+| Quotes (OHLCV) | `quotes` | 10 requests / second | `429 Rate Limit Exceeded` |
+| Option chain snapshot | `option_chain` | 3 requests / second | `429 Rate Limit Exceeded` |
+| Historical market data | `historical_data` | 1 request / second | `429 Rate Limit Exceeded` |
+
+**If you hit a limit**
+
+- **`503` on login:** you have used up the login limit for that minute. Wait for the next minute before trying again.
+- **`429` on any other API:** wait at least one second, then retry at a slower rate.
+
+**Staying within the limits**
+
+- Log in once and reuse the same `client` instead of logging in before every call.
+- Request multiple instruments in one `quotes` call (50 instrument tokens allowed per call)instead of one call per instrument.
+- Use the [WebSocket feed](https://github.com/Kotak-Neo/kotak-neo-python/blob/main/docs/guides/websocket.md) for live prices and the [Order Feed](https://github.com/Kotak-Neo/kotak-neo-python/blob/main/docs/functions/websocket/order_feed.md) for order updates instead of polling.
+
 ## Development
 
 ### Setup

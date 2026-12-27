@@ -1,0 +1,1855 @@
+
+####################################################################################################
+PHASE 1: TOTP LOGIN burst probe -- 25 consecutive attempts within ~36s
+####################################################################################################
+[AUTO-GENERATED TOTP for attempt #1]: 765516
+
+================================================================================
+TOTP LOGIN -- attempt #1/25
+================================================================================
+status_code=200 elapsed_ms=257.95
+response body:
+{
+  "data": {
+    "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOiI2ZDBkMDc1My1kNjQ0LTQ4NGItYWQzMi1lZmQ4OTQ5MDU1NTYiLCJpc3MiOiJsb2dpbi1zZXJ2aWNlIiwic3ViIjoiMjJmNGNkNGMtOGFjNy00NTdiLWFmZDMtYjFiZGNlMTU1YmIxIiwidWNjIjoiWFhDTTMiLCJuYXAiOiIiLCJ5Y2UiOiJlWVxcNiBcIiw1LnRcdTAwMDRcblx1MDAwN35cdTAwMDBcdTAwMTBiIiwiY2F0ZWdvcmlzYXRpb24iOiIiLCJzY29wZSI6WyJWaWV3Il0sImV4cCI6MTc5ODM5NjIwMCwiaWF0IjoxNzk4MzU5ODc4LCJmZXRjaGNhY2hpbmdydWxlIjowfQ.E9YFCaHxO7gITBa4yIWa96tgfF4qe-pnw7Hv6fTXKj61D-elwCWq0wnb5FMz5b5md4p0cLT4shCDibGg0Gy9mBSi_XZpVjNpXngW5jojIF39Z-Md0aIHY_YTHkKszGnFMX2_pmtz_zZlxI1zl6zOSv0N854VRWqghtzCvlXFHR0wijnsJ2HdeE2AOPclmXRN0DUOKjsZvpL-RyzmvSYcx_OWbuBSBkt-UqMeEZOkWpkxPVS-SI3WfFKAagdPBwMFOccM7cvJJ-N4xnyOtK59MR0i3CDGPDKtfHRB6zm0dMRsKkVal27Cq40wtLeIuQBburHFjgBzYrTCACut1iFCUQ",
+    "sid": "7aaea62c-937d-4ffc-a284-e585619f35d2",
+    "rid": "1f6204bb-8ec6-4d1b-a45b-75142b16511a",
+    "hsServerId": "",
+    "isUserPwdExpired": false,
+    "ucc": "XXCM3",
+    "greetingName": "DHRUV",
+    "isTrialAccount": false,
+    "dataCenter": "E43",
+    "derivativesRiskDisclosure": "Risk Disclosure on Derivatives\n\nAs per a SEBI study dated 25 Jan 2023- \n\u2022 9 out of 10 individual traders in equity Futures and Options Segment, incurred net losses.\n\u2022 On an average, loss makers registered net trading loss close to Rs.50,000.\n\u2022 Over and above the net trading losses incurred, loss makers expended an additional 28% of net trading losses as transaction costs.\n\u2022 Those making net trading profits, incurred between 15% to 50% of such profits as transaction cost.\n\nFor more information please check out : https://www.sebi.gov.in/reports-and-statistics/research/jan-2023/study-analysis-of-profit-and-loss-of-individual-traders-dealing-in-equity-fando-segment_67525.html",
+    "mfAccess": 1,
+    "dataCenterMap": null,
+    "dormancyStatus": "A",
+    "asbaStatus": "",
+    "clientType": "RI",
+    "isNRI": false,
+    "kId": "AIBPA44XXX",
+    "kType": "View",
+    "status": "success",
+    "incRange": 0,
+    "incUpdFlag": "",
+    "clientGroup": "",
+    "kraStatus": "",
+    "rcFlag": 0
+  }
+}
+[AUTO-GENERATED TOTP for attempt #2]: 765516
+
+================================================================================
+TOTP LOGIN -- attempt #2/25
+================================================================================
+status_code=200 elapsed_ms=106.9
+response body:
+{
+  "data": {
+    "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOiIwYjY3NDc5ZS1iYWYwLTRmZWEtOTU1NS04MzIzOWMzZThlN2IiLCJpc3MiOiJsb2dpbi1zZXJ2aWNlIiwic3ViIjoiMjJmNGNkNGMtOGFjNy00NTdiLWFmZDMtYjFiZGNlMTU1YmIxIiwidWNjIjoiWFhDTTMiLCJuYXAiOiIiLCJ5Y2UiOiJlWVxcNiBcIiw1LnRcdTAwMDRcblx1MDAwN35cdTAwMDBcdTAwMTBiIiwiY2F0ZWdvcmlzYXRpb24iOiIiLCJzY29wZSI6WyJWaWV3Il0sImV4cCI6MTc5ODM5NjIwMCwiaWF0IjoxNzk4MzU5ODgwLCJmZXRjaGNhY2hpbmdydWxlIjowfQ.Dn7HPMYBdrg9m3FbAK-Wf1Lco4xxZe_2Q5EDmKa4FLeN_d4Mllf7LdvrOMKUKGbHy4r5qG6LSsrcVc_ewzcPayfVA2oj61CR5R8sJOZMTLl_ezueoDv5bP5MldpRtnat7Z-lDJAuprKGBOK9IHBbCd37OrhL5HYIYh-ArlIC-CWFCROxXQXtfNLcPWFmo1l_fZgWDpbQUMrzfnegUIh60R4D3kNJBOB7pyTJgxrjOYyKAkEjF6SUK9RaFo4XX5sS1Jmh5Cktk8fJi-o1LcHyiqW5CWoVqZLcn3P9tiay203C6cTHKX003InU84lOZabfILteh0ioDK25OFTF6ngYBg",
+    "sid": "f20adeb5-47b6-4058-925b-e8dad0029f70",
+    "rid": "d1cbd6ad-c544-45ba-b2aa-21693c419d97",
+    "hsServerId": "",
+    "isUserPwdExpired": false,
+    "ucc": "XXCM3",
+    "greetingName": "DHRUV",
+    "isTrialAccount": false,
+    "dataCenter": "E43",
+    "derivativesRiskDisclosure": "Risk Disclosure on Derivatives\n\nAs per a SEBI study dated 25 Jan 2023- \n\u2022 9 out of 10 individual traders in equity Futures and Options Segment, incurred net losses.\n\u2022 On an average, loss makers registered net trading loss close to Rs.50,000.\n\u2022 Over and above the net trading losses incurred, loss makers expended an additional 28% of net trading losses as transaction costs.\n\u2022 Those making net trading profits, incurred between 15% to 50% of such profits as transaction cost.\n\nFor more information please check out : https://www.sebi.gov.in/reports-and-statistics/research/jan-2023/study-analysis-of-profit-and-loss-of-individual-traders-dealing-in-equity-fando-segment_67525.html",
+    "mfAccess": 1,
+    "dataCenterMap": null,
+    "dormancyStatus": "A",
+    "asbaStatus": "",
+    "clientType": "RI",
+    "isNRI": false,
+    "kId": "AIBPA44XXX",
+    "kType": "View",
+    "status": "success",
+    "incRange": 0,
+    "incUpdFlag": "",
+    "clientGroup": "",
+    "kraStatus": "",
+    "rcFlag": 0
+  }
+}
+[AUTO-GENERATED TOTP for attempt #3]: 765516
+
+================================================================================
+TOTP LOGIN -- attempt #3/25
+================================================================================
+status_code=200 elapsed_ms=125.08
+response body:
+{
+  "data": {
+    "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOiJiNjNhYWIwNy0yNmFjLTQ1OWMtODFhNC0xZDNjYjI3ZTFiODgiLCJpc3MiOiJsb2dpbi1zZXJ2aWNlIiwic3ViIjoiMjJmNGNkNGMtOGFjNy00NTdiLWFmZDMtYjFiZGNlMTU1YmIxIiwidWNjIjoiWFhDTTMiLCJuYXAiOiIiLCJ5Y2UiOiJlWVxcNiBcIiw1LnRcdTAwMDRcblx1MDAwN35cdTAwMDBcdTAwMTBiIiwiY2F0ZWdvcmlzYXRpb24iOiIiLCJzY29wZSI6WyJWaWV3Il0sImV4cCI6MTc5ODM5NjIwMCwiaWF0IjoxNzk4MzU5ODgxLCJmZXRjaGNhY2hpbmdydWxlIjowfQ.a0S_Yx68wfC2MbEeXQ_vwzwraEa57sOTQDygTfYSlLjfqswTlmXMrhDzh5_mHH7kExCHfcnYW1SvAneSDwK42iDkWjNQ-wkewCWt-KBGQ5oF6fthyjxjLmuJnknKB7ZuZk2i4BoPvPUQYjuBvyq5D2UTJ3lMS4Xn0RLbUoOQZUHxpC_YF4LlkdWPXE4iCEJ1pBdDmd88nESh5BNsAEVq7VyJxvUbRMpn6TO0-5OJEXUn6W7BRxHn65711Of_NMTJdDDZ9JjsCAj9hUFY4eomeTxTCHzeyffiQborbNuZnuIJxcOj2JoJNWMk0UBgwfDr5GC4stBoZecMyONBQVbYyA",
+    "sid": "640ebf22-edf0-4f48-b1e4-fc475a0f67fd",
+    "rid": "b0d4a3c9-c92f-4bfc-9fdc-930a2d79f37f",
+    "hsServerId": "",
+    "isUserPwdExpired": false,
+    "ucc": "XXCM3",
+    "greetingName": "DHRUV",
+    "isTrialAccount": false,
+    "dataCenter": "E43",
+    "derivativesRiskDisclosure": "Risk Disclosure on Derivatives\n\nAs per a SEBI study dated 25 Jan 2023- \n\u2022 9 out of 10 individual traders in equity Futures and Options Segment, incurred net losses.\n\u2022 On an average, loss makers registered net trading loss close to Rs.50,000.\n\u2022 Over and above the net trading losses incurred, loss makers expended an additional 28% of net trading losses as transaction costs.\n\u2022 Those making net trading profits, incurred between 15% to 50% of such profits as transaction cost.\n\nFor more information please check out : https://www.sebi.gov.in/reports-and-statistics/research/jan-2023/study-analysis-of-profit-and-loss-of-individual-traders-dealing-in-equity-fando-segment_67525.html",
+    "mfAccess": 1,
+    "dataCenterMap": null,
+    "dormancyStatus": "A",
+    "asbaStatus": "",
+    "clientType": "RI",
+    "isNRI": false,
+    "kId": "AIBPA44XXX",
+    "kType": "View",
+    "status": "success",
+    "incRange": 0,
+    "incUpdFlag": "",
+    "clientGroup": "",
+    "kraStatus": "",
+    "rcFlag": 0
+  }
+}
+[AUTO-GENERATED TOTP for attempt #4]: 765516
+
+================================================================================
+TOTP LOGIN -- attempt #4/25
+================================================================================
+status_code=200 elapsed_ms=100.05
+response body:
+{
+  "data": {
+    "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOiJkZDAzNjk2YS05YTg1LTRjZTgtOTM3NS1mOGY5ZjhhZTdhMmEiLCJpc3MiOiJsb2dpbi1zZXJ2aWNlIiwic3ViIjoiMjJmNGNkNGMtOGFjNy00NTdiLWFmZDMtYjFiZGNlMTU1YmIxIiwidWNjIjoiWFhDTTMiLCJuYXAiOiIiLCJ5Y2UiOiJlWVxcNiBcIiw1LnRcdTAwMDRcblx1MDAwN35cdTAwMDBcdTAwMTBiIiwiY2F0ZWdvcmlzYXRpb24iOiIiLCJzY29wZSI6WyJWaWV3Il0sImV4cCI6MTc5ODM5NjIwMCwiaWF0IjoxNzk4MzU5ODgzLCJmZXRjaGNhY2hpbmdydWxlIjowfQ.GeZm6zLioBmLyjUBPMXMLPqH31F8bajRH2QSgGpewg1NIB0xwsSWTtHN2o99mBIbspvFsaV1mykBz6MaKSdvPVpi_rxUzB9dNRCIA_hIvYvLUCvvlYiTCBBUQflsgNzq-71g7H-W53Umrkgy3uoKXJ8-CHIYKd7f8ZkCZdqU4QB4uFG8RYK3GCSJ0KQd0qkRCDNKfIA9mCWuU5BtaOhYVjx9tpOJtL4mbMNKmWKuRfySLa0HPOQ-7GwbxZz8aVQN8SymL7R9ux5F_HfiCeNIuV9Kush4q2p5DInIMFOiF0n5etK4cXc2rscjr0Fq1bZh1S9xctBlq5tiQlb_WSgxiw",
+    "sid": "c3aca7f3-42c8-4778-992e-b8e111569117",
+    "rid": "60a71751-c3e2-4f80-8a3a-1b7c2c401718",
+    "hsServerId": "",
+    "isUserPwdExpired": false,
+    "ucc": "XXCM3",
+    "greetingName": "DHRUV",
+    "isTrialAccount": false,
+    "dataCenter": "E43",
+    "derivativesRiskDisclosure": "Risk Disclosure on Derivatives\n\nAs per a SEBI study dated 25 Jan 2023- \n\u2022 9 out of 10 individual traders in equity Futures and Options Segment, incurred net losses.\n\u2022 On an average, loss makers registered net trading loss close to Rs.50,000.\n\u2022 Over and above the net trading losses incurred, loss makers expended an additional 28% of net trading losses as transaction costs.\n\u2022 Those making net trading profits, incurred between 15% to 50% of such profits as transaction cost.\n\nFor more information please check out : https://www.sebi.gov.in/reports-and-statistics/research/jan-2023/study-analysis-of-profit-and-loss-of-individual-traders-dealing-in-equity-fando-segment_67525.html",
+    "mfAccess": 1,
+    "dataCenterMap": null,
+    "dormancyStatus": "A",
+    "asbaStatus": "",
+    "clientType": "RI",
+    "isNRI": false,
+    "kId": "AIBPA44XXX",
+    "kType": "View",
+    "status": "success",
+    "incRange": 0,
+    "incUpdFlag": "",
+    "clientGroup": "",
+    "kraStatus": "",
+    "rcFlag": 0
+  }
+}
+[AUTO-GENERATED TOTP for attempt #5]: 765516
+
+================================================================================
+TOTP LOGIN -- attempt #5/25
+================================================================================
+status_code=200 elapsed_ms=107.48
+response body:
+{
+  "data": {
+    "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOiI3NzQ2YmY2NS1lZjFkLTRkNzMtODc0MS04ZTFhZTBkOTY0ODkiLCJpc3MiOiJsb2dpbi1zZXJ2aWNlIiwic3ViIjoiMjJmNGNkNGMtOGFjNy00NTdiLWFmZDMtYjFiZGNlMTU1YmIxIiwidWNjIjoiWFhDTTMiLCJuYXAiOiIiLCJ5Y2UiOiJlWVxcNiBcIiw1LnRcdTAwMDRcblx1MDAwN35cdTAwMDBcdTAwMTBiIiwiY2F0ZWdvcmlzYXRpb24iOiIiLCJzY29wZSI6WyJWaWV3Il0sImV4cCI6MTc5ODM5NjIwMCwiaWF0IjoxNzk4MzU5ODg1LCJmZXRjaGNhY2hpbmdydWxlIjowfQ.lRFtQIOMzwe47GIFmutiJvnQEfBTQXi-p0eeJDfFa5JpEU3p9RLnd-fED2vxpTDmTKOsQ4xhCzNBMBDByxW99fHwV77bn8CRKz5o4RfQlXO6FhfuiNMkK_OmpGyfgI6oSlizlnoo0SwCCcBEoQcneYf-36S8TJC-PYtNWwHrsIaSI_z6j-U6NMook2p5XeBu_Fyi5Q1EQc3zuv66jQOytCKemHauR5nMyfJ2BqTN-AhCgUYDeZP1VO30RtjqPbfA6jhbE1J2Ru5QfZt4yzctnGZ_t_7G5Nuqs5qqfyXTR64eXpMhsHQ8PKbST5ZMmSHo3a5sb_nWRwpjda9WIPN2iw",
+    "sid": "dd446d38-86bc-402d-b804-a0c7ac258d5f",
+    "rid": "405c85f8-1373-4850-adeb-a97a9e7cd450",
+    "hsServerId": "",
+    "isUserPwdExpired": false,
+    "ucc": "XXCM3",
+    "greetingName": "DHRUV",
+    "isTrialAccount": false,
+    "dataCenter": "E43",
+    "derivativesRiskDisclosure": "Risk Disclosure on Derivatives\n\nAs per a SEBI study dated 25 Jan 2023- \n\u2022 9 out of 10 individual traders in equity Futures and Options Segment, incurred net losses.\n\u2022 On an average, loss makers registered net trading loss close to Rs.50,000.\n\u2022 Over and above the net trading losses incurred, loss makers expended an additional 28% of net trading losses as transaction costs.\n\u2022 Those making net trading profits, incurred between 15% to 50% of such profits as transaction cost.\n\nFor more information please check out : https://www.sebi.gov.in/reports-and-statistics/research/jan-2023/study-analysis-of-profit-and-loss-of-individual-traders-dealing-in-equity-fando-segment_67525.html",
+    "mfAccess": 1,
+    "dataCenterMap": null,
+    "dormancyStatus": "A",
+    "asbaStatus": "",
+    "clientType": "RI",
+    "isNRI": false,
+    "kId": "AIBPA44XXX",
+    "kType": "View",
+    "status": "success",
+    "incRange": 0,
+    "incUpdFlag": "",
+    "clientGroup": "",
+    "kraStatus": "",
+    "rcFlag": 0
+  }
+}
+[AUTO-GENERATED TOTP for attempt #6]: 765516
+
+================================================================================
+TOTP LOGIN -- attempt #6/25
+================================================================================
+status_code=200 elapsed_ms=102.8
+response body:
+{
+  "data": {
+    "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOiI2NGE3ZjAzYy01Njk3LTQwNzAtYTE5OS00YmNhOTU2OWIyNzEiLCJpc3MiOiJsb2dpbi1zZXJ2aWNlIiwic3ViIjoiMjJmNGNkNGMtOGFjNy00NTdiLWFmZDMtYjFiZGNlMTU1YmIxIiwidWNjIjoiWFhDTTMiLCJuYXAiOiIiLCJ5Y2UiOiJlWVxcNiBcIiw1LnRcdTAwMDRcblx1MDAwN35cdTAwMDBcdTAwMTBiIiwiY2F0ZWdvcmlzYXRpb24iOiIiLCJzY29wZSI6WyJWaWV3Il0sImV4cCI6MTc5ODM5NjIwMCwiaWF0IjoxNzk4MzU5ODg2LCJmZXRjaGNhY2hpbmdydWxlIjowfQ.ET9bUw8OAberXlO-0nGTBo61uDgJOuATkdGJ7UForbLuxOHVP3PhcpmRzkCw43teLWCXdzLMhR6bOZyDoqcgY0pDKSm8zWYAN7-mhS__5W9OnA-mSDATPaQZKuclDrkYOD5b0L9rGDY7kfgwz1TqgRfS1pGYwa047h1w8X080vR2bUfiCHs5lT8J89x2HZK8szFlwqKDApYxP_Z82P9Vlsr4LQujuUK1p0A6qzWGj_-Y8_jLsgGTdfgIYh2BHROx7BeJNLHWhLNtbbSbdXiOa5-xhOVXXVGXmiAjTVK4OHwv82cTwY3L1y-wjJhgDvAdBxxtwk2C0qdb4VedOaMHEw",
+    "sid": "c79ab031-4b09-4b05-8c19-d52e9a15826a",
+    "rid": "ded0faaf-a118-4234-8285-8daad8ed93f7",
+    "hsServerId": "",
+    "isUserPwdExpired": false,
+    "ucc": "XXCM3",
+    "greetingName": "DHRUV",
+    "isTrialAccount": false,
+    "dataCenter": "E43",
+    "derivativesRiskDisclosure": "Risk Disclosure on Derivatives\n\nAs per a SEBI study dated 25 Jan 2023- \n\u2022 9 out of 10 individual traders in equity Futures and Options Segment, incurred net losses.\n\u2022 On an average, loss makers registered net trading loss close to Rs.50,000.\n\u2022 Over and above the net trading losses incurred, loss makers expended an additional 28% of net trading losses as transaction costs.\n\u2022 Those making net trading profits, incurred between 15% to 50% of such profits as transaction cost.\n\nFor more information please check out : https://www.sebi.gov.in/reports-and-statistics/research/jan-2023/study-analysis-of-profit-and-loss-of-individual-traders-dealing-in-equity-fando-segment_67525.html",
+    "mfAccess": 1,
+    "dataCenterMap": null,
+    "dormancyStatus": "A",
+    "asbaStatus": "",
+    "clientType": "RI",
+    "isNRI": false,
+    "kId": "AIBPA44XXX",
+    "kType": "View",
+    "status": "success",
+    "incRange": 0,
+    "incUpdFlag": "",
+    "clientGroup": "",
+    "kraStatus": "",
+    "rcFlag": 0
+  }
+}
+[AUTO-GENERATED TOTP for attempt #7]: 765516
+
+================================================================================
+TOTP LOGIN -- attempt #7/25
+================================================================================
+status_code=200 elapsed_ms=117.16
+response body:
+{
+  "data": {
+    "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOiI4YzFhNGI3YS02MTE4LTRiZGYtODg0ZS0xNjM5NGQ2ZjFhOWIiLCJpc3MiOiJsb2dpbi1zZXJ2aWNlIiwic3ViIjoiMjJmNGNkNGMtOGFjNy00NTdiLWFmZDMtYjFiZGNlMTU1YmIxIiwidWNjIjoiWFhDTTMiLCJuYXAiOiIiLCJ5Y2UiOiJlWVxcNiBcIiw1LnRcdTAwMDRcblx1MDAwN35cdTAwMDBcdTAwMTBiIiwiY2F0ZWdvcmlzYXRpb24iOiIiLCJzY29wZSI6WyJWaWV3Il0sImV4cCI6MTc5ODM5NjIwMCwiaWF0IjoxNzk4MzU5ODg4LCJmZXRjaGNhY2hpbmdydWxlIjowfQ.EQeRMm9g3vudxP0y-X8ALRJo5FmPvlg45xVECI7gisPPYThiogr7E2wAvy40G-g-l3qalG8qd1SvHQ25uJxVEC7a76-I0xXvWFY-CuKTK0jDv7Rkym0Bk2-F1zje1lK_qQGfDyloQdc9OALXjENVj2VW5ZnwR3GRN3USMJcsircuxgShKMwnzCJuCPi2MKyK2eIhq7L0Oy8x_IUUhYamvln-MzscUlVcWQ0ChiuBqFhq-Z2tn1pWrIUx5r_OMpDyHTzkk48JGp57bZWlae76sV76VsdERqOKh0xZ_MH4KvtS_PIMCJoizdb39HIfjZa96I0qjwN7jLJ_0-c09gcymA",
+    "sid": "bee9f45a-358a-408a-b09c-25a298d4d6b3",
+    "rid": "1a10f080-b1ca-43fd-8ea2-0842608e4117",
+    "hsServerId": "",
+    "isUserPwdExpired": false,
+    "ucc": "XXCM3",
+    "greetingName": "DHRUV",
+    "isTrialAccount": false,
+    "dataCenter": "E43",
+    "derivativesRiskDisclosure": "Risk Disclosure on Derivatives\n\nAs per a SEBI study dated 25 Jan 2023- \n\u2022 9 out of 10 individual traders in equity Futures and Options Segment, incurred net losses.\n\u2022 On an average, loss makers registered net trading loss close to Rs.50,000.\n\u2022 Over and above the net trading losses incurred, loss makers expended an additional 28% of net trading losses as transaction costs.\n\u2022 Those making net trading profits, incurred between 15% to 50% of such profits as transaction cost.\n\nFor more information please check out : https://www.sebi.gov.in/reports-and-statistics/research/jan-2023/study-analysis-of-profit-and-loss-of-individual-traders-dealing-in-equity-fando-segment_67525.html",
+    "mfAccess": 1,
+    "dataCenterMap": null,
+    "dormancyStatus": "A",
+    "asbaStatus": "",
+    "clientType": "RI",
+    "isNRI": false,
+    "kId": "AIBPA44XXX",
+    "kType": "View",
+    "status": "success",
+    "incRange": 0,
+    "incUpdFlag": "",
+    "clientGroup": "",
+    "kraStatus": "",
+    "rcFlag": 0
+  }
+}
+[AUTO-GENERATED TOTP for attempt #8]: 765516
+
+================================================================================
+TOTP LOGIN -- attempt #8/25
+================================================================================
+status_code=200 elapsed_ms=114.79
+response body:
+{
+  "data": {
+    "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOiIwMjkxNzFmZi0zMzBhLTQxNTAtYTdkOC0zZDRmY2JhY2E5M2MiLCJpc3MiOiJsb2dpbi1zZXJ2aWNlIiwic3ViIjoiMjJmNGNkNGMtOGFjNy00NTdiLWFmZDMtYjFiZGNlMTU1YmIxIiwidWNjIjoiWFhDTTMiLCJuYXAiOiIiLCJ5Y2UiOiJlWVxcNiBcIiw1LnRcdTAwMDRcblx1MDAwN35cdTAwMDBcdTAwMTBiIiwiY2F0ZWdvcmlzYXRpb24iOiIiLCJzY29wZSI6WyJWaWV3Il0sImV4cCI6MTc5ODM5NjIwMCwiaWF0IjoxNzk4MzU5ODg5LCJmZXRjaGNhY2hpbmdydWxlIjowfQ.QLh9Ajuo6gk2inypz-wVlvLVgoXoC3sLUFtHN5tLuB54I4B95Zrf_y-b8-EpVmhf347pia5ZJMy0eHnGggPte8T_u9oOZ6pZ0RYvxSY6MW0g-vvIhsGHCj-j6KQ8rscqDF6ZeWc6bcokW_hbCZQwCk-AUQbEBpy53OT_N6SDYBxytLJmDsgdUedrhd1-r12qNgU9K7qKHc_PuPWF3pYMwVXoUcdo07GB4rliZX56oMHnd59iY9KeXJHuDzfpKzIltwIc7dd6cVcJHo1gju6lkT4-PwZ_dzbIEnkf4iYSCeQ7I1-ceNovzw0kF7na6sWDyWtHo8wO_hMM0Zpqk0UQGQ",
+    "sid": "794ce769-dd4a-432d-a188-bbe5408743a9",
+    "rid": "f5834448-ac0a-4e37-96d9-679b57ae4e4c",
+    "hsServerId": "",
+    "isUserPwdExpired": false,
+    "ucc": "XXCM3",
+    "greetingName": "DHRUV",
+    "isTrialAccount": false,
+    "dataCenter": "E43",
+    "derivativesRiskDisclosure": "Risk Disclosure on Derivatives\n\nAs per a SEBI study dated 25 Jan 2023- \n\u2022 9 out of 10 individual traders in equity Futures and Options Segment, incurred net losses.\n\u2022 On an average, loss makers registered net trading loss close to Rs.50,000.\n\u2022 Over and above the net trading losses incurred, loss makers expended an additional 28% of net trading losses as transaction costs.\n\u2022 Those making net trading profits, incurred between 15% to 50% of such profits as transaction cost.\n\nFor more information please check out : https://www.sebi.gov.in/reports-and-statistics/research/jan-2023/study-analysis-of-profit-and-loss-of-individual-traders-dealing-in-equity-fando-segment_67525.html",
+    "mfAccess": 1,
+    "dataCenterMap": null,
+    "dormancyStatus": "A",
+    "asbaStatus": "",
+    "clientType": "RI",
+    "isNRI": false,
+    "kId": "AIBPA44XXX",
+    "kType": "View",
+    "status": "success",
+    "incRange": 0,
+    "incUpdFlag": "",
+    "clientGroup": "",
+    "kraStatus": "",
+    "rcFlag": 0
+  }
+}
+[AUTO-GENERATED TOTP for attempt #9]: 765516
+
+================================================================================
+TOTP LOGIN -- attempt #9/25
+================================================================================
+status_code=200 elapsed_ms=107.82
+response body:
+{
+  "data": {
+    "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOiIwZmRlOWU1OS0wZWRhLTQ1NWYtYTQ4NS1jMmZmNjYzZWRmYWYiLCJpc3MiOiJsb2dpbi1zZXJ2aWNlIiwic3ViIjoiMjJmNGNkNGMtOGFjNy00NTdiLWFmZDMtYjFiZGNlMTU1YmIxIiwidWNjIjoiWFhDTTMiLCJuYXAiOiIiLCJ5Y2UiOiJlWVxcNiBcIiw1LnRcdTAwMDRcblx1MDAwN35cdTAwMDBcdTAwMTBiIiwiY2F0ZWdvcmlzYXRpb24iOiIiLCJzY29wZSI6WyJWaWV3Il0sImV4cCI6MTc5ODM5NjIwMCwiaWF0IjoxNzk4MzU5ODkxLCJmZXRjaGNhY2hpbmdydWxlIjowfQ.BKmzrUgVMTjDX_TRU3Ze-SpFF2mJmO6cLEzRXQhv9uTgeKtdVrUDDzq-GuD18w5EZJ5gar5WoX0hE460FnJcMgNXUM8u6iR07I18kF8ZkggAVtI-kjUBeNLG51b9cplZFaKz8wgPx-1H4WG08EAjbFr4SWYHNXlQC4f_gHDA37oC9dsURHJApZkJ-Jp1rRNkLu1j2EXbZrv3217R-JbHTnTem-sqRdI8xaArUd7i-6H1J482NqQd_gOdeljrlC0K-NJH15QzM91uakH41WRFQqEWFRyRikJQvvO31kzSRkE93YVRaOIN2GrxcB6RQgSgkD1Ov3fqT8PurjLdg6nTSQ",
+    "sid": "6c9f7b69-27dc-4e18-963d-b11167099424",
+    "rid": "dae10ae0-132b-4b30-b2d9-2cc434a3da89",
+    "hsServerId": "",
+    "isUserPwdExpired": false,
+    "ucc": "XXCM3",
+    "greetingName": "DHRUV",
+    "isTrialAccount": false,
+    "dataCenter": "E43",
+    "derivativesRiskDisclosure": "Risk Disclosure on Derivatives\n\nAs per a SEBI study dated 25 Jan 2023- \n\u2022 9 out of 10 individual traders in equity Futures and Options Segment, incurred net losses.\n\u2022 On an average, loss makers registered net trading loss close to Rs.50,000.\n\u2022 Over and above the net trading losses incurred, loss makers expended an additional 28% of net trading losses as transaction costs.\n\u2022 Those making net trading profits, incurred between 15% to 50% of such profits as transaction cost.\n\nFor more information please check out : https://www.sebi.gov.in/reports-and-statistics/research/jan-2023/study-analysis-of-profit-and-loss-of-individual-traders-dealing-in-equity-fando-segment_67525.html",
+    "mfAccess": 1,
+    "dataCenterMap": null,
+    "dormancyStatus": "A",
+    "asbaStatus": "",
+    "clientType": "RI",
+    "isNRI": false,
+    "kId": "AIBPA44XXX",
+    "kType": "View",
+    "status": "success",
+    "incRange": 0,
+    "incUpdFlag": "",
+    "clientGroup": "",
+    "kraStatus": "",
+    "rcFlag": 0
+  }
+}
+[AUTO-GENERATED TOTP for attempt #10]: 765516
+
+================================================================================
+TOTP LOGIN -- attempt #10/25
+================================================================================
+status_code=200 elapsed_ms=96.01
+response body:
+{
+  "data": {
+    "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOiI3YWY2MDcxZi0xNjQ1LTQ4ZjQtODgyNi03ZmI4M2JiNDVkMTIiLCJpc3MiOiJsb2dpbi1zZXJ2aWNlIiwic3ViIjoiMjJmNGNkNGMtOGFjNy00NTdiLWFmZDMtYjFiZGNlMTU1YmIxIiwidWNjIjoiWFhDTTMiLCJuYXAiOiIiLCJ5Y2UiOiJlWVxcNiBcIiw1LnRcdTAwMDRcblx1MDAwN35cdTAwMDBcdTAwMTBiIiwiY2F0ZWdvcmlzYXRpb24iOiIiLCJzY29wZSI6WyJWaWV3Il0sImV4cCI6MTc5ODM5NjIwMCwiaWF0IjoxNzk4MzU5ODkzLCJmZXRjaGNhY2hpbmdydWxlIjowfQ.Ygn0hXMIEzjqHHNvVA_dJhJxgk50cb31kufJrL7-e-bfZjk6D1b8asCEb5R70xXB8lwayqXgJdHDFb05w2190iCjpFrXyAzksW-HFS_iC4cLw52tOEC3QdUqlnM_H7mKtzgv-V7pFManYPE6cucdstNehc_SqYuU7lIOJp29lA2L9X80Q6Je-32_vLwoGghF2wdXXR4Hx1rJj0E5jPpK5WsqBRb4-zAkZQxka8Hku85xmF4N_H0Up6eidtFoR03OyCm1C-Yx97OaXVV4a2_e5pE6gkR35uMopdwuNBerxeXy-PeXtwF8LSCXpY0m1RM_B4RtERKAt0jNEJygQxNhgw",
+    "sid": "9ab824e5-6e53-49cc-95f4-600827b4765e",
+    "rid": "f2cfa619-6bbb-43ea-ac8d-e99e8960ed66",
+    "hsServerId": "",
+    "isUserPwdExpired": false,
+    "ucc": "XXCM3",
+    "greetingName": "DHRUV",
+    "isTrialAccount": false,
+    "dataCenter": "E43",
+    "derivativesRiskDisclosure": "Risk Disclosure on Derivatives\n\nAs per a SEBI study dated 25 Jan 2023- \n\u2022 9 out of 10 individual traders in equity Futures and Options Segment, incurred net losses.\n\u2022 On an average, loss makers registered net trading loss close to Rs.50,000.\n\u2022 Over and above the net trading losses incurred, loss makers expended an additional 28% of net trading losses as transaction costs.\n\u2022 Those making net trading profits, incurred between 15% to 50% of such profits as transaction cost.\n\nFor more information please check out : https://www.sebi.gov.in/reports-and-statistics/research/jan-2023/study-analysis-of-profit-and-loss-of-individual-traders-dealing-in-equity-fando-segment_67525.html",
+    "mfAccess": 1,
+    "dataCenterMap": null,
+    "dormancyStatus": "A",
+    "asbaStatus": "",
+    "clientType": "RI",
+    "isNRI": false,
+    "kId": "AIBPA44XXX",
+    "kType": "View",
+    "status": "success",
+    "incRange": 0,
+    "incUpdFlag": "",
+    "clientGroup": "",
+    "kraStatus": "",
+    "rcFlag": 0
+  }
+}
+[AUTO-GENERATED TOTP for attempt #11]: 765516
+
+================================================================================
+TOTP LOGIN -- attempt #11/25
+================================================================================
+status_code=200 elapsed_ms=104.92
+response body:
+{
+  "data": {
+    "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOiI4ZWE1MmE1ZC00YmY1LTQzZmMtOGExYS1mOWY1MWMzNTVjYzUiLCJpc3MiOiJsb2dpbi1zZXJ2aWNlIiwic3ViIjoiMjJmNGNkNGMtOGFjNy00NTdiLWFmZDMtYjFiZGNlMTU1YmIxIiwidWNjIjoiWFhDTTMiLCJuYXAiOiIiLCJ5Y2UiOiJlWVxcNiBcIiw1LnRcdTAwMDRcblx1MDAwN35cdTAwMDBcdTAwMTBiIiwiY2F0ZWdvcmlzYXRpb24iOiIiLCJzY29wZSI6WyJWaWV3Il0sImV4cCI6MTc5ODM5NjIwMCwiaWF0IjoxNzk4MzU5ODk0LCJmZXRjaGNhY2hpbmdydWxlIjowfQ.aY_EMFPUI3k9-SzkBfv_z2LE3SnknE9vaOo3AxjrPDTbSeo_dI5JXTXxDSYuFWX0gvWXTrr0s7-CdiyhrwrkatiZdfC-eVnyZAwjP8g96jDfwYT2eNmnnN5p-lqRpNbqYCytrn0h9HBxyBGns95NVVrC05Gm8NKsv05_soJ1ZZpgRbMUMxa01qznFsxRMh9f8gyUENsTSxe8CMAhSFNNnhSUVw78Vr_12BwFqAs-l2uPsSfF7XT27oNGwmBV1o3ZEyFHGUY46aBEgGil1mEWGBo-PPSlgv-lAm99uHhTj_MJjCMieD7JFjYkoVe5yYA1FewVP7ISkxW4dMSF-uyZjA",
+    "sid": "3f64af02-4a25-45a5-9e0d-234dedcc03e2",
+    "rid": "5fef7e73-3a88-4374-be99-4582014d5318",
+    "hsServerId": "",
+    "isUserPwdExpired": false,
+    "ucc": "XXCM3",
+    "greetingName": "DHRUV",
+    "isTrialAccount": false,
+    "dataCenter": "E43",
+    "derivativesRiskDisclosure": "Risk Disclosure on Derivatives\n\nAs per a SEBI study dated 25 Jan 2023- \n\u2022 9 out of 10 individual traders in equity Futures and Options Segment, incurred net losses.\n\u2022 On an average, loss makers registered net trading loss close to Rs.50,000.\n\u2022 Over and above the net trading losses incurred, loss makers expended an additional 28% of net trading losses as transaction costs.\n\u2022 Those making net trading profits, incurred between 15% to 50% of such profits as transaction cost.\n\nFor more information please check out : https://www.sebi.gov.in/reports-and-statistics/research/jan-2023/study-analysis-of-profit-and-loss-of-individual-traders-dealing-in-equity-fando-segment_67525.html",
+    "mfAccess": 1,
+    "dataCenterMap": null,
+    "dormancyStatus": "A",
+    "asbaStatus": "",
+    "clientType": "RI",
+    "isNRI": false,
+    "kId": "AIBPA44XXX",
+    "kType": "View",
+    "status": "success",
+    "incRange": 0,
+    "incUpdFlag": "",
+    "clientGroup": "",
+    "kraStatus": "",
+    "rcFlag": 0
+  }
+}
+[AUTO-GENERATED TOTP for attempt #12]: 765516
+
+================================================================================
+TOTP LOGIN -- attempt #12/25
+================================================================================
+status_code=200 elapsed_ms=99.27
+response body:
+{
+  "data": {
+    "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOiI3NGUxNDljMy1iMjI5LTQzYjctOTJkNC0yMTNmYjI4MGVkYzUiLCJpc3MiOiJsb2dpbi1zZXJ2aWNlIiwic3ViIjoiMjJmNGNkNGMtOGFjNy00NTdiLWFmZDMtYjFiZGNlMTU1YmIxIiwidWNjIjoiWFhDTTMiLCJuYXAiOiIiLCJ5Y2UiOiJlWVxcNiBcIiw1LnRcdTAwMDRcblx1MDAwN35cdTAwMDBcdTAwMTBiIiwiY2F0ZWdvcmlzYXRpb24iOiIiLCJzY29wZSI6WyJWaWV3Il0sImV4cCI6MTc5ODM5NjIwMCwiaWF0IjoxNzk4MzU5ODk2LCJmZXRjaGNhY2hpbmdydWxlIjowfQ.BSXlmBI8YMtqpod3ER8YNn59YYA-rS9CJeJbip0CVkCYtoSAe2NDHJQkKURBn4UPhYQ8oZOSKsVZ7C3ngYYmMdsTd3r6mlXYuZlFBhzx3FK4wHlpF1OY_HMIh5S00fx1-TkxBpzYfe50Y-WtMiwak1AoEAdMDGB51A3taAm2dWT6KCE9ftdIVELpLTnmvulUbiDb9xeV3IQFy0t5JiLG14pVeDDlRmDASwKcrSL3FXOPLEpFwZ1FEWNDHUdLjVro1EsPHzH5G6hgs6Os2-kpnSOxwMolb32Ua_dh7L8JIdKF8Ibd34FIRRCzrtuqM232OVVln4KZ-gTtn-LVSadYww",
+    "sid": "3b036426-f760-4132-b7c4-2d8dab1115ea",
+    "rid": "dc25ae87-c19b-4755-b8c3-b3c151c78a36",
+    "hsServerId": "",
+    "isUserPwdExpired": false,
+    "ucc": "XXCM3",
+    "greetingName": "DHRUV",
+    "isTrialAccount": false,
+    "dataCenter": "E43",
+    "derivativesRiskDisclosure": "Risk Disclosure on Derivatives\n\nAs per a SEBI study dated 25 Jan 2023- \n\u2022 9 out of 10 individual traders in equity Futures and Options Segment, incurred net losses.\n\u2022 On an average, loss makers registered net trading loss close to Rs.50,000.\n\u2022 Over and above the net trading losses incurred, loss makers expended an additional 28% of net trading losses as transaction costs.\n\u2022 Those making net trading profits, incurred between 15% to 50% of such profits as transaction cost.\n\nFor more information please check out : https://www.sebi.gov.in/reports-and-statistics/research/jan-2023/study-analysis-of-profit-and-loss-of-individual-traders-dealing-in-equity-fando-segment_67525.html",
+    "mfAccess": 1,
+    "dataCenterMap": null,
+    "dormancyStatus": "A",
+    "asbaStatus": "",
+    "clientType": "RI",
+    "isNRI": false,
+    "kId": "AIBPA44XXX",
+    "kType": "View",
+    "status": "success",
+    "incRange": 0,
+    "incUpdFlag": "",
+    "clientGroup": "",
+    "kraStatus": "",
+    "rcFlag": 0
+  }
+}
+[AUTO-GENERATED TOTP for attempt #13]: 765516
+
+================================================================================
+TOTP LOGIN -- attempt #13/25
+================================================================================
+status_code=200 elapsed_ms=115.73
+response body:
+{
+  "data": {
+    "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOiI4ZDI5YTNmNC1jZjM3LTQ0ZDEtODVlNC04ZWU2Mzc3NDM3ZjciLCJpc3MiOiJsb2dpbi1zZXJ2aWNlIiwic3ViIjoiMjJmNGNkNGMtOGFjNy00NTdiLWFmZDMtYjFiZGNlMTU1YmIxIiwidWNjIjoiWFhDTTMiLCJuYXAiOiIiLCJ5Y2UiOiJlWVxcNiBcIiw1LnRcdTAwMDRcblx1MDAwN35cdTAwMDBcdTAwMTBiIiwiY2F0ZWdvcmlzYXRpb24iOiIiLCJzY29wZSI6WyJWaWV3Il0sImV4cCI6MTc5ODM5NjIwMCwiaWF0IjoxNzk4MzU5ODk3LCJmZXRjaGNhY2hpbmdydWxlIjowfQ.SIQOqZb1VXfaxcE0Y7UOCyTbSM7x06hye0jICQhxtvxkGKixgsly18VVNuCD-qKHaA9TM2nLGR9jfJ7aB032xKsQZYoFSFTMdLNw1MfVJ4vj0S8CzbXY1pZRy3rWJZEaqJ9HXewNibd42aknxTbWPqojPK1vljPx8yHBRqWlRpplbRU4mqfwBXQylFCf9FlHK46Nq0ddnQTZSHaivq7o1xjoGIuZOglT1wQS7CGLCH37Vmx4HiEmgaZke2plfi7nYmm3Uxb61jkY2YEKSCK-o8EnX64iA7DfE7Zsy4cmvBcIlAaXorA-hYzxe_CexhCmWSsaDVgwfCuLPI7CKOIBrA",
+    "sid": "2c322a9a-bb30-40b4-b2c2-e5f5c252a422",
+    "rid": "84747f80-d724-4c92-8ef7-ec563d34c1bb",
+    "hsServerId": "",
+    "isUserPwdExpired": false,
+    "ucc": "XXCM3",
+    "greetingName": "DHRUV",
+    "isTrialAccount": false,
+    "dataCenter": "E43",
+    "derivativesRiskDisclosure": "Risk Disclosure on Derivatives\n\nAs per a SEBI study dated 25 Jan 2023- \n\u2022 9 out of 10 individual traders in equity Futures and Options Segment, incurred net losses.\n\u2022 On an average, loss makers registered net trading loss close to Rs.50,000.\n\u2022 Over and above the net trading losses incurred, loss makers expended an additional 28% of net trading losses as transaction costs.\n\u2022 Those making net trading profits, incurred between 15% to 50% of such profits as transaction cost.\n\nFor more information please check out : https://www.sebi.gov.in/reports-and-statistics/research/jan-2023/study-analysis-of-profit-and-loss-of-individual-traders-dealing-in-equity-fando-segment_67525.html",
+    "mfAccess": 1,
+    "dataCenterMap": null,
+    "dormancyStatus": "A",
+    "asbaStatus": "",
+    "clientType": "RI",
+    "isNRI": false,
+    "kId": "AIBPA44XXX",
+    "kType": "View",
+    "status": "success",
+    "incRange": 0,
+    "incUpdFlag": "",
+    "clientGroup": "",
+    "kraStatus": "",
+    "rcFlag": 0
+  }
+}
+[AUTO-GENERATED TOTP for attempt #14]: 765516
+
+================================================================================
+TOTP LOGIN -- attempt #14/25
+================================================================================
+status_code=200 elapsed_ms=122.95
+response body:
+{
+  "data": {
+    "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOiI5MjY0YjMwZC1hODUyLTRjM2MtOTIyMC0yMjc0NTM0ZTY0Y2QiLCJpc3MiOiJsb2dpbi1zZXJ2aWNlIiwic3ViIjoiMjJmNGNkNGMtOGFjNy00NTdiLWFmZDMtYjFiZGNlMTU1YmIxIiwidWNjIjoiWFhDTTMiLCJuYXAiOiIiLCJ5Y2UiOiJlWVxcNiBcIiw1LnRcdTAwMDRcblx1MDAwN35cdTAwMDBcdTAwMTBiIiwiY2F0ZWdvcmlzYXRpb24iOiIiLCJzY29wZSI6WyJWaWV3Il0sImV4cCI6MTc5ODM5NjIwMCwiaWF0IjoxNzk4MzU5ODk5LCJmZXRjaGNhY2hpbmdydWxlIjowfQ.ihUJ9SdiIaD8NBCC5x2Z4tUSH6J5Gz56NPcQ3jEltGKMoc1jMxi44XIijQrIkZBmp0QvdFOX-Ai8oBRqSWc3tHL070fe4M74YSivr-HFne6UNhfkFb6JkbEY6QLWd6P0sE3fmrClapkun6AVUYOGZo3N_snK0373DmBLkM09KRnOj7iGGHckkGP6Uxt7l9b-QYYV2Sei1jOdqucbXT83jTACrtTl6mitSnMRGtILYtwg7E0kY0XBxEhxvsbrTwsGTJZ8e3HDkD6qa1wi4tPGeHeAuD7bLgoTy16O_2inJH02wCvgn5fBHpKtUoQPuVtKrmprNAoTDT0SIJeDWj6fXA",
+    "sid": "5ef5e798-5d14-4805-8a29-252bf1dc36f0",
+    "rid": "0982e22e-9f81-46d8-a59d-7df05b825876",
+    "hsServerId": "",
+    "isUserPwdExpired": false,
+    "ucc": "XXCM3",
+    "greetingName": "DHRUV",
+    "isTrialAccount": false,
+    "dataCenter": "E43",
+    "derivativesRiskDisclosure": "Risk Disclosure on Derivatives\n\nAs per a SEBI study dated 25 Jan 2023- \n\u2022 9 out of 10 individual traders in equity Futures and Options Segment, incurred net losses.\n\u2022 On an average, loss makers registered net trading loss close to Rs.50,000.\n\u2022 Over and above the net trading losses incurred, loss makers expended an additional 28% of net trading losses as transaction costs.\n\u2022 Those making net trading profits, incurred between 15% to 50% of such profits as transaction cost.\n\nFor more information please check out : https://www.sebi.gov.in/reports-and-statistics/research/jan-2023/study-analysis-of-profit-and-loss-of-individual-traders-dealing-in-equity-fando-segment_67525.html",
+    "mfAccess": 1,
+    "dataCenterMap": null,
+    "dormancyStatus": "A",
+    "asbaStatus": "",
+    "clientType": "RI",
+    "isNRI": false,
+    "kId": "AIBPA44XXX",
+    "kType": "View",
+    "status": "success",
+    "incRange": 0,
+    "incUpdFlag": "",
+    "clientGroup": "",
+    "kraStatus": "",
+    "rcFlag": 0
+  }
+}
+[AUTO-GENERATED TOTP for attempt #15]: 558105
+
+================================================================================
+TOTP LOGIN -- attempt #15/25
+================================================================================
+status_code=200 elapsed_ms=121.53
+response body:
+{
+  "data": {
+    "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOiI5YTk2ZDAyOC1iYjdkLTQ4NjQtYWNmYy01N2JhNzgzNDU3NDciLCJpc3MiOiJsb2dpbi1zZXJ2aWNlIiwic3ViIjoiMjJmNGNkNGMtOGFjNy00NTdiLWFmZDMtYjFiZGNlMTU1YmIxIiwidWNjIjoiWFhDTTMiLCJuYXAiOiIiLCJ5Y2UiOiJlWVxcNiBcIiw1LnRcdTAwMDRcblx1MDAwN35cdTAwMDBcdTAwMTBiIiwiY2F0ZWdvcmlzYXRpb24iOiIiLCJzY29wZSI6WyJWaWV3Il0sImV4cCI6MTc5ODM5NjIwMCwiaWF0IjoxNzk4MzU5OTAxLCJmZXRjaGNhY2hpbmdydWxlIjowfQ.YXjTAHRbNQTAVyO9JirdfXoFh50eiZch7m8bJljRID6Qz2Oy2De01U3c0A8nOLUcpY698TBvT4XW94G5aNkJPz9BRi8LhDVQGlatC0jcQS-ag8MREkJfdWUm9__YmUfy1LD1Hd_Tjd5ZbWKrza9ASTfKoV8jqW8ja2GTY4t_-LN5nmIcMbmRYLQEt3spaUcyRBVqUQc21puSGCuh-MsU_dXSh5u83e8-X7UXkgt9oE1P7xvrucOmvIwvNjq3zuwo3lNl3kO1FPQc4JS10ZYTf3RmpIhti9teB1-aAhTjV3Calb-xpwoG2ED0jOOAGjfLbn75RKtX2q8a7Yw0ZU7mog",
+    "sid": "a2180cbc-44f1-4886-9dc7-226c060390fc",
+    "rid": "16f278db-ea7f-4eb8-841c-fe939d2dc7b7",
+    "hsServerId": "",
+    "isUserPwdExpired": false,
+    "ucc": "XXCM3",
+    "greetingName": "DHRUV",
+    "isTrialAccount": false,
+    "dataCenter": "E43",
+    "derivativesRiskDisclosure": "Risk Disclosure on Derivatives\n\nAs per a SEBI study dated 25 Jan 2023- \n\u2022 9 out of 10 individual traders in equity Futures and Options Segment, incurred net losses.\n\u2022 On an average, loss makers registered net trading loss close to Rs.50,000.\n\u2022 Over and above the net trading losses incurred, loss makers expended an additional 28% of net trading losses as transaction costs.\n\u2022 Those making net trading profits, incurred between 15% to 50% of such profits as transaction cost.\n\nFor more information please check out : https://www.sebi.gov.in/reports-and-statistics/research/jan-2023/study-analysis-of-profit-and-loss-of-individual-traders-dealing-in-equity-fando-segment_67525.html",
+    "mfAccess": 1,
+    "dataCenterMap": null,
+    "dormancyStatus": "A",
+    "asbaStatus": "",
+    "clientType": "RI",
+    "isNRI": false,
+    "kId": "AIBPA44XXX",
+    "kType": "View",
+    "status": "success",
+    "incRange": 0,
+    "incUpdFlag": "",
+    "clientGroup": "",
+    "kraStatus": "",
+    "rcFlag": 0
+  }
+}
+[AUTO-GENERATED TOTP for attempt #16]: 558105
+
+================================================================================
+TOTP LOGIN -- attempt #16/25
+================================================================================
+status_code=200 elapsed_ms=102.04
+response body:
+{
+  "data": {
+    "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOiI0MGE2YTliMy1iOTFjLTQ0NTAtYTI2NC04OWMzYTk1MTc1MjAiLCJpc3MiOiJsb2dpbi1zZXJ2aWNlIiwic3ViIjoiMjJmNGNkNGMtOGFjNy00NTdiLWFmZDMtYjFiZGNlMTU1YmIxIiwidWNjIjoiWFhDTTMiLCJuYXAiOiIiLCJ5Y2UiOiJlWVxcNiBcIiw1LnRcdTAwMDRcblx1MDAwN35cdTAwMDBcdTAwMTBiIiwiY2F0ZWdvcmlzYXRpb24iOiIiLCJzY29wZSI6WyJWaWV3Il0sImV4cCI6MTc5ODM5NjIwMCwiaWF0IjoxNzk4MzU5OTAyLCJmZXRjaGNhY2hpbmdydWxlIjowfQ.A0pTeIQrnanrjLQ9V0JG8uPqVsvqHop6U4iQ78x4vA5HiibOIBgZAkM6Jel2B392XoOFbYEgeud9VR_EbAtXwEtLp_y4TL6BRT0jyBRERZ_TGsR8WcAb8vTVVPdcg5s6w68RA06wpGzG1af4bwjkDJqF9H8cU8bpAlhS7w8lhpFYld5zETLo_cDYErGlWPQUyg3J7-KNBpG01oNzBFCiXBWfwkzlXG2dU5F_Kt-ZlGsj88u7BlNJOlRQIOuzood8-UZicZA1sph5xIdZ0J-FZEEiy7yCPeK02nDM220BjvtCRq69iQY31YXCFDPM-7NRyenVTj7MtdjJqERKaoXr-A",
+    "sid": "fd788f5d-4925-42ef-a956-c4757a1bd6c2",
+    "rid": "9fef9923-27eb-4f39-b044-6ee2f95cb53d",
+    "hsServerId": "",
+    "isUserPwdExpired": false,
+    "ucc": "XXCM3",
+    "greetingName": "DHRUV",
+    "isTrialAccount": false,
+    "dataCenter": "E43",
+    "derivativesRiskDisclosure": "Risk Disclosure on Derivatives\n\nAs per a SEBI study dated 25 Jan 2023- \n\u2022 9 out of 10 individual traders in equity Futures and Options Segment, incurred net losses.\n\u2022 On an average, loss makers registered net trading loss close to Rs.50,000.\n\u2022 Over and above the net trading losses incurred, loss makers expended an additional 28% of net trading losses as transaction costs.\n\u2022 Those making net trading profits, incurred between 15% to 50% of such profits as transaction cost.\n\nFor more information please check out : https://www.sebi.gov.in/reports-and-statistics/research/jan-2023/study-analysis-of-profit-and-loss-of-individual-traders-dealing-in-equity-fando-segment_67525.html",
+    "mfAccess": 1,
+    "dataCenterMap": null,
+    "dormancyStatus": "A",
+    "asbaStatus": "",
+    "clientType": "RI",
+    "isNRI": false,
+    "kId": "AIBPA44XXX",
+    "kType": "View",
+    "status": "success",
+    "incRange": 0,
+    "incUpdFlag": "",
+    "clientGroup": "",
+    "kraStatus": "",
+    "rcFlag": 0
+  }
+}
+[AUTO-GENERATED TOTP for attempt #17]: 558105
+
+================================================================================
+TOTP LOGIN -- attempt #17/25
+================================================================================
+status_code=200 elapsed_ms=101.36
+response body:
+{
+  "data": {
+    "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOiIyM2Q3ZDFiYi1hODg0LTRhNmMtYTdjNC03ZTc4ODhlY2RjZTkiLCJpc3MiOiJsb2dpbi1zZXJ2aWNlIiwic3ViIjoiMjJmNGNkNGMtOGFjNy00NTdiLWFmZDMtYjFiZGNlMTU1YmIxIiwidWNjIjoiWFhDTTMiLCJuYXAiOiIiLCJ5Y2UiOiJlWVxcNiBcIiw1LnRcdTAwMDRcblx1MDAwN35cdTAwMDBcdTAwMTBiIiwiY2F0ZWdvcmlzYXRpb24iOiIiLCJzY29wZSI6WyJWaWV3Il0sImV4cCI6MTc5ODM5NjIwMCwiaWF0IjoxNzk4MzU5OTA0LCJmZXRjaGNhY2hpbmdydWxlIjowfQ.jJ91agLXNofb_KrOQrgrKRynIOONDok3GW8QchqsSJLX7GQG_TRJQKsIvNW3ei9oWgLK1yY72Gbg4uPqlJgZI00y9NBSYZ3yW1ZEIFnQ65zRLf5hlDZi51PdMWmCVCQ9nx4mdj3i5rnPMdUzk1gfREGzSCFQyMjugukfy8Nw2DEfaQBjxZrrPIgZ5qTpD85FygVssecgsf2qbI6am_QpIxT11oIM4iQi-dBSccxNcD4t3KZRsm9MiVyDDvCVQnPKQPgjUUebOG9z8CVIov-vimfzBo4XGPilk6iZAK0ZY7XkGURhq4T_ncAn2hkkQ3bFO5gXW3OHYVWpViqAKvZ1GQ",
+    "sid": "e1df7bf7-b694-4cd0-abe7-96ab3c52afa5",
+    "rid": "cea70110-2f7d-48fb-b977-bc347b73ae32",
+    "hsServerId": "",
+    "isUserPwdExpired": false,
+    "ucc": "XXCM3",
+    "greetingName": "DHRUV",
+    "isTrialAccount": false,
+    "dataCenter": "E43",
+    "derivativesRiskDisclosure": "Risk Disclosure on Derivatives\n\nAs per a SEBI study dated 25 Jan 2023- \n\u2022 9 out of 10 individual traders in equity Futures and Options Segment, incurred net losses.\n\u2022 On an average, loss makers registered net trading loss close to Rs.50,000.\n\u2022 Over and above the net trading losses incurred, loss makers expended an additional 28% of net trading losses as transaction costs.\n\u2022 Those making net trading profits, incurred between 15% to 50% of such profits as transaction cost.\n\nFor more information please check out : https://www.sebi.gov.in/reports-and-statistics/research/jan-2023/study-analysis-of-profit-and-loss-of-individual-traders-dealing-in-equity-fando-segment_67525.html",
+    "mfAccess": 1,
+    "dataCenterMap": null,
+    "dormancyStatus": "A",
+    "asbaStatus": "",
+    "clientType": "RI",
+    "isNRI": false,
+    "kId": "AIBPA44XXX",
+    "kType": "View",
+    "status": "success",
+    "incRange": 0,
+    "incUpdFlag": "",
+    "clientGroup": "",
+    "kraStatus": "",
+    "rcFlag": 0
+  }
+}
+[AUTO-GENERATED TOTP for attempt #18]: 558105
+
+================================================================================
+TOTP LOGIN -- attempt #18/25
+================================================================================
+status_code=200 elapsed_ms=109.63
+response body:
+{
+  "data": {
+    "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOiJkYWFhZjAxYS1iYzFiLTQ3YmYtOTIzMS04ZWNmNmI3ZDY1ZGIiLCJpc3MiOiJsb2dpbi1zZXJ2aWNlIiwic3ViIjoiMjJmNGNkNGMtOGFjNy00NTdiLWFmZDMtYjFiZGNlMTU1YmIxIiwidWNjIjoiWFhDTTMiLCJuYXAiOiIiLCJ5Y2UiOiJlWVxcNiBcIiw1LnRcdTAwMDRcblx1MDAwN35cdTAwMDBcdTAwMTBiIiwiY2F0ZWdvcmlzYXRpb24iOiIiLCJzY29wZSI6WyJWaWV3Il0sImV4cCI6MTc5ODM5NjIwMCwiaWF0IjoxNzk4MzU5OTA2LCJmZXRjaGNhY2hpbmdydWxlIjowfQ.X1GinoiJcbasxVehGcvr3oKpBv5ZU0ybxeVP1BvjaNzWHIfrk9ZZAA2d9hgM3SWDLTs0tzl6yMy_wRCRyWL2Ybui3jyBwSBgXBm-bbr9N671JQ_nxE24yUfHB-AbchEhog6l7qMTVwLnjfXzaPZUTmxC00FSr_zYx3hXSYCYTpiv46CyovTGofoImrD2OXAWEO8KCF5SzJeosWFDwBHu65H0lS265KFpUHDwwYcSEMcY4B-A2wVW3C1kCpxAGPqofvCv_Tbem5rAqVHoGD50Q5Xp02uLHzpZQO40-0XnwKcY-_hal_F4qMk18YLLBCM3ebTFJ5sCIUkK4QP0WlcY8g",
+    "sid": "3d0618d9-3af1-47c1-97a7-586d686ab4de",
+    "rid": "3b0686de-0880-4419-8234-6d3a2b9b3fe9",
+    "hsServerId": "",
+    "isUserPwdExpired": false,
+    "ucc": "XXCM3",
+    "greetingName": "DHRUV",
+    "isTrialAccount": false,
+    "dataCenter": "E43",
+    "derivativesRiskDisclosure": "Risk Disclosure on Derivatives\n\nAs per a SEBI study dated 25 Jan 2023- \n\u2022 9 out of 10 individual traders in equity Futures and Options Segment, incurred net losses.\n\u2022 On an average, loss makers registered net trading loss close to Rs.50,000.\n\u2022 Over and above the net trading losses incurred, loss makers expended an additional 28% of net trading losses as transaction costs.\n\u2022 Those making net trading profits, incurred between 15% to 50% of such profits as transaction cost.\n\nFor more information please check out : https://www.sebi.gov.in/reports-and-statistics/research/jan-2023/study-analysis-of-profit-and-loss-of-individual-traders-dealing-in-equity-fando-segment_67525.html",
+    "mfAccess": 1,
+    "dataCenterMap": null,
+    "dormancyStatus": "A",
+    "asbaStatus": "",
+    "clientType": "RI",
+    "isNRI": false,
+    "kId": "AIBPA44XXX",
+    "kType": "View",
+    "status": "success",
+    "incRange": 0,
+    "incUpdFlag": "",
+    "clientGroup": "",
+    "kraStatus": "",
+    "rcFlag": 0
+  }
+}
+[AUTO-GENERATED TOTP for attempt #19]: 558105
+
+================================================================================
+TOTP LOGIN -- attempt #19/25
+================================================================================
+status_code=200 elapsed_ms=100.63
+response body:
+{
+  "data": {
+    "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOiI0ZDUxZWNjMS1mZTk4LTRjNDQtOTI2NS00MDI2ZWFjMGEwM2MiLCJpc3MiOiJsb2dpbi1zZXJ2aWNlIiwic3ViIjoiMjJmNGNkNGMtOGFjNy00NTdiLWFmZDMtYjFiZGNlMTU1YmIxIiwidWNjIjoiWFhDTTMiLCJuYXAiOiIiLCJ5Y2UiOiJlWVxcNiBcIiw1LnRcdTAwMDRcblx1MDAwN35cdTAwMDBcdTAwMTBiIiwiY2F0ZWdvcmlzYXRpb24iOiIiLCJzY29wZSI6WyJWaWV3Il0sImV4cCI6MTc5ODM5NjIwMCwiaWF0IjoxNzk4MzU5OTA3LCJmZXRjaGNhY2hpbmdydWxlIjowfQ.fHFdK5iSwJx70B_9V_-d_9JpzfB-jNqbAvfxtu6-OtF447yDP6c8krBtvtzIrptBwdwoam70d-ZkgPJs3RTCn4nG4rYCZVOpJUaHsjDp4H2cnr8NKwuSIr-Ac-zV_jpATQ_K6pfHIhqg6TQlMPRyQml6HcDQFlAbeUPng3tmammQdW1G_PwfjD2peQC3Oq-uEYW1o4jPzEjots7uj9UwtaS7Hv5FNT94CWbDpiVKdLoxl334Xho-in3da3UlXGEOQY6ZhNOCSV-z8WyfvT02oh9E_EkiquDM-__7lpxXMCqDboU74nxL-Yti1--MPJ1ymZ1Yoh3dcDe5bwa7c-xm2A",
+    "sid": "1033529f-1025-42aa-bf93-e675b4274487",
+    "rid": "dad20ea8-d67a-4d8a-b41f-3683273bffab",
+    "hsServerId": "",
+    "isUserPwdExpired": false,
+    "ucc": "XXCM3",
+    "greetingName": "DHRUV",
+    "isTrialAccount": false,
+    "dataCenter": "E43",
+    "derivativesRiskDisclosure": "Risk Disclosure on Derivatives\n\nAs per a SEBI study dated 25 Jan 2023- \n\u2022 9 out of 10 individual traders in equity Futures and Options Segment, incurred net losses.\n\u2022 On an average, loss makers registered net trading loss close to Rs.50,000.\n\u2022 Over and above the net trading losses incurred, loss makers expended an additional 28% of net trading losses as transaction costs.\n\u2022 Those making net trading profits, incurred between 15% to 50% of such profits as transaction cost.\n\nFor more information please check out : https://www.sebi.gov.in/reports-and-statistics/research/jan-2023/study-analysis-of-profit-and-loss-of-individual-traders-dealing-in-equity-fando-segment_67525.html",
+    "mfAccess": 1,
+    "dataCenterMap": null,
+    "dormancyStatus": "A",
+    "asbaStatus": "",
+    "clientType": "RI",
+    "isNRI": false,
+    "kId": "AIBPA44XXX",
+    "kType": "View",
+    "status": "success",
+    "incRange": 0,
+    "incUpdFlag": "",
+    "clientGroup": "",
+    "kraStatus": "",
+    "rcFlag": 0
+  }
+}
+[AUTO-GENERATED TOTP for attempt #20]: 558105
+
+================================================================================
+TOTP LOGIN -- attempt #20/25
+================================================================================
+status_code=200 elapsed_ms=112.45
+response body:
+{
+  "data": {
+    "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOiIxYWUwMGZhYy0yODMyLTQzZDgtYTcyOC00ZDNjNTllZDc5NTgiLCJpc3MiOiJsb2dpbi1zZXJ2aWNlIiwic3ViIjoiMjJmNGNkNGMtOGFjNy00NTdiLWFmZDMtYjFiZGNlMTU1YmIxIiwidWNjIjoiWFhDTTMiLCJuYXAiOiIiLCJ5Y2UiOiJlWVxcNiBcIiw1LnRcdTAwMDRcblx1MDAwN35cdTAwMDBcdTAwMTBiIiwiY2F0ZWdvcmlzYXRpb24iOiIiLCJzY29wZSI6WyJWaWV3Il0sImV4cCI6MTc5ODM5NjIwMCwiaWF0IjoxNzk4MzU5OTA5LCJmZXRjaGNhY2hpbmdydWxlIjowfQ.AtLbZx0Hs3S7Z87qOFwAOOVLbO001dItYH_mtoR7aCdOk_xXqFJ5mM-GDkJspnAH1_rJ3Rb02nfy8y6s9O1SNrlDiQ0CayEa2Zdf-PZflCZb98_ksxt_ZNGHQ7VwUm2VYSBv_bx42EpBSSPk8X8-UI_k_9ClcdbaHDkJ8r2rqpFRDWzcdn4vcD7h464AJWHZ-p0JG3vQrQnlu2XYQwtSQrFFzJRYLWHZ7YNHvmgdGHUGoTPnOxBOuyuUAL4cOnxGjcENZdxaG6a3kz6F1p2d_8_1k6_uKO-mKt5ICT5X4YU6r2MCfYHMXzFZ8R3s-cz9jQY9G5PqWieXomfmZ-qR_A",
+    "sid": "635bebf6-d568-49f3-8784-95807d3e8587",
+    "rid": "87a88e65-33be-4719-8af5-07ee986926e6",
+    "hsServerId": "",
+    "isUserPwdExpired": false,
+    "ucc": "XXCM3",
+    "greetingName": "DHRUV",
+    "isTrialAccount": false,
+    "dataCenter": "E43",
+    "derivativesRiskDisclosure": "Risk Disclosure on Derivatives\n\nAs per a SEBI study dated 25 Jan 2023- \n\u2022 9 out of 10 individual traders in equity Futures and Options Segment, incurred net losses.\n\u2022 On an average, loss makers registered net trading loss close to Rs.50,000.\n\u2022 Over and above the net trading losses incurred, loss makers expended an additional 28% of net trading losses as transaction costs.\n\u2022 Those making net trading profits, incurred between 15% to 50% of such profits as transaction cost.\n\nFor more information please check out : https://www.sebi.gov.in/reports-and-statistics/research/jan-2023/study-analysis-of-profit-and-loss-of-individual-traders-dealing-in-equity-fando-segment_67525.html",
+    "mfAccess": 1,
+    "dataCenterMap": null,
+    "dormancyStatus": "A",
+    "asbaStatus": "",
+    "clientType": "RI",
+    "isNRI": false,
+    "kId": "AIBPA44XXX",
+    "kType": "View",
+    "status": "success",
+    "incRange": 0,
+    "incUpdFlag": "",
+    "clientGroup": "",
+    "kraStatus": "",
+    "rcFlag": 0
+  }
+}
+[AUTO-GENERATED TOTP for attempt #21]: 558105
+
+================================================================================
+TOTP LOGIN -- attempt #21/25
+================================================================================
+status_code=200 elapsed_ms=125.23
+response body:
+{
+  "data": {
+    "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOiJiYmI2YTMyMS02NDVjLTRmYTYtOWIyMy0wYWZmZmM3YzdiZTkiLCJpc3MiOiJsb2dpbi1zZXJ2aWNlIiwic3ViIjoiMjJmNGNkNGMtOGFjNy00NTdiLWFmZDMtYjFiZGNlMTU1YmIxIiwidWNjIjoiWFhDTTMiLCJuYXAiOiIiLCJ5Y2UiOiJlWVxcNiBcIiw1LnRcdTAwMDRcblx1MDAwN35cdTAwMDBcdTAwMTBiIiwiY2F0ZWdvcmlzYXRpb24iOiIiLCJzY29wZSI6WyJWaWV3Il0sImV4cCI6MTc5ODM5NjIwMCwiaWF0IjoxNzk4MzU5OTEwLCJmZXRjaGNhY2hpbmdydWxlIjowfQ.aovYT138It2VYCEeb9teWk5bRYDx8M0rqQOO1Lm_wyD-JnucuxsGIC1w2EQQwX6LdDUMDvAwZzKwrDDpu4Gyxbkuczwq9KrhtvgqlizYXwyMDfK70ABzZfArzSHCNxp_Vp8OGQc8OLgAxQmIyr1kRkLISNQSwcvIj8qDJD9IxiSXKR6Rw8ab_PtcK8JZ-cpFxF9xpGlilswbAxrL93L355m6kN53QnxIOilrH8ANKLvRIuU37U-myVf9M-US-xgadzmWKR7uNyFKxqiznbxb3jtF81lvWGJ-xwMe0YEUfkPEfp746V6FSTxqMBzVE3slWxuw19QcjJYWDrSOA-xK5Q",
+    "sid": "23ebcc13-4f32-45f8-985a-a499aba32cd3",
+    "rid": "4c684f7f-87ae-4a77-8778-738494c67535",
+    "hsServerId": "",
+    "isUserPwdExpired": false,
+    "ucc": "XXCM3",
+    "greetingName": "DHRUV",
+    "isTrialAccount": false,
+    "dataCenter": "E43",
+    "derivativesRiskDisclosure": "Risk Disclosure on Derivatives\n\nAs per a SEBI study dated 25 Jan 2023- \n\u2022 9 out of 10 individual traders in equity Futures and Options Segment, incurred net losses.\n\u2022 On an average, loss makers registered net trading loss close to Rs.50,000.\n\u2022 Over and above the net trading losses incurred, loss makers expended an additional 28% of net trading losses as transaction costs.\n\u2022 Those making net trading profits, incurred between 15% to 50% of such profits as transaction cost.\n\nFor more information please check out : https://www.sebi.gov.in/reports-and-statistics/research/jan-2023/study-analysis-of-profit-and-loss-of-individual-traders-dealing-in-equity-fando-segment_67525.html",
+    "mfAccess": 1,
+    "dataCenterMap": null,
+    "dormancyStatus": "A",
+    "asbaStatus": "",
+    "clientType": "RI",
+    "isNRI": false,
+    "kId": "AIBPA44XXX",
+    "kType": "View",
+    "status": "success",
+    "incRange": 0,
+    "incUpdFlag": "",
+    "clientGroup": "",
+    "kraStatus": "",
+    "rcFlag": 0
+  }
+}
+[AUTO-GENERATED TOTP for attempt #22]: 558105
+
+================================================================================
+TOTP LOGIN -- attempt #22/25
+================================================================================
+status_code=200 elapsed_ms=120.4
+response body:
+{
+  "data": {
+    "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOiI1N2RkNzkzOS02MGMxLTRmZTAtYWIwOS0yZDAyZGUwM2ZlZjUiLCJpc3MiOiJsb2dpbi1zZXJ2aWNlIiwic3ViIjoiMjJmNGNkNGMtOGFjNy00NTdiLWFmZDMtYjFiZGNlMTU1YmIxIiwidWNjIjoiWFhDTTMiLCJuYXAiOiIiLCJ5Y2UiOiJlWVxcNiBcIiw1LnRcdTAwMDRcblx1MDAwN35cdTAwMDBcdTAwMTBiIiwiY2F0ZWdvcmlzYXRpb24iOiIiLCJzY29wZSI6WyJWaWV3Il0sImV4cCI6MTc5ODM5NjIwMCwiaWF0IjoxNzk4MzU5OTEyLCJmZXRjaGNhY2hpbmdydWxlIjowfQ.fVO6FCspuhRdQwnO53vt060kRx1oe_tluoAZTx7jy312En02Q3kj5QIEXz7KkGd9iYKG6vIuuhmGugOJZEJWFHr5OuvLDeKBYlBIwesYllVqL5YthyWNnyUCRBP2fkUX0NEz27q7S1E61vPEh_n4GO9mX15Vi3ZAkSoKIpTHjIA9bUayxtw4HCgICMWpYHd_n7mW6FQ2VbCg4Zz1CnBjgNBy9mwubay-sWnG2zJM9bCFZlDswU3NcEAiA5Jk6Zl8GNhdJIuBBelBYjnOIH2SmiKgWfiQG-JG_HWrLW2fWsKaEYN-iRUBwt56uQWbT2KiaTbRgmB4rK1A3p4AKLUvmQ",
+    "sid": "f9c824fc-3ed6-4b7d-9c6b-91b87a30cfe3",
+    "rid": "122efbe9-4d97-4a08-84ae-3a0a2036c7b4",
+    "hsServerId": "",
+    "isUserPwdExpired": false,
+    "ucc": "XXCM3",
+    "greetingName": "DHRUV",
+    "isTrialAccount": false,
+    "dataCenter": "E43",
+    "derivativesRiskDisclosure": "Risk Disclosure on Derivatives\n\nAs per a SEBI study dated 25 Jan 2023- \n\u2022 9 out of 10 individual traders in equity Futures and Options Segment, incurred net losses.\n\u2022 On an average, loss makers registered net trading loss close to Rs.50,000.\n\u2022 Over and above the net trading losses incurred, loss makers expended an additional 28% of net trading losses as transaction costs.\n\u2022 Those making net trading profits, incurred between 15% to 50% of such profits as transaction cost.\n\nFor more information please check out : https://www.sebi.gov.in/reports-and-statistics/research/jan-2023/study-analysis-of-profit-and-loss-of-individual-traders-dealing-in-equity-fando-segment_67525.html",
+    "mfAccess": 1,
+    "dataCenterMap": null,
+    "dormancyStatus": "A",
+    "asbaStatus": "",
+    "clientType": "RI",
+    "isNRI": false,
+    "kId": "AIBPA44XXX",
+    "kType": "View",
+    "status": "success",
+    "incRange": 0,
+    "incUpdFlag": "",
+    "clientGroup": "",
+    "kraStatus": "",
+    "rcFlag": 0
+  }
+}
+[AUTO-GENERATED TOTP for attempt #23]: 558105
+
+================================================================================
+TOTP LOGIN -- attempt #23/25
+================================================================================
+status_code=200 elapsed_ms=106.73
+response body:
+{
+  "data": {
+    "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOiIxNzUyMmI2YS1jNDc2LTRkZWItYTYzZC0yYzRjNzBiNjBiOTkiLCJpc3MiOiJsb2dpbi1zZXJ2aWNlIiwic3ViIjoiMjJmNGNkNGMtOGFjNy00NTdiLWFmZDMtYjFiZGNlMTU1YmIxIiwidWNjIjoiWFhDTTMiLCJuYXAiOiIiLCJ5Y2UiOiJlWVxcNiBcIiw1LnRcdTAwMDRcblx1MDAwN35cdTAwMDBcdTAwMTBiIiwiY2F0ZWdvcmlzYXRpb24iOiIiLCJzY29wZSI6WyJWaWV3Il0sImV4cCI6MTc5ODM5NjIwMCwiaWF0IjoxNzk4MzU5OTE0LCJmZXRjaGNhY2hpbmdydWxlIjowfQ.ZzfAadMQVh3vDvU_4YwdsIs_H2NvIDfY52NiLT0q8EMrta1CKeBBUFXVScPqGShznmLc8v_wxeq841BegiZn5YJFaPu-quwti2zOkX9G-vve3uYh8pqiwELNxJVC43INJzd2KPuhfqKF_P4DUa8UwDdknssRFPt8o-fRAA7YxZwTyAvSF2ssN-UtDPmmSFBwV40N-REUTRGMB-PUAy3QW3VyNqI9lWELwZWFr7pd8WTOGz4UQgR3l1hlc5VpRnyeQV811vGakgW3CU-GU2ud5Pp77kjBcPba38iUvjmRr8SO9RvHeN3Jtfarae8boijJqaOHX5IEYhD1Zm4GV3N_lQ",
+    "sid": "af092f52-1d8d-489b-b0c4-9a7469c4e3c6",
+    "rid": "7cfa4e3b-13f4-4fbf-b7f2-2689e3804b45",
+    "hsServerId": "",
+    "isUserPwdExpired": false,
+    "ucc": "XXCM3",
+    "greetingName": "DHRUV",
+    "isTrialAccount": false,
+    "dataCenter": "E43",
+    "derivativesRiskDisclosure": "Risk Disclosure on Derivatives\n\nAs per a SEBI study dated 25 Jan 2023- \n\u2022 9 out of 10 individual traders in equity Futures and Options Segment, incurred net losses.\n\u2022 On an average, loss makers registered net trading loss close to Rs.50,000.\n\u2022 Over and above the net trading losses incurred, loss makers expended an additional 28% of net trading losses as transaction costs.\n\u2022 Those making net trading profits, incurred between 15% to 50% of such profits as transaction cost.\n\nFor more information please check out : https://www.sebi.gov.in/reports-and-statistics/research/jan-2023/study-analysis-of-profit-and-loss-of-individual-traders-dealing-in-equity-fando-segment_67525.html",
+    "mfAccess": 1,
+    "dataCenterMap": null,
+    "dormancyStatus": "A",
+    "asbaStatus": "",
+    "clientType": "RI",
+    "isNRI": false,
+    "kId": "AIBPA44XXX",
+    "kType": "View",
+    "status": "success",
+    "incRange": 0,
+    "incUpdFlag": "",
+    "clientGroup": "",
+    "kraStatus": "",
+    "rcFlag": 0
+  }
+}
+[AUTO-GENERATED TOTP for attempt #24]: 558105
+
+================================================================================
+TOTP LOGIN -- attempt #24/25
+================================================================================
+status_code=200 elapsed_ms=128.16
+response body:
+{
+  "data": {
+    "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOiI5YjRjYTlmYi03OGI0LTRiZWMtYTE2OS1kZjczM2YyNmNhOTIiLCJpc3MiOiJsb2dpbi1zZXJ2aWNlIiwic3ViIjoiMjJmNGNkNGMtOGFjNy00NTdiLWFmZDMtYjFiZGNlMTU1YmIxIiwidWNjIjoiWFhDTTMiLCJuYXAiOiIiLCJ5Y2UiOiJlWVxcNiBcIiw1LnRcdTAwMDRcblx1MDAwN35cdTAwMDBcdTAwMTBiIiwiY2F0ZWdvcmlzYXRpb24iOiIiLCJzY29wZSI6WyJWaWV3Il0sImV4cCI6MTc5ODM5NjIwMCwiaWF0IjoxNzk4MzU5OTE1LCJmZXRjaGNhY2hpbmdydWxlIjowfQ.msU1VTbs4HJDPDUwPfK8FYIwmHDynkWsMx83q5-Joey2LqGOkSPjuR-V37AQcNMcnB6N38o04SG12hI44rHlalTw1hkqClj8pDPntpFZEv2HjLHLqTiVJCA6A-ZcPKrWjH-aC4dOWJaVNGvwIQxgAwznmHYKvthYvA9Jh94d8KVB8fgaPCjXOdZJa3SWXOibOkgZtkfamjPjO8ArrQiBxGtKkL3v-frLsVvj7RZYvmBIPGByX_UHmBr2CzlQxxXIFQmc2s1tg-ZYmMNtdW30jpZAogEUSWwWj1OsT7coHITusLa-4fYWvOtWQmeXNy3SE4xsqVztIX1cqsBekE78CQ",
+    "sid": "d31f63dc-43fa-438b-a214-caa5f1c6ce12",
+    "rid": "c09e85af-40ff-4811-8193-3cb881aa243b",
+    "hsServerId": "",
+    "isUserPwdExpired": false,
+    "ucc": "XXCM3",
+    "greetingName": "DHRUV",
+    "isTrialAccount": false,
+    "dataCenter": "E43",
+    "derivativesRiskDisclosure": "Risk Disclosure on Derivatives\n\nAs per a SEBI study dated 25 Jan 2023- \n\u2022 9 out of 10 individual traders in equity Futures and Options Segment, incurred net losses.\n\u2022 On an average, loss makers registered net trading loss close to Rs.50,000.\n\u2022 Over and above the net trading losses incurred, loss makers expended an additional 28% of net trading losses as transaction costs.\n\u2022 Those making net trading profits, incurred between 15% to 50% of such profits as transaction cost.\n\nFor more information please check out : https://www.sebi.gov.in/reports-and-statistics/research/jan-2023/study-analysis-of-profit-and-loss-of-individual-traders-dealing-in-equity-fando-segment_67525.html",
+    "mfAccess": 1,
+    "dataCenterMap": null,
+    "dormancyStatus": "A",
+    "asbaStatus": "",
+    "clientType": "RI",
+    "isNRI": false,
+    "kId": "AIBPA44XXX",
+    "kType": "View",
+    "status": "success",
+    "incRange": 0,
+    "incUpdFlag": "",
+    "clientGroup": "",
+    "kraStatus": "",
+    "rcFlag": 0
+  }
+}
+[AUTO-GENERATED TOTP for attempt #25]: 558105
+
+================================================================================
+TOTP LOGIN -- attempt #25/25
+================================================================================
+status_code=303 elapsed_ms=50.88
+response body:
+{
+  "Error": "Unexpected response format. Expected JSON but received something else."
+}
+
+[TIMING] All 25 login attempts took 38.97s total.
+
+====================================================================================================
+TOTP LOGIN RATE LIMIT CHECK (25 sequential attempts)
+====================================================================================================
+#   Status  Latency(ms)  Limited?  Rate-limit headers
+1   200     257.95       False     
+2   200     106.9        False     
+3   200     125.08       False     
+4   200     100.05       False     
+5   200     107.48       False     
+6   200     102.8        False     
+7   200     117.16       False     
+8   200     114.79       False     
+9   200     107.82       False     
+10  200     96.01        False     
+11  200     104.92       False     
+12  200     99.27        False     
+13  200     115.73       False     
+14  200     122.95       False     
+15  200     121.53       False     
+16  200     102.04       False     
+17  200     101.36       False     
+18  200     109.63       False     
+19  200     100.63       False     
+20  200     112.45       False     
+21  200     125.23       False     
+22  200     120.4        False     
+23  200     106.73       False     
+24  200     128.16       False     
+25  303     50.88        False     
+----------------------------------------------------------------------------------------------------
+Attempts that looked rate-limited: 0/25
+
+[NOTE] All 25 attempts went through with no sign of a rate limit at this count -- either the limit wasn't reached (e.g. this account already had attempts counted against it earlier in the relevant window, from a previous run or normal usage) or it doesn't surface in a way this script's heuristics recognize (see the raw response bodies printed above).
+
+####################################################################################################
+PHASE 2: TOTP VALIDATE burst probe -- 25 consecutive attempts
+####################################################################################################
+Using the last successful login's session (sid=d31f63dc-43fa-438b-a214-caa5f1c6ce12) for every attempt below.
+
+
+================================================================================
+TOTP VALIDATE -- attempt #1/25
+================================================================================
+status_code=200 elapsed_ms=175.94
+response body:
+{
+  "data": {
+    "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOiJhYmE1ZjY3Yy1jMWI5LTQ2ZDQtOGRlNi0wOWEwZTZlZjZjMDIiLCJpc3MiOiJsb2dpbi1zZXJ2aWNlIiwic3ViIjoiMjJmNGNkNGMtOGFjNy00NTdiLWFmZDMtYjFiZGNlMTU1YmIxIiwidWNjIjoiWFhDTTMiLCJuYXAiOiIiLCJ5Y2UiOiJlWVxcNiBcIiw1LnRcdTAwMDRcblx1MDAwN35cdTAwMDBcdTAwMTBiIiwiY2F0ZWdvcmlzYXRpb24iOiIiLCJzY29wZSI6WyJUcmFkZSJdLCJleHAiOjE3OTgzOTYyMDAsImlhdCI6MTc5ODM1OTkxNywiZmV0Y2hjYWNoaW5ncnVsZSI6MH0.hwkWJF8oB09AHSsNAPrSswwkLYBYsgwBOCRzU1uSLp7-LSndBjokaRlqUlj5w7dPTuSRlsV5A7kd4GQg2LCrNKC7gmJwHhQIa610pUIA8Skndf_CcZZywrFHIz6EUdmIBqYu0m2x1zGqKdE8nwRccg581NwxTgOJBL5JQtsRoUBE_G9eYJYmzMfb7yV0hBnCqnYVSPvEfOb5250QAb61AkuP2dJcbZZQW5x8aknUXpmbr-J-KiaGrXwBN1aaQ4JHRVAYbFUwSKbJKh3gdzWelOyNuCOg1R95sEOR0HHI1-F8ZUrotZ8MxSOtSWexMGf4IgIz1t3l3-b00q7njlI9qA",
+    "sid": "3454ce7c-cdca-424a-a408-e30f83e62604",
+    "rid": "c09e85af-40ff-4811-8193-3cb881aa243b",
+    "baseUrl": "https://e43.kotaksecurities.com",
+    "feedUrl": "wss://sfeed.kotaksecurities.com/apifeed",
+    "rtUrl": "wss://e43.kotaksecurities.com/realtime",
+    "hsServerId": "",
+    "isUserPwdExpired": false,
+    "ucc": "XXCM3",
+    "greetingName": "DHRUV",
+    "isTrialAccount": false,
+    "dataCenter": "E43",
+    "derivativesRiskDisclosure": "Risk Disclosure on Derivatives\n\nAs per a SEBI study dated 25 Jan 2023- \n\u2022 9 out of 10 individual traders in equity Futures and Options Segment, incurred net losses.\n\u2022 On an average, loss makers registered net trading loss close to Rs.50,000.\n\u2022 Over and above the net trading losses incurred, loss makers expended an additional 28% of net trading losses as transaction costs.\n\u2022 Those making net trading profits, incurred between 15% to 50% of such profits as transaction cost.\n\nFor more information please check out : https://www.sebi.gov.in/reports-and-statistics/research/jan-2023/study-analysis-of-profit-and-loss-of-individual-traders-dealing-in-equity-fando-segment_67525.html",
+    "mfAccess": 1,
+    "dataCenterMap": null,
+    "dormancyStatus": "A",
+    "asbaStatus": "",
+    "clientType": "RI",
+    "isNRI": false,
+    "kId": "AIBPA44XXX",
+    "kType": "Trade",
+    "status": "success",
+    "incRange": 0,
+    "incUpdFlag": "",
+    "clientGroup": "",
+    "kraStatus": "",
+    "rcFlag": 0
+  }
+}
+
+================================================================================
+TOTP VALIDATE -- attempt #2/25
+================================================================================
+status_code=200 elapsed_ms=21.58
+response body:
+{
+  "data": {
+    "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOiIzOGY5N2JjZC02MzhkLTRhMjMtYTI3Ny02N2E2NzEzNDNkOWIiLCJpc3MiOiJsb2dpbi1zZXJ2aWNlIiwic3ViIjoiMjJmNGNkNGMtOGFjNy00NTdiLWFmZDMtYjFiZGNlMTU1YmIxIiwidWNjIjoiWFhDTTMiLCJuYXAiOiIiLCJ5Y2UiOiJlWVxcNiBcIiw1LnRcdTAwMDRcblx1MDAwN35cdTAwMDBcdTAwMTBiIiwiY2F0ZWdvcmlzYXRpb24iOiIiLCJzY29wZSI6WyJUcmFkZSJdLCJleHAiOjE3OTgzOTYyMDAsImlhdCI6MTc5ODM1OTkyMCwiZmV0Y2hjYWNoaW5ncnVsZSI6MH0.dxidmvBkypxuCT_qIKc13suK6yabp5Br4yTbY271qbHahJpI2HZKkeC6Ds5ibB2DSSw0vUaGxMHpgqoXdc5-Qk33hPiWtimhRlm87rSgptsq0sFwd8MyrGYU5FfdTSoMrBe5vaxc-27ZqAC5FeoLrswPw_Zv1MAiXSqHDpa2FzzenW4-Czz0nOycWgayERxSxLQxsvLpBfhFFSSPVwKdrxJhwloq4M80bEm1GYN-Jvtv_E5Bx8cz8ze248PtOTDkJ56bokfolUUuTjgEmXB0TDtpjDvJjZQPEK7wWWVoFUJpgH_3lZAKlYfc4Jg77IgV9HB9kWZfoOAYsAp4IYFbWA",
+    "sid": "9fceaf87-13ec-43e6-8f8e-5a3b355c1a83",
+    "rid": "c09e85af-40ff-4811-8193-3cb881aa243b",
+    "baseUrl": "https://e43.kotaksecurities.com",
+    "feedUrl": "wss://sfeed.kotaksecurities.com/apifeed",
+    "rtUrl": "wss://e43.kotaksecurities.com/realtime",
+    "hsServerId": "",
+    "isUserPwdExpired": false,
+    "ucc": "XXCM3",
+    "greetingName": "DHRUV",
+    "isTrialAccount": false,
+    "dataCenter": "E43",
+    "derivativesRiskDisclosure": "Risk Disclosure on Derivatives\n\nAs per a SEBI study dated 25 Jan 2023- \n\u2022 9 out of 10 individual traders in equity Futures and Options Segment, incurred net losses.\n\u2022 On an average, loss makers registered net trading loss close to Rs.50,000.\n\u2022 Over and above the net trading losses incurred, loss makers expended an additional 28% of net trading losses as transaction costs.\n\u2022 Those making net trading profits, incurred between 15% to 50% of such profits as transaction cost.\n\nFor more information please check out : https://www.sebi.gov.in/reports-and-statistics/research/jan-2023/study-analysis-of-profit-and-loss-of-individual-traders-dealing-in-equity-fando-segment_67525.html",
+    "mfAccess": 1,
+    "dataCenterMap": null,
+    "dormancyStatus": "A",
+    "asbaStatus": "",
+    "clientType": "RI",
+    "isNRI": false,
+    "kId": "AIBPA44XXX",
+    "kType": "Trade",
+    "status": "success",
+    "incRange": 0,
+    "incUpdFlag": "",
+    "clientGroup": "",
+    "kraStatus": "",
+    "rcFlag": 0
+  }
+}
+
+================================================================================
+TOTP VALIDATE -- attempt #3/25
+================================================================================
+status_code=200 elapsed_ms=18.97
+response body:
+{
+  "data": {
+    "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOiIwNzU4MjlmMy1iNzdiLTQ4ZmEtYWQyOC01OTdiMWNhNGRmYWEiLCJpc3MiOiJsb2dpbi1zZXJ2aWNlIiwic3ViIjoiMjJmNGNkNGMtOGFjNy00NTdiLWFmZDMtYjFiZGNlMTU1YmIxIiwidWNjIjoiWFhDTTMiLCJuYXAiOiIiLCJ5Y2UiOiJlWVxcNiBcIiw1LnRcdTAwMDRcblx1MDAwN35cdTAwMDBcdTAwMTBiIiwiY2F0ZWdvcmlzYXRpb24iOiIiLCJzY29wZSI6WyJUcmFkZSJdLCJleHAiOjE3OTgzOTYyMDAsImlhdCI6MTc5ODM1OTkyMywiZmV0Y2hjYWNoaW5ncnVsZSI6MH0.lbnoHesItPYiKOrW2oGk7nmtlglT75Q_jI7deAWQ2HVcs1Kf0ZV-0FXz9MvkEcOVzqJpTUKnRZxV8KbluApcmJVLRnsSEAds64vA0nyNyfI5zzheMX6kBqnsjX4bL_TYKypC7ldnRzhpVm7EYDaz8W7uobkrZ4lqzTRFwkLVGfmL2mXCiWacm9eGc7qXV2dQemyIsHl4YwPkrJE_8UlkQUkuyjW8suLHzlJlY7oNXJgye421NTWbtjI7MepS50l1hHaL6vxQq0-DUKULG3ne5yQZJpwkspkQTHVKdcy0xHnR_8ZYuJZXkD9c7-qeHqVswYxKyCNS3qvmq1hF3y43-A",
+    "sid": "8b5b25bb-bd42-424c-b03d-5227bc8cdd7b",
+    "rid": "c09e85af-40ff-4811-8193-3cb881aa243b",
+    "baseUrl": "https://e43.kotaksecurities.com",
+    "feedUrl": "wss://sfeed.kotaksecurities.com/apifeed",
+    "rtUrl": "wss://e43.kotaksecurities.com/realtime",
+    "hsServerId": "",
+    "isUserPwdExpired": false,
+    "ucc": "XXCM3",
+    "greetingName": "DHRUV",
+    "isTrialAccount": false,
+    "dataCenter": "E43",
+    "derivativesRiskDisclosure": "Risk Disclosure on Derivatives\n\nAs per a SEBI study dated 25 Jan 2023- \n\u2022 9 out of 10 individual traders in equity Futures and Options Segment, incurred net losses.\n\u2022 On an average, loss makers registered net trading loss close to Rs.50,000.\n\u2022 Over and above the net trading losses incurred, loss makers expended an additional 28% of net trading losses as transaction costs.\n\u2022 Those making net trading profits, incurred between 15% to 50% of such profits as transaction cost.\n\nFor more information please check out : https://www.sebi.gov.in/reports-and-statistics/research/jan-2023/study-analysis-of-profit-and-loss-of-individual-traders-dealing-in-equity-fando-segment_67525.html",
+    "mfAccess": 1,
+    "dataCenterMap": null,
+    "dormancyStatus": "A",
+    "asbaStatus": "",
+    "clientType": "RI",
+    "isNRI": false,
+    "kId": "AIBPA44XXX",
+    "kType": "Trade",
+    "status": "success",
+    "incRange": 0,
+    "incUpdFlag": "",
+    "clientGroup": "",
+    "kraStatus": "",
+    "rcFlag": 0
+  }
+}
+
+================================================================================
+TOTP VALIDATE -- attempt #4/25
+================================================================================
+status_code=200 elapsed_ms=18.72
+response body:
+{
+  "data": {
+    "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOiIwYmU1OGY4Zi1hNGIwLTRmNjMtOTYzYS1kMjVjZTlhZTRlZDIiLCJpc3MiOiJsb2dpbi1zZXJ2aWNlIiwic3ViIjoiMjJmNGNkNGMtOGFjNy00NTdiLWFmZDMtYjFiZGNlMTU1YmIxIiwidWNjIjoiWFhDTTMiLCJuYXAiOiIiLCJ5Y2UiOiJlWVxcNiBcIiw1LnRcdTAwMDRcblx1MDAwN35cdTAwMDBcdTAwMTBiIiwiY2F0ZWdvcmlzYXRpb24iOiIiLCJzY29wZSI6WyJUcmFkZSJdLCJleHAiOjE3OTgzOTYyMDAsImlhdCI6MTc5ODM1OTkyNywiZmV0Y2hjYWNoaW5ncnVsZSI6MH0.NqXyGS_1gWHpZn1cVQG3XQDyPZOHrGwtLM6xG5wbThqu3p4gxQUrT-xzdO7zxN4Apk2n3H87oK9obLXNbkMNqNmibLjKeA-usN6nwy1M-M7oDddH31VqmwM7IpfU0V0GujnwLcS4SU0qXPejak3YBErJSZ7N669JN7MpTs2BrUcjIYjmUyixV2U8R88m37j4KyV4AYQu1x5uIymHalAAE-XqDBY7yZj4qzspBXgJ_2MQSSdgptk44MMHVKDk9wlMB5A1lXb6rGuZph_Or5hsSKY_OfjMuBj-LELGbhgHWtKbvhaOlcRlaNw647E7iYVtuBz4iJatMEVnKV22J0zoyw",
+    "sid": "607d6e79-ec77-4651-bbf7-60b4cb7e9370",
+    "rid": "c09e85af-40ff-4811-8193-3cb881aa243b",
+    "baseUrl": "https://e43.kotaksecurities.com",
+    "feedUrl": "wss://sfeed.kotaksecurities.com/apifeed",
+    "rtUrl": "wss://e43.kotaksecurities.com/realtime",
+    "hsServerId": "",
+    "isUserPwdExpired": false,
+    "ucc": "XXCM3",
+    "greetingName": "DHRUV",
+    "isTrialAccount": false,
+    "dataCenter": "E43",
+    "derivativesRiskDisclosure": "Risk Disclosure on Derivatives\n\nAs per a SEBI study dated 25 Jan 2023- \n\u2022 9 out of 10 individual traders in equity Futures and Options Segment, incurred net losses.\n\u2022 On an average, loss makers registered net trading loss close to Rs.50,000.\n\u2022 Over and above the net trading losses incurred, loss makers expended an additional 28% of net trading losses as transaction costs.\n\u2022 Those making net trading profits, incurred between 15% to 50% of such profits as transaction cost.\n\nFor more information please check out : https://www.sebi.gov.in/reports-and-statistics/research/jan-2023/study-analysis-of-profit-and-loss-of-individual-traders-dealing-in-equity-fando-segment_67525.html",
+    "mfAccess": 1,
+    "dataCenterMap": null,
+    "dormancyStatus": "A",
+    "asbaStatus": "",
+    "clientType": "RI",
+    "isNRI": false,
+    "kId": "AIBPA44XXX",
+    "kType": "Trade",
+    "status": "success",
+    "incRange": 0,
+    "incUpdFlag": "",
+    "clientGroup": "",
+    "kraStatus": "",
+    "rcFlag": 0
+  }
+}
+
+================================================================================
+TOTP VALIDATE -- attempt #5/25
+================================================================================
+status_code=200 elapsed_ms=21.1
+response body:
+{
+  "data": {
+    "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOiJiNTAxYjIxYi1mMzM4LTQyYjgtOWE3ZC0yMjRhMmRlYmE1NzYiLCJpc3MiOiJsb2dpbi1zZXJ2aWNlIiwic3ViIjoiMjJmNGNkNGMtOGFjNy00NTdiLWFmZDMtYjFiZGNlMTU1YmIxIiwidWNjIjoiWFhDTTMiLCJuYXAiOiIiLCJ5Y2UiOiJlWVxcNiBcIiw1LnRcdTAwMDRcblx1MDAwN35cdTAwMDBcdTAwMTBiIiwiY2F0ZWdvcmlzYXRpb24iOiIiLCJzY29wZSI6WyJUcmFkZSJdLCJleHAiOjE3OTgzOTYyMDAsImlhdCI6MTc5ODM1OTkzMCwiZmV0Y2hjYWNoaW5ncnVsZSI6MH0.C5JAFerLSU6XGbzX6aquCYDiT7Yt9Jf5gY39N7hWVMPwOPy-7FVBWYg3UQQ6nsPJ4tPwdAz5Y245J7B6X9_JqCwX2DpPxxIxSaQ5iP3P_JLNfO1D12wpDy8wDRxSviXfbyFS4rN46OvHyCdL8c4AgGFT_CrRQOmrgaq0imV4GonUnaB2VcJKGUzL9BxdqOZhqBDpiH_lWyu5EmkQN2sIGuakWkrx0fTpwwEuhbJ1wiFPn0z9MqC9usxuxI3w_5-KPHn5kwnTEv74_xlyQbGSrOP3W2yAVVkUAg085Cbc2o3iK7AwUlZbvi2SeaIBJCwZMoDV23lO-9407g_HBOiAlA",
+    "sid": "68c2030d-abf3-4fa1-8dc6-e6567cb8618a",
+    "rid": "c09e85af-40ff-4811-8193-3cb881aa243b",
+    "baseUrl": "https://e43.kotaksecurities.com",
+    "feedUrl": "wss://sfeed.kotaksecurities.com/apifeed",
+    "rtUrl": "wss://e43.kotaksecurities.com/realtime",
+    "hsServerId": "",
+    "isUserPwdExpired": false,
+    "ucc": "XXCM3",
+    "greetingName": "DHRUV",
+    "isTrialAccount": false,
+    "dataCenter": "E43",
+    "derivativesRiskDisclosure": "Risk Disclosure on Derivatives\n\nAs per a SEBI study dated 25 Jan 2023- \n\u2022 9 out of 10 individual traders in equity Futures and Options Segment, incurred net losses.\n\u2022 On an average, loss makers registered net trading loss close to Rs.50,000.\n\u2022 Over and above the net trading losses incurred, loss makers expended an additional 28% of net trading losses as transaction costs.\n\u2022 Those making net trading profits, incurred between 15% to 50% of such profits as transaction cost.\n\nFor more information please check out : https://www.sebi.gov.in/reports-and-statistics/research/jan-2023/study-analysis-of-profit-and-loss-of-individual-traders-dealing-in-equity-fando-segment_67525.html",
+    "mfAccess": 1,
+    "dataCenterMap": null,
+    "dormancyStatus": "A",
+    "asbaStatus": "",
+    "clientType": "RI",
+    "isNRI": false,
+    "kId": "AIBPA44XXX",
+    "kType": "Trade",
+    "status": "success",
+    "incRange": 0,
+    "incUpdFlag": "",
+    "clientGroup": "",
+    "kraStatus": "",
+    "rcFlag": 0
+  }
+}
+
+================================================================================
+TOTP VALIDATE -- attempt #6/25
+================================================================================
+status_code=200 elapsed_ms=18.81
+response body:
+{
+  "data": {
+    "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOiIzNGI0MDQ1NC1lNWQ5LTQxZmEtYTA1Mi04YmE5OTVkMGM0NDYiLCJpc3MiOiJsb2dpbi1zZXJ2aWNlIiwic3ViIjoiMjJmNGNkNGMtOGFjNy00NTdiLWFmZDMtYjFiZGNlMTU1YmIxIiwidWNjIjoiWFhDTTMiLCJuYXAiOiIiLCJ5Y2UiOiJlWVxcNiBcIiw1LnRcdTAwMDRcblx1MDAwN35cdTAwMDBcdTAwMTBiIiwiY2F0ZWdvcmlzYXRpb24iOiIiLCJzY29wZSI6WyJUcmFkZSJdLCJleHAiOjE3OTgzOTYyMDAsImlhdCI6MTc5ODM1OTkzMywiZmV0Y2hjYWNoaW5ncnVsZSI6MH0.YTMx5P36WGDv5RXCCuneD_ZaUVAttxjoYTiWSd7EO5XOy01VZTyGV44Yn9vC0g1FGOzEhhVW2UNpVyNu8twhJ-YFqfoL-WF32mWB16r89ncSPROIRUUx0CxS0Xq0xz_njzWuOPh0HgR-6rXfmclq2Yb02VmSSa8rwPmdcCTLbXREToc7wHcgxRbKnhFnzZqQaPLk7OSaYUqrfH43IbspfzJlOX9MOO8VoLhSsQaApq5yK74_drZfiCOX1QZ-pC79J5X2UDpF1R2M8gns8b7NtDIlQHVb_4SfrSKXANxfSvH_EdvowW0SwBEBuoBHTSZx8ULGrOIvbuSk9pFXlAargA",
+    "sid": "ae2bad08-232b-460a-9764-a4e4dcc4e731",
+    "rid": "c09e85af-40ff-4811-8193-3cb881aa243b",
+    "baseUrl": "https://e43.kotaksecurities.com",
+    "feedUrl": "wss://sfeed.kotaksecurities.com/apifeed",
+    "rtUrl": "wss://e43.kotaksecurities.com/realtime",
+    "hsServerId": "",
+    "isUserPwdExpired": false,
+    "ucc": "XXCM3",
+    "greetingName": "DHRUV",
+    "isTrialAccount": false,
+    "dataCenter": "E43",
+    "derivativesRiskDisclosure": "Risk Disclosure on Derivatives\n\nAs per a SEBI study dated 25 Jan 2023- \n\u2022 9 out of 10 individual traders in equity Futures and Options Segment, incurred net losses.\n\u2022 On an average, loss makers registered net trading loss close to Rs.50,000.\n\u2022 Over and above the net trading losses incurred, loss makers expended an additional 28% of net trading losses as transaction costs.\n\u2022 Those making net trading profits, incurred between 15% to 50% of such profits as transaction cost.\n\nFor more information please check out : https://www.sebi.gov.in/reports-and-statistics/research/jan-2023/study-analysis-of-profit-and-loss-of-individual-traders-dealing-in-equity-fando-segment_67525.html",
+    "mfAccess": 1,
+    "dataCenterMap": null,
+    "dormancyStatus": "A",
+    "asbaStatus": "",
+    "clientType": "RI",
+    "isNRI": false,
+    "kId": "AIBPA44XXX",
+    "kType": "Trade",
+    "status": "success",
+    "incRange": 0,
+    "incUpdFlag": "",
+    "clientGroup": "",
+    "kraStatus": "",
+    "rcFlag": 0
+  }
+}
+
+================================================================================
+TOTP VALIDATE -- attempt #7/25
+================================================================================
+status_code=200 elapsed_ms=19.95
+response body:
+{
+  "data": {
+    "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOiIyNzUxOGNmMi1kOTI5LTQ4YWQtOWI4Mi1lYjViNGQwYjg1YTQiLCJpc3MiOiJsb2dpbi1zZXJ2aWNlIiwic3ViIjoiMjJmNGNkNGMtOGFjNy00NTdiLWFmZDMtYjFiZGNlMTU1YmIxIiwidWNjIjoiWFhDTTMiLCJuYXAiOiIiLCJ5Y2UiOiJlWVxcNiBcIiw1LnRcdTAwMDRcblx1MDAwN35cdTAwMDBcdTAwMTBiIiwiY2F0ZWdvcmlzYXRpb24iOiIiLCJzY29wZSI6WyJUcmFkZSJdLCJleHAiOjE3OTgzOTYyMDAsImlhdCI6MTc5ODM1OTkzNiwiZmV0Y2hjYWNoaW5ncnVsZSI6MH0.IN7d9TT5PfIL_zbZqQjtKl972YfEmJyZw_hgVL_FeITV7cBG-xQaMwwJWZ35H5QgONoZN_RI2utuyWgc4uypRZI6_NAzFOcj5RpEURoKKl-MLnqxbPFayupGfnlkI2w0CcGxQvlaIDHrkhuyey_ogO0JoddFZXgUpzAO1LDySRO5DVM22IAJ9kyBNHFz82xOXmzBM4c7sdV3OLHncc_420cXsyXtwSEHMGfebKJt5sgo_7R5rWEvyJiQRJh8wi0QI1EI5ZJ4FeWCG5RsZUw6S0mFiuIceuOvCwn7sjmz__gDgwoMbUQPufXdxKe4yMZ-kCAY6STbqp6EU5Q0tWjLOA",
+    "sid": "18551d55-d2df-4b78-a941-d89dc38dff0c",
+    "rid": "c09e85af-40ff-4811-8193-3cb881aa243b",
+    "baseUrl": "https://e43.kotaksecurities.com",
+    "feedUrl": "wss://sfeed.kotaksecurities.com/apifeed",
+    "rtUrl": "wss://e43.kotaksecurities.com/realtime",
+    "hsServerId": "",
+    "isUserPwdExpired": false,
+    "ucc": "XXCM3",
+    "greetingName": "DHRUV",
+    "isTrialAccount": false,
+    "dataCenter": "E43",
+    "derivativesRiskDisclosure": "Risk Disclosure on Derivatives\n\nAs per a SEBI study dated 25 Jan 2023- \n\u2022 9 out of 10 individual traders in equity Futures and Options Segment, incurred net losses.\n\u2022 On an average, loss makers registered net trading loss close to Rs.50,000.\n\u2022 Over and above the net trading losses incurred, loss makers expended an additional 28% of net trading losses as transaction costs.\n\u2022 Those making net trading profits, incurred between 15% to 50% of such profits as transaction cost.\n\nFor more information please check out : https://www.sebi.gov.in/reports-and-statistics/research/jan-2023/study-analysis-of-profit-and-loss-of-individual-traders-dealing-in-equity-fando-segment_67525.html",
+    "mfAccess": 1,
+    "dataCenterMap": null,
+    "dormancyStatus": "A",
+    "asbaStatus": "",
+    "clientType": "RI",
+    "isNRI": false,
+    "kId": "AIBPA44XXX",
+    "kType": "Trade",
+    "status": "success",
+    "incRange": 0,
+    "incUpdFlag": "",
+    "clientGroup": "",
+    "kraStatus": "",
+    "rcFlag": 0
+  }
+}
+
+================================================================================
+TOTP VALIDATE -- attempt #8/25
+================================================================================
+status_code=200 elapsed_ms=20.47
+response body:
+{
+  "data": {
+    "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOiJhYzM5ZmY2MC05OWVmLTQ5OGQtODQyZC1mNTMxYTg4NjAzMmQiLCJpc3MiOiJsb2dpbi1zZXJ2aWNlIiwic3ViIjoiMjJmNGNkNGMtOGFjNy00NTdiLWFmZDMtYjFiZGNlMTU1YmIxIiwidWNjIjoiWFhDTTMiLCJuYXAiOiIiLCJ5Y2UiOiJlWVxcNiBcIiw1LnRcdTAwMDRcblx1MDAwN35cdTAwMDBcdTAwMTBiIiwiY2F0ZWdvcmlzYXRpb24iOiIiLCJzY29wZSI6WyJUcmFkZSJdLCJleHAiOjE3OTgzOTYyMDAsImlhdCI6MTc5ODM1OTkzOSwiZmV0Y2hjYWNoaW5ncnVsZSI6MH0.ZJhAlSYHIb1Jtxh5rw654_Uw1qlCrHKIHgrfU3WBHE1XEFhzB_sxnOU4XfSKPKAz3IY9Tsr8EZLqS4v8m4aIWOufRNsB4KM8RW_7M5BatBE9DG2r__Z7e88qoAH1Zna6Yhzin6oVVEAgD46BY1BL7AyPOpiBPJnpEQK0lmnZwmPuYeqKjcgtfT7IJsmyR3m8yqxeuNr6cFms0bhZarqZvfWzKW6V5f0tLuNWmZY4z9iHmDU_e-Uwtcl9MWb1Tkr9KQloaVW-U7aoJdSKEMVxjfcwsRGERqQyafAef_oaFJNjjalPGRRflK6_RhQION4aN3hXJgbUUMUrkv314mRZSg",
+    "sid": "4651323e-5a5f-4b0f-a058-2709b7dc1c08",
+    "rid": "c09e85af-40ff-4811-8193-3cb881aa243b",
+    "baseUrl": "https://e43.kotaksecurities.com",
+    "feedUrl": "wss://sfeed.kotaksecurities.com/apifeed",
+    "rtUrl": "wss://e43.kotaksecurities.com/realtime",
+    "hsServerId": "",
+    "isUserPwdExpired": false,
+    "ucc": "XXCM3",
+    "greetingName": "DHRUV",
+    "isTrialAccount": false,
+    "dataCenter": "E43",
+    "derivativesRiskDisclosure": "Risk Disclosure on Derivatives\n\nAs per a SEBI study dated 25 Jan 2023- \n\u2022 9 out of 10 individual traders in equity Futures and Options Segment, incurred net losses.\n\u2022 On an average, loss makers registered net trading loss close to Rs.50,000.\n\u2022 Over and above the net trading losses incurred, loss makers expended an additional 28% of net trading losses as transaction costs.\n\u2022 Those making net trading profits, incurred between 15% to 50% of such profits as transaction cost.\n\nFor more information please check out : https://www.sebi.gov.in/reports-and-statistics/research/jan-2023/study-analysis-of-profit-and-loss-of-individual-traders-dealing-in-equity-fando-segment_67525.html",
+    "mfAccess": 1,
+    "dataCenterMap": null,
+    "dormancyStatus": "A",
+    "asbaStatus": "",
+    "clientType": "RI",
+    "isNRI": false,
+    "kId": "AIBPA44XXX",
+    "kType": "Trade",
+    "status": "success",
+    "incRange": 0,
+    "incUpdFlag": "",
+    "clientGroup": "",
+    "kraStatus": "",
+    "rcFlag": 0
+  }
+}
+
+================================================================================
+TOTP VALIDATE -- attempt #9/25
+================================================================================
+status_code=200 elapsed_ms=20.63
+response body:
+{
+  "data": {
+    "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOiIxOWQwM2Y2OC01YjEzLTRkMmEtYTJiOS05Mjg4MDljZjE5ZmUiLCJpc3MiOiJsb2dpbi1zZXJ2aWNlIiwic3ViIjoiMjJmNGNkNGMtOGFjNy00NTdiLWFmZDMtYjFiZGNlMTU1YmIxIiwidWNjIjoiWFhDTTMiLCJuYXAiOiIiLCJ5Y2UiOiJlWVxcNiBcIiw1LnRcdTAwMDRcblx1MDAwN35cdTAwMDBcdTAwMTBiIiwiY2F0ZWdvcmlzYXRpb24iOiIiLCJzY29wZSI6WyJUcmFkZSJdLCJleHAiOjE3OTgzOTYyMDAsImlhdCI6MTc5ODM1OTk0MiwiZmV0Y2hjYWNoaW5ncnVsZSI6MH0.bcI7MwXaiGVlaKhjH2JOrXZbDU2iSzV75CGkLda_nDK_FLM_t6ehcwl8Vn3z2Kue9_B2xVcLbsnVwTr61ePnVcfIPR3ujHcIY0-bMNQM2WiHvYrWcdwCIVP1sgrzQWh6v61LbnXVemt1S-6oWQWCzB3w2HgBGysjf15QIg66UIfht7QktsKpMO167jwZg2lmpmJblCmTckhOtlhXcsO1nCF5vX24FNn0Wpzq6l5vMC0bU159MhsDgCEPiaz5YwYP735zAEcGIBNQdGlLciySbsthuYFEHstLumHJjljE3onNFJoNMpJVeCxu-TyBDnJg_Z4OMtxmUQsMI8hvDcc4wg",
+    "sid": "174c7390-d725-4a80-8ddd-3de600cb7ab2",
+    "rid": "c09e85af-40ff-4811-8193-3cb881aa243b",
+    "baseUrl": "https://e43.kotaksecurities.com",
+    "feedUrl": "wss://sfeed.kotaksecurities.com/apifeed",
+    "rtUrl": "wss://e43.kotaksecurities.com/realtime",
+    "hsServerId": "",
+    "isUserPwdExpired": false,
+    "ucc": "XXCM3",
+    "greetingName": "DHRUV",
+    "isTrialAccount": false,
+    "dataCenter": "E43",
+    "derivativesRiskDisclosure": "Risk Disclosure on Derivatives\n\nAs per a SEBI study dated 25 Jan 2023- \n\u2022 9 out of 10 individual traders in equity Futures and Options Segment, incurred net losses.\n\u2022 On an average, loss makers registered net trading loss close to Rs.50,000.\n\u2022 Over and above the net trading losses incurred, loss makers expended an additional 28% of net trading losses as transaction costs.\n\u2022 Those making net trading profits, incurred between 15% to 50% of such profits as transaction cost.\n\nFor more information please check out : https://www.sebi.gov.in/reports-and-statistics/research/jan-2023/study-analysis-of-profit-and-loss-of-individual-traders-dealing-in-equity-fando-segment_67525.html",
+    "mfAccess": 1,
+    "dataCenterMap": null,
+    "dormancyStatus": "A",
+    "asbaStatus": "",
+    "clientType": "RI",
+    "isNRI": false,
+    "kId": "AIBPA44XXX",
+    "kType": "Trade",
+    "status": "success",
+    "incRange": 0,
+    "incUpdFlag": "",
+    "clientGroup": "",
+    "kraStatus": "",
+    "rcFlag": 0
+  }
+}
+
+================================================================================
+TOTP VALIDATE -- attempt #10/25
+================================================================================
+status_code=200 elapsed_ms=17.76
+response body:
+{
+  "data": {
+    "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOiJlOGQ0MmFjZC1mOGNjLTQ1ZjAtYTI2Yy1mNzdmMTIxNWVkMWMiLCJpc3MiOiJsb2dpbi1zZXJ2aWNlIiwic3ViIjoiMjJmNGNkNGMtOGFjNy00NTdiLWFmZDMtYjFiZGNlMTU1YmIxIiwidWNjIjoiWFhDTTMiLCJuYXAiOiIiLCJ5Y2UiOiJlWVxcNiBcIiw1LnRcdTAwMDRcblx1MDAwN35cdTAwMDBcdTAwMTBiIiwiY2F0ZWdvcmlzYXRpb24iOiIiLCJzY29wZSI6WyJUcmFkZSJdLCJleHAiOjE3OTgzOTYyMDAsImlhdCI6MTc5ODM1OTk0NiwiZmV0Y2hjYWNoaW5ncnVsZSI6MH0.nd_jy41CEVAYaWKtt5PvGQWgdYAiXAH9X2rgzUBtNtwNeXnaiicUiidSi0mWqK6yvV4uNRW0ALxG0fGfXf3Ek0pMFNhw97cXiAkpZyFvDzdgORk5tuShiCiEXNqfrIAu1mWBxem1pa7rgyekGoAgILmLvv8Xwm2UNWCAz4751ZKCz4h54zX-VgN4NIx6e0kcWU1cpofUq0_OBMRP7ah43jt7stelToMcJGlltzaR_68toQoD6BeDYrDPTAzKWYrhiYkIUFvWFMqhBmy9qpHpGVNjzgOdNziT0e7hCkJ9GjMid9qI65SOfeafzmCtvjP5GxGGVn5nlzFmgD6vurJ13Q",
+    "sid": "8f0f08ee-6c6e-464a-95be-1050c3860a98",
+    "rid": "c09e85af-40ff-4811-8193-3cb881aa243b",
+    "baseUrl": "https://e43.kotaksecurities.com",
+    "feedUrl": "wss://sfeed.kotaksecurities.com/apifeed",
+    "rtUrl": "wss://e43.kotaksecurities.com/realtime",
+    "hsServerId": "",
+    "isUserPwdExpired": false,
+    "ucc": "XXCM3",
+    "greetingName": "DHRUV",
+    "isTrialAccount": false,
+    "dataCenter": "E43",
+    "derivativesRiskDisclosure": "Risk Disclosure on Derivatives\n\nAs per a SEBI study dated 25 Jan 2023- \n\u2022 9 out of 10 individual traders in equity Futures and Options Segment, incurred net losses.\n\u2022 On an average, loss makers registered net trading loss close to Rs.50,000.\n\u2022 Over and above the net trading losses incurred, loss makers expended an additional 28% of net trading losses as transaction costs.\n\u2022 Those making net trading profits, incurred between 15% to 50% of such profits as transaction cost.\n\nFor more information please check out : https://www.sebi.gov.in/reports-and-statistics/research/jan-2023/study-analysis-of-profit-and-loss-of-individual-traders-dealing-in-equity-fando-segment_67525.html",
+    "mfAccess": 1,
+    "dataCenterMap": null,
+    "dormancyStatus": "A",
+    "asbaStatus": "",
+    "clientType": "RI",
+    "isNRI": false,
+    "kId": "AIBPA44XXX",
+    "kType": "Trade",
+    "status": "success",
+    "incRange": 0,
+    "incUpdFlag": "",
+    "clientGroup": "",
+    "kraStatus": "",
+    "rcFlag": 0
+  }
+}
+
+================================================================================
+TOTP VALIDATE -- attempt #11/25
+================================================================================
+status_code=200 elapsed_ms=20.8
+response body:
+{
+  "data": {
+    "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOiI3YmY5ZDVmNC02NjFiLTQzMGMtYTg0Mi0zZTkyZGMwNjNjZGMiLCJpc3MiOiJsb2dpbi1zZXJ2aWNlIiwic3ViIjoiMjJmNGNkNGMtOGFjNy00NTdiLWFmZDMtYjFiZGNlMTU1YmIxIiwidWNjIjoiWFhDTTMiLCJuYXAiOiIiLCJ5Y2UiOiJlWVxcNiBcIiw1LnRcdTAwMDRcblx1MDAwN35cdTAwMDBcdTAwMTBiIiwiY2F0ZWdvcmlzYXRpb24iOiIiLCJzY29wZSI6WyJUcmFkZSJdLCJleHAiOjE3OTgzOTYyMDAsImlhdCI6MTc5ODM1OTk0OSwiZmV0Y2hjYWNoaW5ncnVsZSI6MH0.JNEEoRwffu8zRE6jHORd9p_q7He9YWW-2fjt2wUkzcRlUUy5KGFogMp8T30IL_YYsMAWMpkYyKE9HdGDlMWASJNA6-BOqjB0wfAv1s0qnixr5I0SyMhAvEEwwqMU13neTdIsLYkf0AvJHo9kKpoIGbDJx3sDkqQrt8beVHBNm5VIZRl2WVMWiB0X3hBgrRZnGt-3RM5AufRxY4e-S_j4CmzUSXNWVs_pJdhBbqvq2uAk2bkIKpF5-7Hw6JO1oj9WdbUkLUgZadn1tSKUekVA2nlSRfZYQS1rLPqyVyQugWeWj7KsnE6g4k1Pt38sa8MIvz5wYiruTZY8JbBySPtpyg",
+    "sid": "bbf6010c-dae1-4996-b1a2-0a45a8abe8bd",
+    "rid": "c09e85af-40ff-4811-8193-3cb881aa243b",
+    "baseUrl": "https://e43.kotaksecurities.com",
+    "feedUrl": "wss://sfeed.kotaksecurities.com/apifeed",
+    "rtUrl": "wss://e43.kotaksecurities.com/realtime",
+    "hsServerId": "",
+    "isUserPwdExpired": false,
+    "ucc": "XXCM3",
+    "greetingName": "DHRUV",
+    "isTrialAccount": false,
+    "dataCenter": "E43",
+    "derivativesRiskDisclosure": "Risk Disclosure on Derivatives\n\nAs per a SEBI study dated 25 Jan 2023- \n\u2022 9 out of 10 individual traders in equity Futures and Options Segment, incurred net losses.\n\u2022 On an average, loss makers registered net trading loss close to Rs.50,000.\n\u2022 Over and above the net trading losses incurred, loss makers expended an additional 28% of net trading losses as transaction costs.\n\u2022 Those making net trading profits, incurred between 15% to 50% of such profits as transaction cost.\n\nFor more information please check out : https://www.sebi.gov.in/reports-and-statistics/research/jan-2023/study-analysis-of-profit-and-loss-of-individual-traders-dealing-in-equity-fando-segment_67525.html",
+    "mfAccess": 1,
+    "dataCenterMap": null,
+    "dormancyStatus": "A",
+    "asbaStatus": "",
+    "clientType": "RI",
+    "isNRI": false,
+    "kId": "AIBPA44XXX",
+    "kType": "Trade",
+    "status": "success",
+    "incRange": 0,
+    "incUpdFlag": "",
+    "clientGroup": "",
+    "kraStatus": "",
+    "rcFlag": 0
+  }
+}
+
+================================================================================
+TOTP VALIDATE -- attempt #12/25
+================================================================================
+status_code=200 elapsed_ms=21.4
+response body:
+{
+  "data": {
+    "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOiJkYTQyOGE3NS05M2IwLTQyYzQtOGUxMy1lNDNkMThkOThjODciLCJpc3MiOiJsb2dpbi1zZXJ2aWNlIiwic3ViIjoiMjJmNGNkNGMtOGFjNy00NTdiLWFmZDMtYjFiZGNlMTU1YmIxIiwidWNjIjoiWFhDTTMiLCJuYXAiOiIiLCJ5Y2UiOiJlWVxcNiBcIiw1LnRcdTAwMDRcblx1MDAwN35cdTAwMDBcdTAwMTBiIiwiY2F0ZWdvcmlzYXRpb24iOiIiLCJzY29wZSI6WyJUcmFkZSJdLCJleHAiOjE3OTgzOTYyMDAsImlhdCI6MTc5ODM1OTk1MiwiZmV0Y2hjYWNoaW5ncnVsZSI6MH0.h_PmDBrxZEYT8-HMt2WcogW3sH763VYqY5HwVm0UE0C4H1zd7F9KZ1n9ME_iEAQwW_3bFCN0qbs3bXm6SQ8FAnmC4KWvd5pqUMP_F6MfvVb2v_dQs22-Y1WRjCOgQH6twx8i5uLdfPmeRvXA9b1avrTICb45liAkw-vx4dgKOzC6wPG_AotJaC0CIuuBKIQjS9rvgAuNMBlwvCYs540AMaTFbMXJV4prI7Dby1ToMyogwBr2OEMYJZeDBUR-9qbR49vSdTzHkJbWMZ8ph_RMZldJPL8EsHONpITAqJ-2-cSnWd7PSKPHKWwGRExn9wWbj54rG_9VVEFr_4qEt9eZkA",
+    "sid": "3f3cb925-e3c9-474e-8563-8f2987add678",
+    "rid": "c09e85af-40ff-4811-8193-3cb881aa243b",
+    "baseUrl": "https://e43.kotaksecurities.com",
+    "feedUrl": "wss://sfeed.kotaksecurities.com/apifeed",
+    "rtUrl": "wss://e43.kotaksecurities.com/realtime",
+    "hsServerId": "",
+    "isUserPwdExpired": false,
+    "ucc": "XXCM3",
+    "greetingName": "DHRUV",
+    "isTrialAccount": false,
+    "dataCenter": "E43",
+    "derivativesRiskDisclosure": "Risk Disclosure on Derivatives\n\nAs per a SEBI study dated 25 Jan 2023- \n\u2022 9 out of 10 individual traders in equity Futures and Options Segment, incurred net losses.\n\u2022 On an average, loss makers registered net trading loss close to Rs.50,000.\n\u2022 Over and above the net trading losses incurred, loss makers expended an additional 28% of net trading losses as transaction costs.\n\u2022 Those making net trading profits, incurred between 15% to 50% of such profits as transaction cost.\n\nFor more information please check out : https://www.sebi.gov.in/reports-and-statistics/research/jan-2023/study-analysis-of-profit-and-loss-of-individual-traders-dealing-in-equity-fando-segment_67525.html",
+    "mfAccess": 1,
+    "dataCenterMap": null,
+    "dormancyStatus": "A",
+    "asbaStatus": "",
+    "clientType": "RI",
+    "isNRI": false,
+    "kId": "AIBPA44XXX",
+    "kType": "Trade",
+    "status": "success",
+    "incRange": 0,
+    "incUpdFlag": "",
+    "clientGroup": "",
+    "kraStatus": "",
+    "rcFlag": 0
+  }
+}
+
+================================================================================
+TOTP VALIDATE -- attempt #13/25
+================================================================================
+status_code=200 elapsed_ms=20.09
+response body:
+{
+  "data": {
+    "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOiJmZTdiNmJhOC1jYTFlLTQ3ODUtOTI2Yy04NjVhYzU4MDkxYzEiLCJpc3MiOiJsb2dpbi1zZXJ2aWNlIiwic3ViIjoiMjJmNGNkNGMtOGFjNy00NTdiLWFmZDMtYjFiZGNlMTU1YmIxIiwidWNjIjoiWFhDTTMiLCJuYXAiOiIiLCJ5Y2UiOiJlWVxcNiBcIiw1LnRcdTAwMDRcblx1MDAwN35cdTAwMDBcdTAwMTBiIiwiY2F0ZWdvcmlzYXRpb24iOiIiLCJzY29wZSI6WyJUcmFkZSJdLCJleHAiOjE3OTgzOTYyMDAsImlhdCI6MTc5ODM1OTk1NSwiZmV0Y2hjYWNoaW5ncnVsZSI6MH0.PqqDp-9t-AcC2xsQKO_TDRrtQVJWJBmYue9NpiDo0a1C4FxkgeynLD5T4muY1JUBbSoVTG3G_wX0KjOMF428ELzl0A0ZJU9z_p1iPus5VcIv2KQYIFbwvLvVidkW-sDpcDOo1DLxl6wMml4BbUMnTz5SXlcns4gTAhzcoVaoI5CGXkjbvKo6kWHVCvwvgD6L2csmCUepoljC7TJpj4pWKRkxCqx9lNXOVWlcQPu6BwYvcs7T-hPwOwgGN8ZqbgPXfVIZsefc4VFH27mWBJ30DWh0RKOQOS8RJSKcRenYPLBEjFzanacuW3CMFIk9CuYoIurhl1Sms2I52MSozMbjwQ",
+    "sid": "20aab3af-bd93-4bb0-8b3c-83e729f463aa",
+    "rid": "c09e85af-40ff-4811-8193-3cb881aa243b",
+    "baseUrl": "https://e43.kotaksecurities.com",
+    "feedUrl": "wss://sfeed.kotaksecurities.com/apifeed",
+    "rtUrl": "wss://e43.kotaksecurities.com/realtime",
+    "hsServerId": "",
+    "isUserPwdExpired": false,
+    "ucc": "XXCM3",
+    "greetingName": "DHRUV",
+    "isTrialAccount": false,
+    "dataCenter": "E43",
+    "derivativesRiskDisclosure": "Risk Disclosure on Derivatives\n\nAs per a SEBI study dated 25 Jan 2023- \n\u2022 9 out of 10 individual traders in equity Futures and Options Segment, incurred net losses.\n\u2022 On an average, loss makers registered net trading loss close to Rs.50,000.\n\u2022 Over and above the net trading losses incurred, loss makers expended an additional 28% of net trading losses as transaction costs.\n\u2022 Those making net trading profits, incurred between 15% to 50% of such profits as transaction cost.\n\nFor more information please check out : https://www.sebi.gov.in/reports-and-statistics/research/jan-2023/study-analysis-of-profit-and-loss-of-individual-traders-dealing-in-equity-fando-segment_67525.html",
+    "mfAccess": 1,
+    "dataCenterMap": null,
+    "dormancyStatus": "A",
+    "asbaStatus": "",
+    "clientType": "RI",
+    "isNRI": false,
+    "kId": "AIBPA44XXX",
+    "kType": "Trade",
+    "status": "success",
+    "incRange": 0,
+    "incUpdFlag": "",
+    "clientGroup": "",
+    "kraStatus": "",
+    "rcFlag": 0
+  }
+}
+
+================================================================================
+TOTP VALIDATE -- attempt #14/25
+================================================================================
+status_code=200 elapsed_ms=19.56
+response body:
+{
+  "data": {
+    "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOiJkOWRmZWVhOC00NTNiLTRlMGYtOWMzMy05NzBlNTUxZDQ4NjciLCJpc3MiOiJsb2dpbi1zZXJ2aWNlIiwic3ViIjoiMjJmNGNkNGMtOGFjNy00NTdiLWFmZDMtYjFiZGNlMTU1YmIxIiwidWNjIjoiWFhDTTMiLCJuYXAiOiIiLCJ5Y2UiOiJlWVxcNiBcIiw1LnRcdTAwMDRcblx1MDAwN35cdTAwMDBcdTAwMTBiIiwiY2F0ZWdvcmlzYXRpb24iOiIiLCJzY29wZSI6WyJUcmFkZSJdLCJleHAiOjE3OTgzOTYyMDAsImlhdCI6MTc5ODM1OTk1OCwiZmV0Y2hjYWNoaW5ncnVsZSI6MH0.EBEolYfyc8xumzk6_C6de1G5fd6XcDB6t5ka3UT12KoamEfnuxlDEwdtDEMXrwdZbu4znOE_2suStEC-p_AEUPjPDlaLmksINwMZv66VP_eCymWla1hcin9NJDZ5Xzp8HvQ3pwbI1EatzJC_A4FAuGMxQCA-hL4SCpF7yL9rjNr6EwAxpzwYYDZfF3ZXlLm5zgca1exw4IbnJAoPiJphgz_yNAlbQmU1Rf819JUP8ihqCbnLimbOVw5ytIAm_dyRSjl_ePdfnToNSCGLUG6mfkjktB2XlsTn1ftsNrN9WB4YjZe3nF5KoZcZJut3u0XPhgcOsg-TgITTKLXj_5Ky8A",
+    "sid": "6f056f2f-0253-4c43-8c14-b520ae557815",
+    "rid": "c09e85af-40ff-4811-8193-3cb881aa243b",
+    "baseUrl": "https://e43.kotaksecurities.com",
+    "feedUrl": "wss://sfeed.kotaksecurities.com/apifeed",
+    "rtUrl": "wss://e43.kotaksecurities.com/realtime",
+    "hsServerId": "",
+    "isUserPwdExpired": false,
+    "ucc": "XXCM3",
+    "greetingName": "DHRUV",
+    "isTrialAccount": false,
+    "dataCenter": "E43",
+    "derivativesRiskDisclosure": "Risk Disclosure on Derivatives\n\nAs per a SEBI study dated 25 Jan 2023- \n\u2022 9 out of 10 individual traders in equity Futures and Options Segment, incurred net losses.\n\u2022 On an average, loss makers registered net trading loss close to Rs.50,000.\n\u2022 Over and above the net trading losses incurred, loss makers expended an additional 28% of net trading losses as transaction costs.\n\u2022 Those making net trading profits, incurred between 15% to 50% of such profits as transaction cost.\n\nFor more information please check out : https://www.sebi.gov.in/reports-and-statistics/research/jan-2023/study-analysis-of-profit-and-loss-of-individual-traders-dealing-in-equity-fando-segment_67525.html",
+    "mfAccess": 1,
+    "dataCenterMap": null,
+    "dormancyStatus": "A",
+    "asbaStatus": "",
+    "clientType": "RI",
+    "isNRI": false,
+    "kId": "AIBPA44XXX",
+    "kType": "Trade",
+    "status": "success",
+    "incRange": 0,
+    "incUpdFlag": "",
+    "clientGroup": "",
+    "kraStatus": "",
+    "rcFlag": 0
+  }
+}
+
+================================================================================
+TOTP VALIDATE -- attempt #15/25
+================================================================================
+status_code=200 elapsed_ms=20.59
+response body:
+{
+  "data": {
+    "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOiJkOWJlYTVlYy1mZTRhLTQ3MTEtYjQ2Yi0zMTM5ODUxODdlYmIiLCJpc3MiOiJsb2dpbi1zZXJ2aWNlIiwic3ViIjoiMjJmNGNkNGMtOGFjNy00NTdiLWFmZDMtYjFiZGNlMTU1YmIxIiwidWNjIjoiWFhDTTMiLCJuYXAiOiIiLCJ5Y2UiOiJlWVxcNiBcIiw1LnRcdTAwMDRcblx1MDAwN35cdTAwMDBcdTAwMTBiIiwiY2F0ZWdvcmlzYXRpb24iOiIiLCJzY29wZSI6WyJUcmFkZSJdLCJleHAiOjE3OTgzOTYyMDAsImlhdCI6MTc5ODM1OTk2MSwiZmV0Y2hjYWNoaW5ncnVsZSI6MH0.FocCjBHdUVXxGwotolmhdzIVrM8bMky2nMH65Hgv7z8Qn4u_fnCOe0js0ykkKetE8Fa2Vu8yLVqqVQMQVwF9j07OVwOf0fICUEw-yexvs1xIU2_iRXFg4niP3sUiDyJ8ocHmZH1-sHqUmYcB8LFEPlV3IqHlH5QiDL2kmSnd1Szu_PZUKzxKqSgOjgyVwZxFm7151Z-oRBzY4ePS_ySLckeLIRQB8sGkOFwFMFpmbDfuOEDxDykJx0EGkL5Me8-5R7Qg88mdfFqfHVWERPgye1F2o-N6SJjmKyK7ZeKlRcq6OS0qKEPPAPD9qb8bkmQIzLLDsVm5n-_tYJcNhBL89w",
+    "sid": "8738cf54-258a-4975-bd42-d7343596bd79",
+    "rid": "c09e85af-40ff-4811-8193-3cb881aa243b",
+    "baseUrl": "https://e43.kotaksecurities.com",
+    "feedUrl": "wss://sfeed.kotaksecurities.com/apifeed",
+    "rtUrl": "wss://e43.kotaksecurities.com/realtime",
+    "hsServerId": "",
+    "isUserPwdExpired": false,
+    "ucc": "XXCM3",
+    "greetingName": "DHRUV",
+    "isTrialAccount": false,
+    "dataCenter": "E43",
+    "derivativesRiskDisclosure": "Risk Disclosure on Derivatives\n\nAs per a SEBI study dated 25 Jan 2023- \n\u2022 9 out of 10 individual traders in equity Futures and Options Segment, incurred net losses.\n\u2022 On an average, loss makers registered net trading loss close to Rs.50,000.\n\u2022 Over and above the net trading losses incurred, loss makers expended an additional 28% of net trading losses as transaction costs.\n\u2022 Those making net trading profits, incurred between 15% to 50% of such profits as transaction cost.\n\nFor more information please check out : https://www.sebi.gov.in/reports-and-statistics/research/jan-2023/study-analysis-of-profit-and-loss-of-individual-traders-dealing-in-equity-fando-segment_67525.html",
+    "mfAccess": 1,
+    "dataCenterMap": null,
+    "dormancyStatus": "A",
+    "asbaStatus": "",
+    "clientType": "RI",
+    "isNRI": false,
+    "kId": "AIBPA44XXX",
+    "kType": "Trade",
+    "status": "success",
+    "incRange": 0,
+    "incUpdFlag": "",
+    "clientGroup": "",
+    "kraStatus": "",
+    "rcFlag": 0
+  }
+}
+
+================================================================================
+TOTP VALIDATE -- attempt #16/25
+================================================================================
+status_code=200 elapsed_ms=20.72
+response body:
+{
+  "data": {
+    "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOiJjNWY0OWNlOS0wMTJlLTQwZjgtYWU0Ni05MWIxYzI4OTVkNzYiLCJpc3MiOiJsb2dpbi1zZXJ2aWNlIiwic3ViIjoiMjJmNGNkNGMtOGFjNy00NTdiLWFmZDMtYjFiZGNlMTU1YmIxIiwidWNjIjoiWFhDTTMiLCJuYXAiOiIiLCJ5Y2UiOiJlWVxcNiBcIiw1LnRcdTAwMDRcblx1MDAwN35cdTAwMDBcdTAwMTBiIiwiY2F0ZWdvcmlzYXRpb24iOiIiLCJzY29wZSI6WyJUcmFkZSJdLCJleHAiOjE3OTgzOTYyMDAsImlhdCI6MTc5ODM1OTk2NSwiZmV0Y2hjYWNoaW5ncnVsZSI6MH0.crSxdFFtPSlXQgiR1PPpqrgXFCK2cOlua7kl2QoFcDG5Iohh4FZjZf1onD7zE_uH_ybmF5bsK1nAsFflDkaLrhNSr4SQrR1LtxvUZ1jjiDYuwg4G1KZSy-q2Xf38zbChkmG-7I9baD-tJkWj9Q6CX2QJFu-fm2mzaWOk_NCZNLSDVkAdibygVX4okQFVAkXTaJNH_WRFIUBbSKQUqLyl7NialwnMYB4G9h6u66rzKcmtL0BW-_DFjhL23moFNzarnbnJFwiFefi3M8qKl8RHiLDIGm9s8LXKrhxkxL4odMxAnqwiWpPbPyYuIYkshHbmsEYKalaJLXr3eOkZQJAO8Q",
+    "sid": "a248d68e-b40b-4a78-9c40-e0bc5e417831",
+    "rid": "c09e85af-40ff-4811-8193-3cb881aa243b",
+    "baseUrl": "https://e43.kotaksecurities.com",
+    "feedUrl": "wss://sfeed.kotaksecurities.com/apifeed",
+    "rtUrl": "wss://e43.kotaksecurities.com/realtime",
+    "hsServerId": "",
+    "isUserPwdExpired": false,
+    "ucc": "XXCM3",
+    "greetingName": "DHRUV",
+    "isTrialAccount": false,
+    "dataCenter": "E43",
+    "derivativesRiskDisclosure": "Risk Disclosure on Derivatives\n\nAs per a SEBI study dated 25 Jan 2023- \n\u2022 9 out of 10 individual traders in equity Futures and Options Segment, incurred net losses.\n\u2022 On an average, loss makers registered net trading loss close to Rs.50,000.\n\u2022 Over and above the net trading losses incurred, loss makers expended an additional 28% of net trading losses as transaction costs.\n\u2022 Those making net trading profits, incurred between 15% to 50% of such profits as transaction cost.\n\nFor more information please check out : https://www.sebi.gov.in/reports-and-statistics/research/jan-2023/study-analysis-of-profit-and-loss-of-individual-traders-dealing-in-equity-fando-segment_67525.html",
+    "mfAccess": 1,
+    "dataCenterMap": null,
+    "dormancyStatus": "A",
+    "asbaStatus": "",
+    "clientType": "RI",
+    "isNRI": false,
+    "kId": "AIBPA44XXX",
+    "kType": "Trade",
+    "status": "success",
+    "incRange": 0,
+    "incUpdFlag": "",
+    "clientGroup": "",
+    "kraStatus": "",
+    "rcFlag": 0
+  }
+}
+
+================================================================================
+TOTP VALIDATE -- attempt #17/25
+================================================================================
+status_code=200 elapsed_ms=19.04
+response body:
+{
+  "data": {
+    "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOiI2YjNlZjgwNi03ZWU4LTQ1ZTItOTUyYy1hMzIxZjA2OWI3ZTIiLCJpc3MiOiJsb2dpbi1zZXJ2aWNlIiwic3ViIjoiMjJmNGNkNGMtOGFjNy00NTdiLWFmZDMtYjFiZGNlMTU1YmIxIiwidWNjIjoiWFhDTTMiLCJuYXAiOiIiLCJ5Y2UiOiJlWVxcNiBcIiw1LnRcdTAwMDRcblx1MDAwN35cdTAwMDBcdTAwMTBiIiwiY2F0ZWdvcmlzYXRpb24iOiIiLCJzY29wZSI6WyJUcmFkZSJdLCJleHAiOjE3OTgzOTYyMDAsImlhdCI6MTc5ODM1OTk2OCwiZmV0Y2hjYWNoaW5ncnVsZSI6MH0.bfV0Ts_CLaiVahesDUuBZS43XqHh2VJ2HTKTE5yISF3YLfE1SlbPssskF9_XzXhykBqV2KHoUbD6UHTElfnf1Vdp0x8QjxUpnoZHNVxNxffQenLvVoeUezA5lPU4s7UUX8R5eDluqcdgxIVznTiSih64Hn03NKGxoTij16UepGO53cianK0LO8ES-jf8S32uWQcf_tR0aGIliGgW2Neif24cohLmRcUnAbuklh0-Zwop4WEU6tqbH46HmmGoyGiYu9QZcWc1y2EMMf5nUTl_CPJ3c2_lqKHIoLE318dbGnU3niANgM10vpRvNWJH617D7DcbKI_EA5HVbZozdaqfbw",
+    "sid": "ec90626a-9bd2-40e8-8204-85bdd1d0bf82",
+    "rid": "c09e85af-40ff-4811-8193-3cb881aa243b",
+    "baseUrl": "https://e43.kotaksecurities.com",
+    "feedUrl": "wss://sfeed.kotaksecurities.com/apifeed",
+    "rtUrl": "wss://e43.kotaksecurities.com/realtime",
+    "hsServerId": "",
+    "isUserPwdExpired": false,
+    "ucc": "XXCM3",
+    "greetingName": "DHRUV",
+    "isTrialAccount": false,
+    "dataCenter": "E43",
+    "derivativesRiskDisclosure": "Risk Disclosure on Derivatives\n\nAs per a SEBI study dated 25 Jan 2023- \n\u2022 9 out of 10 individual traders in equity Futures and Options Segment, incurred net losses.\n\u2022 On an average, loss makers registered net trading loss close to Rs.50,000.\n\u2022 Over and above the net trading losses incurred, loss makers expended an additional 28% of net trading losses as transaction costs.\n\u2022 Those making net trading profits, incurred between 15% to 50% of such profits as transaction cost.\n\nFor more information please check out : https://www.sebi.gov.in/reports-and-statistics/research/jan-2023/study-analysis-of-profit-and-loss-of-individual-traders-dealing-in-equity-fando-segment_67525.html",
+    "mfAccess": 1,
+    "dataCenterMap": null,
+    "dormancyStatus": "A",
+    "asbaStatus": "",
+    "clientType": "RI",
+    "isNRI": false,
+    "kId": "AIBPA44XXX",
+    "kType": "Trade",
+    "status": "success",
+    "incRange": 0,
+    "incUpdFlag": "",
+    "clientGroup": "",
+    "kraStatus": "",
+    "rcFlag": 0
+  }
+}
+
+================================================================================
+TOTP VALIDATE -- attempt #18/25
+================================================================================
+status_code=200 elapsed_ms=20.87
+response body:
+{
+  "data": {
+    "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOiJlZmExZTdlNy04MmU3LTRlYWUtOTkxZS01Y2I4M2Q0NTc2ZGUiLCJpc3MiOiJsb2dpbi1zZXJ2aWNlIiwic3ViIjoiMjJmNGNkNGMtOGFjNy00NTdiLWFmZDMtYjFiZGNlMTU1YmIxIiwidWNjIjoiWFhDTTMiLCJuYXAiOiIiLCJ5Y2UiOiJlWVxcNiBcIiw1LnRcdTAwMDRcblx1MDAwN35cdTAwMDBcdTAwMTBiIiwiY2F0ZWdvcmlzYXRpb24iOiIiLCJzY29wZSI6WyJUcmFkZSJdLCJleHAiOjE3OTgzOTYyMDAsImlhdCI6MTc5ODM1OTk3MSwiZmV0Y2hjYWNoaW5ncnVsZSI6MH0.Vl1c290hXqg-F0DE5Z9ntHuNzxV1rD5UAmo2vw0JXDVk9-ElHtcWIR31uv30vBCQ6N2evABuS5n2DbnpYnnplMrYu9YIVY3pUYmyy8PUODPVgYg6R_20emyNfuYRza4qJ40ohXluD2zzSO6uLIdDO923MIbhnZFcoP-1BPTWwBcZKiUyuv7mKVJyAOe8hn6rA11AtK3i_2Y6f8tM2F8TUXrda1hQZZ_tkklDlHHVWuE0EiIuOwPi3A91fwlIC78ARzAo8yg8azOak8L8XPie1JuwnmcR5JK-vSQ9koNmCaoTF3FCueJzZuWv68CJvgiSJVXar3GeewxB4qKMdN9duw",
+    "sid": "1b1ea8a9-15e2-490e-acd8-3b54bd7e2e55",
+    "rid": "c09e85af-40ff-4811-8193-3cb881aa243b",
+    "baseUrl": "https://e43.kotaksecurities.com",
+    "feedUrl": "wss://sfeed.kotaksecurities.com/apifeed",
+    "rtUrl": "wss://e43.kotaksecurities.com/realtime",
+    "hsServerId": "",
+    "isUserPwdExpired": false,
+    "ucc": "XXCM3",
+    "greetingName": "DHRUV",
+    "isTrialAccount": false,
+    "dataCenter": "E43",
+    "derivativesRiskDisclosure": "Risk Disclosure on Derivatives\n\nAs per a SEBI study dated 25 Jan 2023- \n\u2022 9 out of 10 individual traders in equity Futures and Options Segment, incurred net losses.\n\u2022 On an average, loss makers registered net trading loss close to Rs.50,000.\n\u2022 Over and above the net trading losses incurred, loss makers expended an additional 28% of net trading losses as transaction costs.\n\u2022 Those making net trading profits, incurred between 15% to 50% of such profits as transaction cost.\n\nFor more information please check out : https://www.sebi.gov.in/reports-and-statistics/research/jan-2023/study-analysis-of-profit-and-loss-of-individual-traders-dealing-in-equity-fando-segment_67525.html",
+    "mfAccess": 1,
+    "dataCenterMap": null,
+    "dormancyStatus": "A",
+    "asbaStatus": "",
+    "clientType": "RI",
+    "isNRI": false,
+    "kId": "AIBPA44XXX",
+    "kType": "Trade",
+    "status": "success",
+    "incRange": 0,
+    "incUpdFlag": "",
+    "clientGroup": "",
+    "kraStatus": "",
+    "rcFlag": 0
+  }
+}
+
+================================================================================
+TOTP VALIDATE -- attempt #19/25
+================================================================================
+status_code=200 elapsed_ms=20.27
+response body:
+{
+  "data": {
+    "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOiI2ZDczNjA3Ni00M2ZkLTQxM2MtOTBiNy0zMzNiODk5YzVkYTUiLCJpc3MiOiJsb2dpbi1zZXJ2aWNlIiwic3ViIjoiMjJmNGNkNGMtOGFjNy00NTdiLWFmZDMtYjFiZGNlMTU1YmIxIiwidWNjIjoiWFhDTTMiLCJuYXAiOiIiLCJ5Y2UiOiJlWVxcNiBcIiw1LnRcdTAwMDRcblx1MDAwN35cdTAwMDBcdTAwMTBiIiwiY2F0ZWdvcmlzYXRpb24iOiIiLCJzY29wZSI6WyJUcmFkZSJdLCJleHAiOjE3OTgzOTYyMDAsImlhdCI6MTc5ODM1OTk3NCwiZmV0Y2hjYWNoaW5ncnVsZSI6MH0.TL0fwPQZx2ByT2MnmvKzdDg7sflYoQ1GukBUUFYgZaznsp2s21AtFgeqhRSDLT_N2PX9SPk4ulNwXH6AhQR4FCTmpN45pLQIA48xHgH3CruI9uKkJm-DWOESqIIC65R9ykqDZEn_1FJsY0kC3584r8jk6Ni1sszz-uQ6cK79Hbsm_vISfY9dvVldunP-55ZyFSDXwISwY-gXF2RZs4GjiS2iH-dnHSEb5SD0Y7WGpWHHEGg-rsn2VwqXlum3EvL4LJ73DqMlLbaeOpjKgM4D_ebZzvHPAgjc__hFdXBcLmwnNfQ-gguwpIiJLsOuBRvEdyy3ArVq98NHSDi-nPpJSA",
+    "sid": "494223bd-d075-4e45-8e88-d980f79fe2db",
+    "rid": "c09e85af-40ff-4811-8193-3cb881aa243b",
+    "baseUrl": "https://e43.kotaksecurities.com",
+    "feedUrl": "wss://sfeed.kotaksecurities.com/apifeed",
+    "rtUrl": "wss://e43.kotaksecurities.com/realtime",
+    "hsServerId": "",
+    "isUserPwdExpired": false,
+    "ucc": "XXCM3",
+    "greetingName": "DHRUV",
+    "isTrialAccount": false,
+    "dataCenter": "E43",
+    "derivativesRiskDisclosure": "Risk Disclosure on Derivatives\n\nAs per a SEBI study dated 25 Jan 2023- \n\u2022 9 out of 10 individual traders in equity Futures and Options Segment, incurred net losses.\n\u2022 On an average, loss makers registered net trading loss close to Rs.50,000.\n\u2022 Over and above the net trading losses incurred, loss makers expended an additional 28% of net trading losses as transaction costs.\n\u2022 Those making net trading profits, incurred between 15% to 50% of such profits as transaction cost.\n\nFor more information please check out : https://www.sebi.gov.in/reports-and-statistics/research/jan-2023/study-analysis-of-profit-and-loss-of-individual-traders-dealing-in-equity-fando-segment_67525.html",
+    "mfAccess": 1,
+    "dataCenterMap": null,
+    "dormancyStatus": "A",
+    "asbaStatus": "",
+    "clientType": "RI",
+    "isNRI": false,
+    "kId": "AIBPA44XXX",
+    "kType": "Trade",
+    "status": "success",
+    "incRange": 0,
+    "incUpdFlag": "",
+    "clientGroup": "",
+    "kraStatus": "",
+    "rcFlag": 0
+  }
+}
+
+================================================================================
+TOTP VALIDATE -- attempt #20/25
+================================================================================
+status_code=200 elapsed_ms=20.72
+response body:
+{
+  "data": {
+    "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOiJhZTM4Y2ZhYS04ZjM3LTQ5NzEtYjA2ZC1lY2EyNDBjOTgyZTkiLCJpc3MiOiJsb2dpbi1zZXJ2aWNlIiwic3ViIjoiMjJmNGNkNGMtOGFjNy00NTdiLWFmZDMtYjFiZGNlMTU1YmIxIiwidWNjIjoiWFhDTTMiLCJuYXAiOiIiLCJ5Y2UiOiJlWVxcNiBcIiw1LnRcdTAwMDRcblx1MDAwN35cdTAwMDBcdTAwMTBiIiwiY2F0ZWdvcmlzYXRpb24iOiIiLCJzY29wZSI6WyJUcmFkZSJdLCJleHAiOjE3OTgzOTYyMDAsImlhdCI6MTc5ODM1OTk3NywiZmV0Y2hjYWNoaW5ncnVsZSI6MH0.jyJVwfY0e4uNzIqzL8U83iL7O-AheMCRr_aBjRBwUZbbjLtret-1LzxOhYidJatxg4vzDNdEi4hRoClUmXUpo6xQ0xLisreonIMurYjdvXHi3FPE9mnYnwuiUgVFsWD5RCe7J9BoXK59Z--TtMEUeBKPMMLu1xXHAFArFMoNKBYwPitoEwBbDImZN_Tc_-kAroEhfSgZecXd7G8uJgIhc4rGlJXFXVDe92DaamUAJdEh38ua7rc7fo65nBzHDktrXQVAt1NDVKwAW6fJdec2Wopmf9Q6oRdmaxw5h7TwvbNeChCjvb6N7XNneeZFPPHAxH5S3K1x6mDBtg0D2PwHqA",
+    "sid": "eb8b15dc-7d06-49ea-9c45-dadf35529cde",
+    "rid": "c09e85af-40ff-4811-8193-3cb881aa243b",
+    "baseUrl": "https://e43.kotaksecurities.com",
+    "feedUrl": "wss://sfeed.kotaksecurities.com/apifeed",
+    "rtUrl": "wss://e43.kotaksecurities.com/realtime",
+    "hsServerId": "",
+    "isUserPwdExpired": false,
+    "ucc": "XXCM3",
+    "greetingName": "DHRUV",
+    "isTrialAccount": false,
+    "dataCenter": "E43",
+    "derivativesRiskDisclosure": "Risk Disclosure on Derivatives\n\nAs per a SEBI study dated 25 Jan 2023- \n\u2022 9 out of 10 individual traders in equity Futures and Options Segment, incurred net losses.\n\u2022 On an average, loss makers registered net trading loss close to Rs.50,000.\n\u2022 Over and above the net trading losses incurred, loss makers expended an additional 28% of net trading losses as transaction costs.\n\u2022 Those making net trading profits, incurred between 15% to 50% of such profits as transaction cost.\n\nFor more information please check out : https://www.sebi.gov.in/reports-and-statistics/research/jan-2023/study-analysis-of-profit-and-loss-of-individual-traders-dealing-in-equity-fando-segment_67525.html",
+    "mfAccess": 1,
+    "dataCenterMap": null,
+    "dormancyStatus": "A",
+    "asbaStatus": "",
+    "clientType": "RI",
+    "isNRI": false,
+    "kId": "AIBPA44XXX",
+    "kType": "Trade",
+    "status": "success",
+    "incRange": 0,
+    "incUpdFlag": "",
+    "clientGroup": "",
+    "kraStatus": "",
+    "rcFlag": 0
+  }
+}
+
+================================================================================
+TOTP VALIDATE -- attempt #21/25
+================================================================================
+status_code=200 elapsed_ms=21.0
+response body:
+{
+  "data": {
+    "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOiJkMDA1YmMyYy05ODI3LTRjNzctOWQxZi0zZDgwZjcyZmY2NTIiLCJpc3MiOiJsb2dpbi1zZXJ2aWNlIiwic3ViIjoiMjJmNGNkNGMtOGFjNy00NTdiLWFmZDMtYjFiZGNlMTU1YmIxIiwidWNjIjoiWFhDTTMiLCJuYXAiOiIiLCJ5Y2UiOiJlWVxcNiBcIiw1LnRcdTAwMDRcblx1MDAwN35cdTAwMDBcdTAwMTBiIiwiY2F0ZWdvcmlzYXRpb24iOiIiLCJzY29wZSI6WyJUcmFkZSJdLCJleHAiOjE3OTgzOTYyMDAsImlhdCI6MTc5ODM1OTk4MCwiZmV0Y2hjYWNoaW5ncnVsZSI6MH0.d787Wy6ysfZe9tiAFzXonSHfV_5Bxi5UH_zGmLl8xLvC4Cm4bZnuuFRAj3iQx4x-jLherdOWMmDURU5Mdt11PU33iFp3ovfqTENAfp8jX3lwUriY5lq3Q_CJoipIeeOfQVYwSNCOeVmv1jP-2smluHU-opyCTdbj1AX7hlIyeRzEpEF_egZdRv9xsUhlyjIFgKMOOLyVPCL4iw6i2Qs1CRg9maFofOlH22bbm5XwAAasWPbheqTnQR2pYVMXt5YniVHnr3ipaeE9GCZY7NuH_q2fPoGozgOBa0PuOzEL06310otSmP64PYGmuRKbX-Gl54bIxFFy_yQxYg49vOSuRA",
+    "sid": "dae6022a-b8d9-47bf-a564-8bcf4da995a6",
+    "rid": "c09e85af-40ff-4811-8193-3cb881aa243b",
+    "baseUrl": "https://e43.kotaksecurities.com",
+    "feedUrl": "wss://sfeed.kotaksecurities.com/apifeed",
+    "rtUrl": "wss://e43.kotaksecurities.com/realtime",
+    "hsServerId": "",
+    "isUserPwdExpired": false,
+    "ucc": "XXCM3",
+    "greetingName": "DHRUV",
+    "isTrialAccount": false,
+    "dataCenter": "E43",
+    "derivativesRiskDisclosure": "Risk Disclosure on Derivatives\n\nAs per a SEBI study dated 25 Jan 2023- \n\u2022 9 out of 10 individual traders in equity Futures and Options Segment, incurred net losses.\n\u2022 On an average, loss makers registered net trading loss close to Rs.50,000.\n\u2022 Over and above the net trading losses incurred, loss makers expended an additional 28% of net trading losses as transaction costs.\n\u2022 Those making net trading profits, incurred between 15% to 50% of such profits as transaction cost.\n\nFor more information please check out : https://www.sebi.gov.in/reports-and-statistics/research/jan-2023/study-analysis-of-profit-and-loss-of-individual-traders-dealing-in-equity-fando-segment_67525.html",
+    "mfAccess": 1,
+    "dataCenterMap": null,
+    "dormancyStatus": "A",
+    "asbaStatus": "",
+    "clientType": "RI",
+    "isNRI": false,
+    "kId": "AIBPA44XXX",
+    "kType": "Trade",
+    "status": "success",
+    "incRange": 0,
+    "incUpdFlag": "",
+    "clientGroup": "",
+    "kraStatus": "",
+    "rcFlag": 0
+  }
+}
+
+================================================================================
+TOTP VALIDATE -- attempt #22/25
+================================================================================
+status_code=200 elapsed_ms=18.98
+response body:
+{
+  "data": {
+    "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOiIxZDFjNTI1Ni0yZmM4LTQxOGYtYTdiZi1lYzgzYTMzYjVmMDciLCJpc3MiOiJsb2dpbi1zZXJ2aWNlIiwic3ViIjoiMjJmNGNkNGMtOGFjNy00NTdiLWFmZDMtYjFiZGNlMTU1YmIxIiwidWNjIjoiWFhDTTMiLCJuYXAiOiIiLCJ5Y2UiOiJlWVxcNiBcIiw1LnRcdTAwMDRcblx1MDAwN35cdTAwMDBcdTAwMTBiIiwiY2F0ZWdvcmlzYXRpb24iOiIiLCJzY29wZSI6WyJUcmFkZSJdLCJleHAiOjE3OTgzOTYyMDAsImlhdCI6MTc5ODM1OTk4MywiZmV0Y2hjYWNoaW5ncnVsZSI6MH0.Pw0It_mupaOKPTFKritkBsCklnOT5I809WS0zho2GXHwL78MmajAQ0d5cueGjHIo1wMv7sZc3yQ2S_pBMudgIfPAXEsyWU_ZLvdEdORpb7lZAi1yu4_fYc6e2WuAHbDtvNUzVwkDxX3VL7Cb6Z6ZPseZPMAPy3um4lhRLc0bdiaI75VjIh5bz_WF8hs2bmlAj7ebY7BhKKOsK87UYSjpxIuQl6LVxjmw_pCMTCOLIDTywtmMbxhZkbWYhhYxEQXuEQzQ-fXlMFn2b0pMxP_L0jsXVbpPDloR7sXXIZjiecFdAEU2I9-M-t2f2Yhpaw1o5MuuKS9E-pCdLsM0GdHmDw",
+    "sid": "a0fc485a-8f63-415f-ba67-b900fe828ef4",
+    "rid": "c09e85af-40ff-4811-8193-3cb881aa243b",
+    "baseUrl": "https://e43.kotaksecurities.com",
+    "feedUrl": "wss://sfeed.kotaksecurities.com/apifeed",
+    "rtUrl": "wss://e43.kotaksecurities.com/realtime",
+    "hsServerId": "",
+    "isUserPwdExpired": false,
+    "ucc": "XXCM3",
+    "greetingName": "DHRUV",
+    "isTrialAccount": false,
+    "dataCenter": "E43",
+    "derivativesRiskDisclosure": "Risk Disclosure on Derivatives\n\nAs per a SEBI study dated 25 Jan 2023- \n\u2022 9 out of 10 individual traders in equity Futures and Options Segment, incurred net losses.\n\u2022 On an average, loss makers registered net trading loss close to Rs.50,000.\n\u2022 Over and above the net trading losses incurred, loss makers expended an additional 28% of net trading losses as transaction costs.\n\u2022 Those making net trading profits, incurred between 15% to 50% of such profits as transaction cost.\n\nFor more information please check out : https://www.sebi.gov.in/reports-and-statistics/research/jan-2023/study-analysis-of-profit-and-loss-of-individual-traders-dealing-in-equity-fando-segment_67525.html",
+    "mfAccess": 1,
+    "dataCenterMap": null,
+    "dormancyStatus": "A",
+    "asbaStatus": "",
+    "clientType": "RI",
+    "isNRI": false,
+    "kId": "AIBPA44XXX",
+    "kType": "Trade",
+    "status": "success",
+    "incRange": 0,
+    "incUpdFlag": "",
+    "clientGroup": "",
+    "kraStatus": "",
+    "rcFlag": 0
+  }
+}
+
+================================================================================
+TOTP VALIDATE -- attempt #23/25
+================================================================================
+status_code=200 elapsed_ms=20.45
+response body:
+{
+  "data": {
+    "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOiJmNDZiMTY5Mi1mNTc0LTQzYmQtOTZmNy0yMDlkN2Q5YTBmYmMiLCJpc3MiOiJsb2dpbi1zZXJ2aWNlIiwic3ViIjoiMjJmNGNkNGMtOGFjNy00NTdiLWFmZDMtYjFiZGNlMTU1YmIxIiwidWNjIjoiWFhDTTMiLCJuYXAiOiIiLCJ5Y2UiOiJlWVxcNiBcIiw1LnRcdTAwMDRcblx1MDAwN35cdTAwMDBcdTAwMTBiIiwiY2F0ZWdvcmlzYXRpb24iOiIiLCJzY29wZSI6WyJUcmFkZSJdLCJleHAiOjE3OTgzOTYyMDAsImlhdCI6MTc5ODM1OTk4NywiZmV0Y2hjYWNoaW5ncnVsZSI6MH0.MvraNKpiWt27golQ-FYEROmNeHmOpDCdKA5UnTLPmGKJjncHJ2hrKweRZgepB_mCbc0TNrVoSBAXApXncRzHGf-fBeodja9hFEB21HhD417sqJFjp6fnFLUzewcVHZE2IIqeu6_0dYk5Mbs8zMDy1_7TelKvKWKWjKCieQooDWaH7f9K3-tV6ANPrPU2jMDZHWQ3ef_lJL56sWt6GUtYYwKOwxwY0kC73rODL9KR-Bu52syx5vsZbTZQaeMXFZfaG996Eum84IUlsoGdqkoEfpJdDLNT8oDVdDMCVrSJMMfEUV0XOcNIqcONg4GqEo-rsIniyYpziF8lf19WU82aEA",
+    "sid": "34fee79b-684b-485d-8ae3-81260f1bc6bd",
+    "rid": "c09e85af-40ff-4811-8193-3cb881aa243b",
+    "baseUrl": "https://e43.kotaksecurities.com",
+    "feedUrl": "wss://sfeed.kotaksecurities.com/apifeed",
+    "rtUrl": "wss://e43.kotaksecurities.com/realtime",
+    "hsServerId": "",
+    "isUserPwdExpired": false,
+    "ucc": "XXCM3",
+    "greetingName": "DHRUV",
+    "isTrialAccount": false,
+    "dataCenter": "E43",
+    "derivativesRiskDisclosure": "Risk Disclosure on Derivatives\n\nAs per a SEBI study dated 25 Jan 2023- \n\u2022 9 out of 10 individual traders in equity Futures and Options Segment, incurred net losses.\n\u2022 On an average, loss makers registered net trading loss close to Rs.50,000.\n\u2022 Over and above the net trading losses incurred, loss makers expended an additional 28% of net trading losses as transaction costs.\n\u2022 Those making net trading profits, incurred between 15% to 50% of such profits as transaction cost.\n\nFor more information please check out : https://www.sebi.gov.in/reports-and-statistics/research/jan-2023/study-analysis-of-profit-and-loss-of-individual-traders-dealing-in-equity-fando-segment_67525.html",
+    "mfAccess": 1,
+    "dataCenterMap": null,
+    "dormancyStatus": "A",
+    "asbaStatus": "",
+    "clientType": "RI",
+    "isNRI": false,
+    "kId": "AIBPA44XXX",
+    "kType": "Trade",
+    "status": "success",
+    "incRange": 0,
+    "incUpdFlag": "",
+    "clientGroup": "",
+    "kraStatus": "",
+    "rcFlag": 0
+  }
+}
+
+================================================================================
+TOTP VALIDATE -- attempt #24/25
+================================================================================
+status_code=200 elapsed_ms=19.55
+response body:
+{
+  "data": {
+    "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOiJiYjI1ZDhlNi1kY2ZjLTQ4YTAtOGRlNi0zMzMwM2UyYTU3MTYiLCJpc3MiOiJsb2dpbi1zZXJ2aWNlIiwic3ViIjoiMjJmNGNkNGMtOGFjNy00NTdiLWFmZDMtYjFiZGNlMTU1YmIxIiwidWNjIjoiWFhDTTMiLCJuYXAiOiIiLCJ5Y2UiOiJlWVxcNiBcIiw1LnRcdTAwMDRcblx1MDAwN35cdTAwMDBcdTAwMTBiIiwiY2F0ZWdvcmlzYXRpb24iOiIiLCJzY29wZSI6WyJUcmFkZSJdLCJleHAiOjE3OTgzOTYyMDAsImlhdCI6MTc5ODM1OTk5MCwiZmV0Y2hjYWNoaW5ncnVsZSI6MH0.AHj6pIQm278-QCSAnefMRU9-dqwEZMbNZVz5b4XCNmDGSnHQKmGdj6IMEn952RjLKMepRA8Fg35wTXf62vFalGGBTaIJ-uMzf2o88Yyf95hmZijq4Hgn91akaiGcKch0z94yofI7_y5RIzZ9CbPwq-SOQu3yq3NCN_aNrZ2VVJMdeCK9WeAH0kVuLaw5R9K1jmsuF8fBAFERtmXv7aM1Sk72kbLyBEo4HnyVKE6k4ECKVy2uRfe1pNCPEv0dKlQRkTp-_eWHgLdRxnh4W3vs9ZUYX3xqdsVq7923RHTmnoy0Wxa7J2GpYhAdLZIaOhdz6-v9kab_okSV9pkUIxRcdQ",
+    "sid": "69977ea2-28e0-4c68-81a7-d3215161689b",
+    "rid": "c09e85af-40ff-4811-8193-3cb881aa243b",
+    "baseUrl": "https://e43.kotaksecurities.com",
+    "feedUrl": "wss://sfeed.kotaksecurities.com/apifeed",
+    "rtUrl": "wss://e43.kotaksecurities.com/realtime",
+    "hsServerId": "",
+    "isUserPwdExpired": false,
+    "ucc": "XXCM3",
+    "greetingName": "DHRUV",
+    "isTrialAccount": false,
+    "dataCenter": "E43",
+    "derivativesRiskDisclosure": "Risk Disclosure on Derivatives\n\nAs per a SEBI study dated 25 Jan 2023- \n\u2022 9 out of 10 individual traders in equity Futures and Options Segment, incurred net losses.\n\u2022 On an average, loss makers registered net trading loss close to Rs.50,000.\n\u2022 Over and above the net trading losses incurred, loss makers expended an additional 28% of net trading losses as transaction costs.\n\u2022 Those making net trading profits, incurred between 15% to 50% of such profits as transaction cost.\n\nFor more information please check out : https://www.sebi.gov.in/reports-and-statistics/research/jan-2023/study-analysis-of-profit-and-loss-of-individual-traders-dealing-in-equity-fando-segment_67525.html",
+    "mfAccess": 1,
+    "dataCenterMap": null,
+    "dormancyStatus": "A",
+    "asbaStatus": "",
+    "clientType": "RI",
+    "isNRI": false,
+    "kId": "AIBPA44XXX",
+    "kType": "Trade",
+    "status": "success",
+    "incRange": 0,
+    "incUpdFlag": "",
+    "clientGroup": "",
+    "kraStatus": "",
+    "rcFlag": 0
+  }
+}
+
+================================================================================
+TOTP VALIDATE -- attempt #25/25
+================================================================================
+status_code=200 elapsed_ms=18.63
+response body:
+{
+  "data": {
+    "token": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOiI5YjFkMGQ2OS1iYjQ5LTRjNjktYjM0Mi05M2JmMGQxYzI0OGYiLCJpc3MiOiJsb2dpbi1zZXJ2aWNlIiwic3ViIjoiMjJmNGNkNGMtOGFjNy00NTdiLWFmZDMtYjFiZGNlMTU1YmIxIiwidWNjIjoiWFhDTTMiLCJuYXAiOiIiLCJ5Y2UiOiJlWVxcNiBcIiw1LnRcdTAwMDRcblx1MDAwN35cdTAwMDBcdTAwMTBiIiwiY2F0ZWdvcmlzYXRpb24iOiIiLCJzY29wZSI6WyJUcmFkZSJdLCJleHAiOjE3OTgzOTYyMDAsImlhdCI6MTc5ODM1OTk5MywiZmV0Y2hjYWNoaW5ncnVsZSI6MH0.fb3_a0DHkOdipLZsXILEN2P9idkCKdxrXxnnSTQD9CEBnwrQ25WW00yHBYDzMJz57I6HPBPv-SKw9ZyKksZe5KSs3x2HStC4OXq_6boF32YemRRwAVZaX3zSKZS0K7FlHvWM3h5n-w6sqTYEqUo9ZQFkqvk33wLZ6MAqpxkhTw36ZsepyZdjnW6NUpQbk1-G5Bg5BswlXy1JCF2TH7fEfIdq05Dj2upDdNphOzX9RJE_Xqx2XazDQSTbj4VdKiV4AEmBQ4lzrY2Kz8TU_ZvzsogDo0t9DowPIcviwKgXHfkTZ2ETKWtziyp6_XgJ8FlRtvGu1SA2Eai6v22ZYcRXTQ",
+    "sid": "ee9bdae3-ab1d-4949-84fd-d3383eeb0fae",
+    "rid": "c09e85af-40ff-4811-8193-3cb881aa243b",
+    "baseUrl": "https://e43.kotaksecurities.com",
+    "feedUrl": "wss://sfeed.kotaksecurities.com/apifeed",
+    "rtUrl": "wss://e43.kotaksecurities.com/realtime",
+    "hsServerId": "",
+    "isUserPwdExpired": false,
+    "ucc": "XXCM3",
+    "greetingName": "DHRUV",
+    "isTrialAccount": false,
+    "dataCenter": "E43",
+    "derivativesRiskDisclosure": "Risk Disclosure on Derivatives\n\nAs per a SEBI study dated 25 Jan 2023- \n\u2022 9 out of 10 individual traders in equity Futures and Options Segment, incurred net losses.\n\u2022 On an average, loss makers registered net trading loss close to Rs.50,000.\n\u2022 Over and above the net trading losses incurred, loss makers expended an additional 28% of net trading losses as transaction costs.\n\u2022 Those making net trading profits, incurred between 15% to 50% of such profits as transaction cost.\n\nFor more information please check out : https://www.sebi.gov.in/reports-and-statistics/research/jan-2023/study-analysis-of-profit-and-loss-of-individual-traders-dealing-in-equity-fando-segment_67525.html",
+    "mfAccess": 1,
+    "dataCenterMap": null,
+    "dormancyStatus": "A",
+    "asbaStatus": "",
+    "clientType": "RI",
+    "isNRI": false,
+    "kId": "AIBPA44XXX",
+    "kType": "Trade",
+    "status": "success",
+    "incRange": 0,
+    "incUpdFlag": "",
+    "clientGroup": "",
+    "kraStatus": "",
+    "rcFlag": 0
+  }
+}
+
+====================================================================================================
+TOTP VALIDATE RATE LIMIT CHECK (25 sequential attempts)
+====================================================================================================
+#   Status  Latency(ms)  Limited?  Rate-limit headers
+1   200     175.94       False     
+2   200     21.58        False     
+3   200     18.97        False     
+4   200     18.72        False     
+5   200     21.1         False     
+6   200     18.81        False     
+7   200     19.95        False     
+8   200     20.47        False     
+9   200     20.63        False     
+10  200     17.76        False     
+11  200     20.8         False     
+12  200     21.4         False     
+13  200     20.09        False     
+14  200     19.56        False     
+15  200     20.59        False     
+16  200     20.72        False     
+17  200     19.04        False     
+18  200     20.87        False     
+19  200     20.27        False     
+20  200     20.72        False     
+21  200     21.0         False     
+22  200     18.98        False     
+23  200     20.45        False     
+24  200     19.55        False     
+25  200     18.63        False     
+----------------------------------------------------------------------------------------------------
+Attempts that looked rate-limited: 0/25
+
+[NOTE] All 25 attempts went through with no sign of a rate limit at this count -- either the limit wasn't reached (e.g. this account already had attempts counted against it earlier in the relevant window, from a previous run or normal usage) or it doesn't surface in a way this script's heuristics recognize (see the raw response bodies printed above).
