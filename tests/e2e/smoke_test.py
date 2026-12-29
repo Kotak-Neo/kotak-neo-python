@@ -501,10 +501,21 @@ runner.run_test(
 # SCRIP MASTER
 # ---------------------------
 
+# masterscrip/file-paths is rate-limited to 1 request/second -- confirmed
+# against the real backend (a clean 429 "too many request received" on
+# every call within the same second after the first, reproduced
+# identically 2 hours apart). SCRIP_MASTER_ENDPOINT_SLEEP_SECONDS is
+# inserted before every call after the first below (including inside
+# search_scrip(), which hits this same endpoint internally) so this
+# script's own diagnostic calls don't trip it.
+SCRIP_MASTER_ENDPOINT_SLEEP_SECONDS = 1.1
+
 runner.run_test(
     "SCRIP MASTER",
     lambda: runner.client.scrip_master(),
 )
+
+time.sleep(SCRIP_MASTER_ENDPOINT_SLEEP_SECONDS)
 
 runner.run_test(
     "SCRIP MASTER NSE_CM",
@@ -543,6 +554,8 @@ print(
     "cached:", "yes (reused, no download)" if _scrip_cache_path.exists() else "no (will download)"
 )
 
+time.sleep(SCRIP_MASTER_ENDPOINT_SLEEP_SECONDS)
+
 search_scrip_response = runner.run_test(
     "SEARCH SCRIP",
     lambda: runner.client.search_scrip(
@@ -574,6 +587,8 @@ print(
     "cached:",
     "yes (reused, no download)" if _nse_com_cache_path.exists() else "no (will download)",
 )
+
+time.sleep(SCRIP_MASTER_ENDPOINT_SLEEP_SECONDS)
 
 search_scrip_nse_com_response = runner.run_test(
     "SEARCH SCRIP NSE_COM",

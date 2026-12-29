@@ -1,5 +1,8 @@
 """Unit tests for ScripSearch service."""
 
+import pytest
+import urllib3
+
 from neo_api_client import __version__
 from neo_api_client.services.scrip_search import ScripSearch
 
@@ -67,6 +70,25 @@ def test_scrip_search_csv_download_sends_sdk_user_agent(api_client, requests_moc
     )
 
     assert requests_mock.last_request.headers["User-Agent"] == f"NeoSDK-Python/{__version__}"
+
+
+def test_scrip_search_csv_download_error_raises_http_error(api_client, requests_mock):
+    """A >=400 status on the CSV file download itself (not the scrip_master
+    lookup) raises urllib3.exceptions.HTTPError, not just a 404 body."""
+    url = api_client.configuration.get_url_details("scrip_master")
+    csv_url = "https://api.kotaksecurities.com/scripmaster/NSE_CM_MISSING.csv"
+    requests_mock.get(url, json={"stat": "Ok", "data": {"filesPaths": [csv_url]}}, status_code=200)
+    requests_mock.get(csv_url, text="not found", status_code=404)
+
+    with pytest.raises(urllib3.exceptions.HTTPError, match="404"):
+        ScripSearch(api_client).scrip_search(
+            symbol="reliance",
+            exchange_segment="nse_cm",
+            expiry="",
+            option_type="",
+            strike_price="",
+            ignore_50multiple="",
+        )
 
 
 def test_scrip_search_nse_fo(api_client, requests_mock):
