@@ -11,7 +11,6 @@ from decouple import config
 
 from neo_api_client import NeoAPI
 from neo_api_client.logger import setup_logging
-from neo_api_client.utils import scrip_cache
 from neo_api_client.websocket.feed import WsToken
 
 # Reconfigures logging globally for this process, so it applies to every test
@@ -510,10 +509,22 @@ runner.run_test(
 # script's own diagnostic calls don't trip it.
 SCRIP_MASTER_ENDPOINT_SLEEP_SECONDS = 1.1
 
-runner.run_test(
+scrip_master_response = runner.run_test(
     "SCRIP MASTER",
     lambda: runner.client.scrip_master(),
 )
+
+# scrip_master() with no exchange_segment returns every file path the backend
+# currently publishes (one CSV per segment) -- list them out explicitly since
+# they're otherwise easy to miss inside the raw JSON response dump above.
+print("\n[SCRIP MASTER ALL FILE PATHS]")
+if isinstance(scrip_master_response, dict) and isinstance(
+    scrip_master_response.get("filesPaths"), list
+):
+    for file_path in scrip_master_response["filesPaths"]:
+        print(f"  {file_path}")
+else:
+    print("  (no filesPaths found in response)")
 
 time.sleep(SCRIP_MASTER_ENDPOINT_SLEEP_SECONDS)
 
@@ -541,33 +552,20 @@ print(
 print("    Content-Type: application/x-www-form-urlencoded")
 print("Step 2 - CSV file download: plain GET to the resolved file URL, no headers")
 
-# search_scrip() caches the downloaded scrip-master CSV on disk for the rest
-# of the calendar day (see neo_api_client.utils.scrip_cache); print the exact
-# path it reads from / writes to for this exchange_segment, and whether it's
-# already cached from an earlier run today. Cached under the canonical
-# segment name ("bse_fo"), not the alias passed below ("bfo") -- the SDK
-# resolves the alias before touching the cache.
-_search_scrip_segment = "bse_fo"
-_scrip_cache_path = scrip_cache._cache_path(_search_scrip_segment, date.today())
-print(f"\n[SEARCH SCRIP CACHE FILE] {_scrip_cache_path}")
-print(
-    "cached:", "yes (reused, no download)" if _scrip_cache_path.exists() else "no (will download)"
-)
-
 time.sleep(SCRIP_MASTER_ENDPOINT_SLEEP_SECONDS)
 
 search_scrip_response = runner.run_test(
     "SEARCH SCRIP",
     lambda: runner.client.search_scrip(
         exchange_segment="nfo",
-        symbol="nifty 50",
-        expiry="15DEC2026",
+        symbol="nifty",
+        expiry="29DEC2026",
         ignore_50multiple=False,
     ),
     request_params={
         "exchange_segment": "nfo",
-        "symbol": "nifty 50",
-        "expiry": "15DEC2026",
+        "symbol": "nifty",
+        "expiry": "29DEC2026",
         "ignore_50multiple": False,
     },
 )
@@ -577,17 +575,13 @@ if isinstance(search_scrip_response, list):
     print(f"Matched {len(search_scrip_response)} scrip(s):")
 print(json.dumps(search_scrip_response, indent=2, default=str))
 
+# ---------------------------
+# SEARCH SCRIP NSE_COM
+# ---------------------------
 # nse_com (NSE Commodity) is a newer exchange_segment (see settings.py's
 # exchange_segment alias map). Unlike nse_cm/bse_cm, it carries real expiry
 # dates -- the expiry filter here is the actual end-to-end regression check
 # for the pExpiryDate epoch-seconds conversion bug (see CHANGELOG).
-_nse_com_cache_path = scrip_cache._cache_path("nse_com", date.today())
-print(f"\n[SEARCH SCRIP NSE_COM CACHE FILE] {_nse_com_cache_path}")
-print(
-    "cached:",
-    "yes (reused, no download)" if _nse_com_cache_path.exists() else "no (will download)",
-)
-
 time.sleep(SCRIP_MASTER_ENDPOINT_SLEEP_SECONDS)
 
 search_scrip_nse_com_response = runner.run_test(
