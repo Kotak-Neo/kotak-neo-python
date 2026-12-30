@@ -123,16 +123,22 @@ def censor_sensitive_data(
         "view_token",
         "access_token",
         "sid",
-        "otp",
-        "mpin",
     }
+
+    # mpin/otp/totp are short numeric credentials (4-6 digits), so partially
+    # showing even the first/last 2 (as sensitive_keys below does) leaks most
+    # of the value and makes brute-forcing the rest trivial -- these are
+    # always fully masked instead, with no characters revealed.
+    fully_masked_keys = {"otp", "mpin", "totp"}
 
     def _censor_dict(d: dict[str, Any]) -> dict[str, Any]:
         """Recursively censor sensitive data."""
         censored = {}
         for key, value in d.items():
             lower_key = key.lower()
-            if any(sensitive in lower_key for sensitive in sensitive_keys):
+            if any(sensitive in lower_key for sensitive in fully_masked_keys):
+                censored[key] = "***"
+            elif any(sensitive in lower_key for sensitive in sensitive_keys):
                 # Show only first and last 2 chars for debugging
                 if isinstance(value, str) and len(value) > 4:
                     censored[key] = f"{value[:2]}***{value[-2:]}"

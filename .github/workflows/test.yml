@@ -165,5 +165,6 @@ jobs:
           # (tests/unit).
           # scan_params replaces the deprecated additional_params.
           scan_params: >-
-            --scan-types sast,sca
+            --scan-types sast,sca,scs
             --file-filter "!dist,!*.csv,!__pycache__,!*.egg-info,!unit"
+            --scs-engines secret-detection

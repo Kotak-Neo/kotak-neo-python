@@ -135,6 +135,31 @@ def test_censor_sensitive_data_still_masks_credential_tokens():
     assert result["view_token"] != "yetanothersecretval1"
 
 
+def test_censor_sensitive_data_fully_masks_mpin_and_totp():
+    """mpin/totp/otp are short numeric credentials -- unlike longer secrets
+    above, no digits are ever revealed, even for the first/last 2 chars."""
+    event_dict = {"mpin": "123456", "totp": "654321", "otp": "999999"}
+
+    result = censor_sensitive_data(None, None, event_dict)
+
+    assert result["mpin"] == "***"
+    assert result["totp"] == "***"
+    assert result["otp"] == "***"
+
+
+def test_censor_sensitive_data_fully_masks_nested_mpin_and_totp():
+    """Real call sites log mpin/totp nested under a "params" dict (see
+    neo_api.py's totp_login/totp_validate function_call logging)."""
+    event_dict = {
+        "function": "totp_validate",
+        "params": {"mpin": "123456"},
+    }
+
+    result = censor_sensitive_data(None, None, event_dict)
+
+    assert result["params"]["mpin"] == "***"
+
+
 def test_add_ist_timestamp_uses_ist_offset():
     """Log timestamps are IST (+05:30), not UTC/GMT."""
     event_dict = {}
