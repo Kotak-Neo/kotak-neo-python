@@ -2,7 +2,7 @@
 
 All notable changes to this project are documented in this file.
 
-## [3.0.15] - 2026-12-28
+## [3.0.15] - 2026-12-31
 
 ### Security
 - **Fixes CVE-2026-142228** (`httpx` CWE-409, unbounded decompression — no

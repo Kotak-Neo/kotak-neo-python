@@ -552,6 +552,8 @@ print(
 print("    Content-Type: application/x-www-form-urlencoded")
 print("Step 2 - CSV file download: plain GET to the resolved file URL, no headers")
 
+time.sleep(SCRIP_MASTER_ENDPOINT_SLEEP_SECONDS)
+
 search_scrip_response = runner.run_test(
     "SEARCH SCRIP",
     lambda: runner.client.search_scrip(
