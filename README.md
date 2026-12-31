@@ -454,11 +454,13 @@ Requests above these limits are rejected.
 | Quotes (OHLCV) | `quotes` | 10 requests / second | `429 Rate Limit Exceeded` |
 | Option chain snapshot | `option_chain` | 3 requests / second | `429 Rate Limit Exceeded` |
 | Historical market data | `historical_data` | 1 request / second | `429 Rate Limit Exceeded` |
+| Market feed WebSocket connections | `create_websocket` (SFeed) | 5 concurrent connections / user | Backend force-disconnects one of the existing connections |
 
 **If you hit a limit**
 
 - **`503` on login:** you have used up the login limit for that minute. Wait for the next minute before trying again.
 - **`429` on any other API:** wait at least one second, then retry at a slower rate.
+- **6th SFeed WebSocket connection:** opening a 6th concurrent market feed connection for the same user doesn't get rejected -- instead, the backend disconnects one of the existing 5 (not necessarily the new one). Keep track of how many SFeed connections are open for a given user across your application/processes, and close ones you no longer need.
 
 **Staying within the limits**
 
